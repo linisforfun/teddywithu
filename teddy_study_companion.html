@@ -1,0 +1,4214 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>泰迪熊陪讀小書房</title>
+  <meta name="description" content="溫暖日式手繪繪本風的靜音陪讀小書房，由淺棕毛泰迪熊陪伴讀書、30分鐘無聲喝水伸展提醒、真實時間天色與視覺天氣窗景，以及水獺考試倒數月曆。" />
+  <meta property="og:title" content="泰迪熊陪讀小書房" />
+  <meta property="og:description" content="溫暖日式手繪繪本風的靜音陪讀小書房，陪伴每一段專注的讀書時光。" />
+  <meta property="og:type" content="website" />
+  <style>
+    :root {
+      --ink: #4a3525;
+      --ink-soft: #6e523d;
+      --paper: #fdf6e9;
+      --paper-warm: #f6ead4;
+      --wood-light: #d6a472;
+      --wood-mid: #b88254;
+      --wood-dark: #7d5030;
+      --sage: #89a385;
+      --sage-dark: #5f7a5c;
+      --amber: #e8a44a;
+      --amber-glow: rgba(246, 186, 86, 0.52);
+      --teddy-fur: #c68f5e;
+      --teddy-cream: #fdf6e9;
+      --font-round: "Hiragino Maru Gothic ProN", "Yu Maru Gothic", "Zen Maru Gothic", "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", rounded, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 42%, #423024 0%, #271b14 100%);
+      font-family: var(--font-round);
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* 16:10 Centered Responsive Storybook Frame */
+    .stage-shell {
+      position: relative;
+      width: min(calc(100vw - 16px), 1280px, calc((100dvh - 16px) * 1.6));
+      max-width: 1280px;
+      aspect-ratio: 16 / 10;
+      border-radius: clamp(10px, 1.4vw, 20px);
+      overflow: hidden;
+      background: #f4e9d8;
+      border: 3px solid var(--ink);
+      box-shadow:
+        0 20px 56px rgba(15, 9, 5, 0.58),
+        0 0 0 6px rgba(253, 246, 233, 0.08);
+    }
+
+    /* Room Scene SVG */
+    #room-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* Clickable SVG Elements */
+    .clickable {
+      cursor: pointer;
+      transition: filter 180ms ease;
+    }
+    .clickable:hover {
+      filter: drop-shadow(0 0 6px rgba(255, 241, 204, 0.85));
+    }
+
+    /* HUD Bar */
+    .hud-top {
+      position: absolute;
+      top: clamp(8px, 1.5%, 16px);
+      left: clamp(10px, 1.6%, 20px);
+      right: clamp(10px, 1.6%, 20px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      pointer-events: none;
+      z-index: 20;
+    }
+
+    .hud-group {
+      display: flex;
+      align-items: center;
+      gap: clamp(6px, 0.9vw, 10px);
+      pointer-events: auto;
+      flex-wrap: nowrap;
+    }
+
+    .hud-capsule {
+      display: inline-flex;
+      align-items: center;
+      gap: clamp(4px, 0.6vw, 8px);
+      background: rgba(253, 246, 233, 0.92);
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      padding: clamp(4px, 0.55vw, 7px) clamp(10px, 1.15vw, 15px);
+      font-size: clamp(11px, 1.15vw, 14px);
+      font-weight: 700;
+      color: var(--ink);
+      box-shadow: 0 3px 0 rgba(74, 53, 37, 0.85);
+      white-space: nowrap;
+      line-height: 1.2;
+      transition: transform 140ms cubic-bezier(0.16, 1, 0.3, 1), background-color 160ms ease;
+    }
+
+    button.hud-capsule {
+      cursor: pointer;
+      font-family: inherit;
+    }
+    button.hud-capsule:hover {
+      background: #fffaf0;
+      transform: translateY(-1px);
+    }
+    button.hud-capsule:active {
+      transform: translateY(1px);
+      box-shadow: 0 1px 0 rgba(74, 53, 37, 0.85);
+    }
+
+    .download-float-btn {
+      position: absolute;
+      left: clamp(10px, 1.6%, 18px);
+      bottom: clamp(8px, 1.5%, 14px);
+      z-index: 20;
+      opacity: 0.86;
+      padding: clamp(4px, 0.45vw, 6px) clamp(9px, 1vw, 13px);
+      font-size: clamp(10.5px, 1vw, 12.5px);
+    }
+    .download-float-btn:hover {
+      opacity: 1;
+    }
+
+    .timer-display {
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.03em;
+      min-width: 3.3em;
+      text-align: center;
+    }
+
+    .hud-divider {
+      width: 1.5px;
+      height: 14px;
+      background: rgba(74, 53, 37, 0.28);
+      border-radius: 2px;
+    }
+
+    .hud-mini-btn {
+      background: #f2dfc2;
+      border: 1.5px solid var(--ink);
+      border-radius: 999px;
+      padding: 2px clamp(7px, 0.7vw, 10px);
+      font-size: clamp(10px, 1vw, 12.5px);
+      font-weight: 700;
+      color: var(--ink);
+      cursor: pointer;
+      font-family: inherit;
+      line-height: 1.3;
+      transition: background-color 140ms ease, transform 120ms ease;
+      white-space: nowrap;
+    }
+    .hud-mini-btn:hover {
+      background: #fae9ce;
+      transform: translateY(-1px);
+    }
+    .hud-mini-btn:active {
+      transform: translateY(0.5px);
+    }
+    .hud-mini-btn.accent {
+      background: #e7f0e3;
+    }
+    .hud-mini-btn.accent:hover {
+      background: #d7e8d0;
+    }
+
+    .water-count {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      font-variant-numeric: tabular-nums;
+      color: #2c6788;
+    }
+
+    .exam-capsule {
+      background: rgba(247, 239, 222, 0.94);
+    }
+    .exam-days-badge {
+      color: #b4532a;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* 30-Min Silent Amber Break Banner */
+    .break-banner {
+      position: absolute;
+      top: clamp(46px, 8.2%, 66px);
+      left: 50%;
+      transform: translateX(-50%) translateY(-14px);
+      z-index: 25;
+      display: flex;
+      align-items: center;
+      gap: clamp(10px, 1.3vw, 16px);
+      background: linear-gradient(135deg, #fff8e6 0%, #fce8be 100%);
+      border: 2.5px solid #9d5e1e;
+      border-radius: 20px;
+      padding: clamp(8px, 1vw, 13px) clamp(14px, 1.6vw, 22px);
+      max-width: 88%;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 420ms ease, transform 420ms cubic-bezier(0.16, 1, 0.3, 1);
+      box-shadow: 0 0 0 0 var(--amber-glow), 0 8px 24px rgba(122, 73, 21, 0.28);
+    }
+    .break-banner.active {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateX(-50%) translateY(0);
+      animation: amberGlowPulse 2.6s ease-in-out infinite;
+    }
+    @keyframes amberGlowPulse {
+      0%, 100% {
+        box-shadow: 0 0 18px 4px rgba(246, 186, 86, 0.55), 0 8px 24px rgba(122, 73, 21, 0.25);
+      }
+      50% {
+        box-shadow: 0 0 32px 10px rgba(246, 186, 86, 0.85), 0 10px 28px rgba(157, 94, 30, 0.35);
+      }
+    }
+    .break-text {
+      font-size: clamp(12px, 1.25vw, 15px);
+      font-weight: 700;
+      color: #5c3715;
+      line-height: 1.45;
+    }
+    .break-btn {
+      flex-shrink: 0;
+      background: linear-gradient(180deg, #f0ab4c 0%, #d98929 100%);
+      color: #fffdf8;
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      padding: clamp(6px, 0.7vw, 9px) clamp(12px, 1.4vw, 18px);
+      font-size: clamp(11.5px, 1.15vw, 14px);
+      font-weight: 800;
+      font-family: inherit;
+      cursor: pointer;
+      box-shadow: 0 3px 0 var(--ink);
+      white-space: nowrap;
+      transition: transform 140ms ease, filter 140ms ease;
+    }
+    .break-btn:hover {
+      filter: brightness(1.06);
+      transform: translateY(-1px);
+    }
+    .break-btn:active {
+      transform: translateY(1px);
+      box-shadow: 0 1px 0 var(--ink);
+    }
+
+    /* Teddy Speech Bubble */
+    .speech-bubble {
+      position: absolute;
+      z-index: 22;
+      max-width: min(290px, 34%);
+      background: rgba(255, 251, 242, 0.96);
+      border: 2.2px solid var(--ink);
+      border-radius: 18px;
+      padding: clamp(7px, 0.9vw, 11px) clamp(11px, 1.3vw, 16px);
+      font-size: clamp(11.5px, 1.18vw, 14.5px);
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.45;
+      box-shadow: 0 4px 0 rgba(74, 53, 37, 0.22);
+      pointer-events: none;
+      transform: translate(-50%, -100%) scale(0.92);
+      opacity: 0;
+      transition: opacity 260ms ease, transform 280ms cubic-bezier(0.16, 1, 0.3, 1);
+      text-align: center;
+    }
+    .speech-bubble.visible {
+      opacity: 1;
+      transform: translate(-50%, -100%) scale(1);
+    }
+    .speech-bubble::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      bottom: -9px;
+      transform: translateX(-50%) rotate(45deg);
+      width: 14px;
+      height: 14px;
+      background: rgba(255, 251, 242, 0.96);
+      border-right: 2.2px solid var(--ink);
+      border-bottom: 2.2px solid var(--ink);
+      border-radius: 0 0 3px 0;
+    }
+
+    /* Floating FX Layer */
+    .fx-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 21;
+    }
+    .fx-particle {
+      position: absolute;
+      font-size: clamp(16px, 1.9vw, 24px);
+      transform: translate(-50%, -50%);
+      animation: floatParticle 1.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      filter: drop-shadow(0 2px 2px rgba(74, 53, 37, 0.22));
+    }
+    @keyframes floatParticle {
+      0% {
+        opacity: 0;
+        transform: translate(-50%, -30%) scale(0.55) rotate(-8deg);
+      }
+      18% {
+        opacity: 1;
+        transform: translate(calc(-50% + var(--dx, 0px) * 0.3), -65%) scale(1.12) rotate(5deg);
+      }
+      100% {
+        opacity: 0;
+        transform: translate(calc(-50% + var(--dx, 0px)), -195%) scale(0.9) rotate(var(--rot, 10deg));
+      }
+    }
+
+    .carpet-ripple {
+      position: absolute;
+      width: 44px;
+      height: 20px;
+      border: 2.5px solid rgba(253, 246, 233, 0.92);
+      border-radius: 50%;
+      transform: translate(-50%, -50%) scale(0.4);
+      animation: rippleOut 680ms ease-out forwards;
+    }
+    @keyframes rippleOut {
+      0% {
+        opacity: 0.95;
+        transform: translate(-50%, -50%) scale(0.35);
+      }
+      100% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(2.1);
+      }
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: absolute;
+      inset: 0;
+      background: rgba(42, 29, 20, 0.52);
+      backdrop-filter: blur(2px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 40;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 220ms ease;
+      padding: 14px;
+    }
+    .modal-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-card {
+      background: var(--paper);
+      border: 3px solid var(--ink);
+      border-radius: 22px;
+      box-shadow: 0 12px 0 rgba(74, 53, 37, 0.32), 0 22px 44px rgba(24, 15, 9, 0.42);
+      color: var(--ink);
+      max-height: 92%;
+      overflow-y: auto;
+      transform: scale(0.94) translateY(8px);
+      transition: transform 240ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .modal-backdrop.open .modal-card {
+      transform: scale(1) translateY(0);
+    }
+
+    /* Name Modal */
+    .name-card {
+      width: min(410px, 92%);
+      padding: clamp(18px, 2.4vw, 28px);
+      text-align: center;
+    }
+    .name-card h2 {
+      margin: 6px 0 8px;
+      font-size: clamp(18px, 2vw, 22px);
+      color: var(--ink);
+    }
+    .name-card p {
+      margin: 0 0 16px;
+      font-size: clamp(12.5px, 1.3vw, 14px);
+      color: var(--ink-soft);
+      line-height: 1.5;
+    }
+    .storybook-input {
+      width: 100%;
+      padding: 10px 14px;
+      font-size: 16px;
+      font-weight: 700;
+      font-family: inherit;
+      color: var(--ink);
+      background: #fffdf8;
+      border: 2.2px solid var(--ink);
+      border-radius: 14px;
+      outline: none;
+      text-align: center;
+      transition: box-shadow 160ms ease;
+    }
+    .storybook-input:focus {
+      box-shadow: 0 0 0 3px rgba(232, 164, 74, 0.4);
+    }
+    .modal-actions {
+      margin-top: 16px;
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+    }
+    .primary-btn {
+      background: linear-gradient(180deg, #d79c63 0%, #c08149 100%);
+      color: #fffdf8;
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      padding: 9px 22px;
+      font-size: 14.5px;
+      font-weight: 800;
+      font-family: inherit;
+      cursor: pointer;
+      box-shadow: 0 3px 0 var(--ink);
+      transition: transform 130ms ease, filter 130ms ease;
+    }
+    .primary-btn:hover {
+      filter: brightness(1.05);
+      transform: translateY(-1px);
+    }
+    .primary-btn:active {
+      transform: translateY(1px);
+      box-shadow: 0 1px 0 var(--ink);
+    }
+    .ghost-btn {
+      background: #f1e4cf;
+      color: var(--ink);
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      padding: 9px 18px;
+      font-size: 14px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      transition: background-color 140ms ease;
+    }
+    .ghost-btn:hover {
+      background: #e7d5b8;
+    }
+
+    /* Otter Calendar Modal */
+    .calendar-card {
+      width: min(760px, 95%);
+      padding: clamp(14px, 2vw, 22px);
+    }
+    .cal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 12px;
+      border-bottom: 2px dashed rgba(74, 53, 37, 0.22);
+      margin-bottom: 14px;
+    }
+    .cal-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .cal-title-wrap h2 {
+      margin: 0;
+      font-size: clamp(16px, 1.8vw, 20px);
+    }
+    .cal-close {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 2px solid var(--ink);
+      background: #f3e4cc;
+      color: var(--ink);
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: inherit;
+    }
+    .cal-close:hover {
+      background: #ebd3b0;
+    }
+
+    .cal-body {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+    @media (max-width: 680px) {
+      .cal-body {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .cal-month-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      gap: 6px;
+    }
+    .cal-month-label {
+      font-size: 15.5px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+    .cal-nav-btn {
+      background: #f4e6cf;
+      border: 1.8px solid var(--ink);
+      border-radius: 10px;
+      padding: 4px 10px;
+      font-weight: 800;
+      font-family: inherit;
+      color: var(--ink);
+      cursor: pointer;
+      font-size: 13px;
+    }
+    .cal-nav-btn:hover {
+      background: #ead5b3;
+    }
+
+    .cal-weekdays {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      text-align: center;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--ink-soft);
+      margin-bottom: 6px;
+    }
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 4px;
+    }
+    .cal-day {
+      position: relative;
+      aspect-ratio: 1 / 0.92;
+      min-height: 34px;
+      border-radius: 10px;
+      border: 1.5px solid transparent;
+      background: rgba(255, 253, 248, 0.72);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-variant-numeric: tabular-nums;
+      transition: background-color 120ms ease, transform 120ms ease, border-color 120ms ease;
+    }
+    .cal-day:hover:not(:disabled) {
+      background: #fae8cb;
+      border-color: rgba(74, 53, 37, 0.45);
+    }
+    .cal-day.empty {
+      background: transparent;
+      cursor: default;
+    }
+    .cal-day.today {
+      background: #f8dfb5;
+      border-color: #c87a28;
+      color: #7c3f0e;
+    }
+    .cal-day.selected {
+      background: #89a385;
+      border-color: var(--ink);
+      color: #fffdf8;
+      box-shadow: 0 2px 0 var(--ink);
+    }
+    .cal-day-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #d96b38;
+      margin-top: 2px;
+    }
+    .cal-day.selected .cal-day-dot {
+      background: #fff3b8;
+    }
+
+    .cal-side {
+      background: rgba(246, 234, 212, 0.75);
+      border: 2px solid rgba(74, 53, 37, 0.25);
+      border-radius: 16px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .cal-selected-date {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--sage-dark);
+      font-variant-numeric: tabular-nums;
+    }
+    .cal-add-row {
+      display: flex;
+      gap: 6px;
+    }
+    .cal-add-row .storybook-input {
+      text-align: left;
+      font-size: 13.5px;
+      padding: 7px 10px;
+      border-radius: 11px;
+    }
+    .cal-add-btn {
+      flex-shrink: 0;
+      background: var(--sage);
+      color: #fffdf8;
+      border: 2px solid var(--ink);
+      border-radius: 11px;
+      padding: 7px 12px;
+      font-size: 13px;
+      font-weight: 800;
+      font-family: inherit;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .cal-add-btn:hover {
+      background: #779473;
+    }
+
+    .exam-list-title {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--ink-soft);
+      margin-top: 2px;
+    }
+    .exam-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-height: 185px;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+    .exam-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: #fffdf8;
+      border: 1.6px solid rgba(74, 53, 37, 0.32);
+      border-radius: 12px;
+      padding: 7px 10px;
+      font-size: 13px;
+    }
+    .exam-item.priority {
+      background: #fff7e3;
+      border-color: #c87a28;
+    }
+    .exam-item-info {
+      min-width: 0;
+    }
+    .exam-item-name {
+      font-weight: 800;
+      color: var(--ink);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .exam-item-meta {
+      font-size: 11.5px;
+      color: var(--ink-soft);
+      font-variant-numeric: tabular-nums;
+    }
+    .exam-del-btn {
+      background: transparent;
+      border: none;
+      color: #9b5a42;
+      font-weight: 800;
+      cursor: pointer;
+      font-size: 14px;
+      padding: 2px 6px;
+      border-radius: 6px;
+      flex-shrink: 0;
+    }
+    .exam-del-btn:hover {
+      background: rgba(155, 90, 66, 0.14);
+    }
+    .exam-empty {
+      font-size: 12.5px;
+      color: var(--ink-soft);
+      text-align: center;
+      padding: 14px 6px;
+    }
+
+    /* ==========================================
+       SVG ANIMATIONS (PURE VISUAL, ZERO AUDIO)
+       ========================================== */
+
+    /* Teddy Bear Breathing (Studying) */
+    #teddy-body-rig {
+      transform-origin: 0px 30px;
+    }
+    .teddy-studying #teddy-body-rig {
+      animation: teddyBreathe 3.4s ease-in-out infinite;
+    }
+    @keyframes teddyBreathe {
+      0%, 100% { transform: scaleY(1) translateY(0px); }
+      50% { transform: scaleY(1.024) translateY(-1.8px); }
+    }
+
+    /* Teddy Head Dozing */
+    #teddy-head-rig {
+      transform-origin: 0px -10px;
+      transition: transform 650ms ease-in-out;
+    }
+    .teddy-dozing #teddy-head-rig {
+      animation: teddyNod 3.2s ease-in-out infinite;
+    }
+    @keyframes teddyNod {
+      0%, 100% { transform: rotate(-6deg) translateY(5px); }
+      45% { transform: rotate(-14deg) translateY(10px); }
+      65% { transform: rotate(-11deg) translateY(8px); }
+    }
+    .teddy-dozing #teddy-glasses {
+      transform: translateY(4px) rotate(3deg);
+    }
+
+    /* Floating Zzz */
+    #teddy-zzz {
+      opacity: 0;
+      transition: opacity 400ms ease;
+    }
+    .teddy-dozing #teddy-zzz {
+      opacity: 1;
+    }
+    .zzz-1 { animation: zzzFloat 2.4s ease-in-out infinite; }
+    .zzz-2 { animation: zzzFloat 2.4s ease-in-out 0.8s infinite; }
+    .zzz-3 { animation: zzzFloat 2.4s ease-in-out 1.6s infinite; }
+    @keyframes zzzFloat {
+      0% { opacity: 0; transform: translate(0, 8px) scale(0.7); }
+      30% { opacity: 0.95; }
+      100% { opacity: 0; transform: translate(12px, -28px) scale(1.15); }
+    }
+
+    /* Teddy Waking Up Rub Eye */
+    .teddy-waking #teddy-arm-right {
+      animation: rubEye 0.55s ease-in-out infinite alternate;
+    }
+    @keyframes rubEye {
+      0% { transform: rotate(-115deg) translate(-8px, -12px); }
+      100% { transform: rotate(-132deg) translate(-6px, -18px); }
+    }
+
+    /* Teddy Walking Waddle */
+    .teddy-walking #teddy-body-rig {
+      animation: teddyWaddle 0.52s ease-in-out infinite;
+    }
+    @keyframes teddyWaddle {
+      0%, 100% { transform: rotate(-4deg) translateY(0px); }
+      25% { transform: rotate(0deg) translateY(-4px); }
+      50% { transform: rotate(4deg) translateY(0px); }
+      75% { transform: rotate(0deg) translateY(-4px); }
+    }
+    .teddy-walking #teddy-leg-left {
+      transform-origin: -16px 38px;
+      animation: legStepA 0.52s ease-in-out infinite;
+    }
+    .teddy-walking #teddy-leg-right {
+      transform-origin: 16px 38px;
+      animation: legStepB 0.52s ease-in-out infinite;
+    }
+    @keyframes legStepA {
+      0%, 100% { transform: translateY(0px) rotate(8deg); }
+      50% { transform: translateY(-6px) rotate(-10deg); }
+    }
+    @keyframes legStepB {
+      0%, 100% { transform: translateY(-6px) rotate(-10deg); }
+      50% { transform: translateY(0px) rotate(8deg); }
+    }
+
+    /* Teddy Happy Jump on Click */
+    .teddy-happy #teddy-body-rig {
+      animation: teddyHop 0.45s cubic-bezier(0.22, 1, 0.36, 1) 2;
+    }
+    @keyframes teddyHop {
+      0%, 100% { transform: translateY(0) scale(1); }
+      45% { transform: translateY(-13px) scale(1.03, 0.98); }
+    }
+
+    /* Teddy 30-Min Break: Stretch + Drink Blue Water Cup */
+    #teddy-arm-left {
+      transform-origin: -28px 2px;
+      transition: transform 360ms ease;
+    }
+    #teddy-arm-right {
+      transform-origin: 28px 2px;
+      transition: transform 360ms ease;
+    }
+    .teddy-stretch #teddy-body-rig {
+      animation: stretchBody 3.6s ease-in-out infinite;
+    }
+    @keyframes stretchBody {
+      0%, 100% { transform: scaleY(1) rotate(0deg); }
+      22% { transform: scaleY(1.07) translateY(-4px) rotate(-4deg); }
+      45% { transform: scaleY(1.07) translateY(-4px) rotate(4deg); }
+      72% { transform: scaleY(1.02) translateY(-1px) rotate(0deg); }
+    }
+    .teddy-stretch #teddy-arm-left {
+      animation: stretchArmLeft 3.6s ease-in-out infinite;
+    }
+    .teddy-stretch #teddy-arm-right {
+      animation: stretchArmRight 3.6s ease-in-out infinite;
+    }
+    @keyframes stretchArmLeft {
+      0%, 52% { transform: rotate(138deg) translate(2px, -4px); }
+      68%, 90% { transform: rotate(22deg); }
+      100% { transform: rotate(138deg) translate(2px, -4px); }
+    }
+    @keyframes stretchArmRight {
+      0%, 52% { transform: rotate(-138deg) translate(-2px, -4px); }
+      68%, 90% { transform: rotate(-88deg) translate(-6px, -6px); }
+      100% { transform: rotate(-138deg) translate(-2px, -4px); }
+    }
+    #teddy-blue-cup {
+      opacity: 0;
+      transition: opacity 320ms ease;
+    }
+    .teddy-stretch #teddy-blue-cup {
+      opacity: 1;
+      animation: cupLift 3.6s ease-in-out infinite;
+    }
+    @keyframes cupLift {
+      0%, 48% { opacity: 0.96; transform: translate(42px, -30px) rotate(10deg); }
+      65%, 86% { opacity: 1; transform: translate(12px, -11px) rotate(-26deg); }
+      100% { opacity: 0.96; transform: translate(42px, -30px) rotate(10deg); }
+    }
+    #stretch-sparkles {
+      opacity: 0;
+    }
+    .teddy-stretch #stretch-sparkles {
+      opacity: 1;
+      animation: sparklePulse 1.8s ease-in-out infinite;
+    }
+    @keyframes sparklePulse {
+      0%, 100% { opacity: 0.45; transform: scale(0.95); }
+      50% { opacity: 1; transform: scale(1.08); }
+    }
+
+    /* Open Book Page Turn */
+    #turning-page {
+      transform-origin: 1014px 519px;
+      opacity: 0;
+    }
+    #turning-page.flipping {
+      animation: pageFlip 1.05s cubic-bezier(0.42, 0, 0.24, 1) forwards;
+    }
+    @keyframes pageFlip {
+      0% { opacity: 0; transform: scaleX(1) skewY(0deg); }
+      15% { opacity: 0.95; transform: scaleX(0.85) skewY(-8deg); }
+      50% { opacity: 1; transform: scaleX(0.08) skewY(-16deg); }
+      85% { opacity: 0.95; transform: scaleX(-0.88) skewY(7deg); }
+      100% { opacity: 0; transform: scaleX(-1) skewY(0deg); }
+    }
+
+    /* Easter Egg Wiggle Animations */
+    .wiggle-anim {
+      animation: eggWiggle 0.65s ease-in-out;
+    }
+    @keyframes eggWiggle {
+      0%, 100% { transform: rotate(0deg) scale(1); }
+      20% { transform: rotate(-10deg) scale(1.06); }
+      45% { transform: rotate(9deg) scale(1.06); }
+      70% { transform: rotate(-6deg) scale(1.02); }
+    }
+
+    .sip-anim {
+      animation: mugSip 0.65s ease-in-out;
+    }
+    @keyframes mugSip {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      40% { transform: translateY(-8px) rotate(-14deg); }
+      75% { transform: translateY(-2px) rotate(4deg); }
+    }
+
+    .lamp-pull-anim {
+      animation: lampPull 0.38s ease-out;
+    }
+    @keyframes lampPull {
+      0%, 100% { transform: translateY(0); }
+      45% { transform: translateY(7px); }
+    }
+
+    /* Steam from Ceramic Mug */
+    .steam-wisp {
+      animation: steamRise 3.2s ease-in-out infinite;
+    }
+    .steam-wisp.w2 {
+      animation-delay: 1.5s;
+    }
+    @keyframes steamRise {
+      0% { opacity: 0; transform: translateY(6px); }
+      35% { opacity: 0.55; }
+      100% { opacity: 0; transform: translateY(-16px) translateX(3px); }
+    }
+
+    /* Window Weather Animations */
+    .cloud-drift-slow {
+      animation: cloudDrift 34s linear infinite;
+    }
+    .cloud-drift-med {
+      animation: cloudDrift 24s linear infinite;
+    }
+    @keyframes cloudDrift {
+      0% { transform: translateX(-110px); }
+      100% { transform: translateX(460px); }
+    }
+
+    .star-twinkle {
+      animation: starTwinkle 2.8s ease-in-out infinite;
+    }
+    .star-twinkle.s2 { animation-delay: 0.9s; animation-duration: 3.4s; }
+    .star-twinkle.s3 { animation-delay: 1.7s; animation-duration: 2.3s; }
+    @keyframes starTwinkle {
+      0%, 100% { opacity: 0.35; transform: scale(0.85); }
+      50% { opacity: 1; transform: scale(1.18); }
+    }
+
+    /* Raindrops */
+    #weather-rain {
+      opacity: 0;
+      transition: opacity 700ms ease;
+    }
+    .weather-rain #weather-rain {
+      opacity: 1;
+    }
+    .rain-drop {
+      animation: rainFall 1.05s linear infinite;
+    }
+    @keyframes rainFall {
+      0% { transform: translate(14px, -40px); opacity: 0; }
+      15% { opacity: 0.72; }
+      85% { opacity: 0.72; }
+      100% { transform: translate(-24px, 290px); opacity: 0; }
+    }
+
+    /* Snowflakes */
+    #weather-snow {
+      opacity: 0;
+      transition: opacity 700ms ease;
+    }
+    .weather-snow #weather-snow {
+      opacity: 1;
+    }
+    .snow-flake {
+      animation: snowFall 5.6s linear infinite;
+    }
+    @keyframes snowFall {
+      0% { transform: translate(0px, -25px); opacity: 0; }
+      15% { opacity: 0.92; }
+      50% { transform: translate(16px, 145px); opacity: 0.92; }
+      85% { opacity: 0.85; }
+      100% { transform: translate(-10px, 295px); opacity: 0; }
+    }
+
+    /* Cloudy Atmosphere Tint */
+    #weather-clouds-extra {
+      opacity: 0;
+      transition: opacity 700ms ease;
+    }
+    .weather-cloudy #weather-clouds-extra,
+    .weather-rain #weather-clouds-extra,
+    .weather-snow #weather-clouds-extra {
+      opacity: 1;
+    }
+
+    /* Lamp Light Glow */
+    #lamp-glow-layer {
+      opacity: 0;
+      transition: opacity 420ms ease;
+      pointer-events: none;
+    }
+    .lamp-on #lamp-glow-layer {
+      opacity: 1;
+    }
+
+    /* Night / Dusk Ambient Room Veil */
+    #ambient-veil {
+      transition: fill-opacity 900ms ease, fill 900ms ease;
+      pointer-events: none;
+    }
+
+    #window-sunbeams {
+      transition: opacity 900ms ease;
+      pointer-events: none;
+    }
+    .weather-rain #window-sunbeams,
+    .weather-snow #window-sunbeams {
+      opacity: 0.08 !important;
+    }
+    .weather-cloudy #window-sunbeams {
+      opacity: 0.2 !important;
+    }
+
+    /* Omikuji Cylinder Shake & Stick Pop (Pure Visual, Zero Audio) */
+    #omikuji-cylinder {
+      transform-origin: 0px 0px;
+    }
+    .omikuji-shaking #omikuji-cylinder {
+      animation: omikujiShake 0.56s cubic-bezier(0.36, 0.07, 0.19, 0.97);
+    }
+    @keyframes omikujiShake {
+      0%, 100% { transform: rotate(0deg) translateY(0px); }
+      15% { transform: rotate(-11deg) translateY(-4px); }
+      32% { transform: rotate(10deg) translateY(-7px); }
+      50% { transform: rotate(-9deg) translateY(-5px); }
+      68% { transform: rotate(8deg) translateY(-3px); }
+      85% { transform: rotate(-4deg) translateY(-1px); }
+    }
+    #omikuji-stick {
+      transition: transform 340ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .omikuji-shaking #omikuji-stick {
+      animation: stickPop 0.56s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    @keyframes stickPop {
+      0% { transform: translateY(0px); }
+      45% { transform: translateY(-2px); }
+      78% { transform: translateY(-22px); }
+      100% { transform: translateY(-14px); }
+    }
+
+    /* Omikuji Fortune Modal (Japanese Washi Slip + Daily History) */
+    .omikuji-card {
+      width: min(740px, 95%);
+      padding: clamp(14px, 2vw, 22px);
+    }
+    .omikuji-body {
+      display: grid;
+      grid-template-columns: 1.15fr 0.95fr;
+      gap: 16px;
+      align-items: stretch;
+    }
+    @media (max-width: 680px) {
+      .omikuji-body {
+        grid-template-columns: 1fr;
+      }
+    }
+    .omikuji-slip {
+      position: relative;
+      background: #fffdf6;
+      border: 2.5px solid #c8563c;
+      border-radius: 14px;
+      padding: 14px 16px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: inset 0 0 0 4px #fffdf6, inset 0 0 0 5.5px rgba(200, 86, 60, 0.36);
+      transition: transform 240ms cubic-bezier(0.16, 1, 0.3, 1), opacity 220ms ease;
+    }
+    .omikuji-slip.revealing {
+      animation: slipReveal 360ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    @keyframes slipReveal {
+      0% { opacity: 0.35; transform: translateY(8px) scale(0.97); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .omikuji-slip.grade-daikichi {
+      background: linear-gradient(180deg, #fffdf4 0%, #fff6dd 100%);
+      border-color: #c8563c;
+    }
+    .omikuji-slip-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 800;
+      color: #a64933;
+      border-bottom: 1.5px dashed rgba(200, 86, 60, 0.32);
+      padding-bottom: 8px;
+      font-variant-numeric: tabular-nums;
+    }
+    .omikuji-for {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--ink-soft);
+      text-align: center;
+      margin-top: 2px;
+    }
+    .omikuji-message {
+      font-size: clamp(14.5px, 1.55vw, 17px);
+      font-weight: 700;
+      line-height: 1.68;
+      color: var(--ink);
+      text-align: center;
+      padding: 4px 6px;
+      text-wrap: balance;
+    }
+    .omikuji-tip {
+      background: rgba(246, 234, 212, 0.72);
+      border-radius: 10px;
+      padding: 8px 11px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink-soft);
+      text-align: center;
+      line-height: 1.45;
+    }
+    .omikuji-grade-footer {
+      border-top: 1.5px dashed rgba(200, 86, 60, 0.32);
+      padding-top: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+    .omikuji-stamp {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 96px;
+      padding: 5px 18px;
+      border: 3px solid #c8563c;
+      border-radius: 10px;
+      color: #c8563c;
+      font-size: clamp(22px, 2.5vw, 28px);
+      font-weight: 900;
+      letter-spacing: 0.16em;
+      padding-left: calc(18px + 0.16em);
+      background: rgba(255, 250, 242, 0.9);
+      box-shadow: 0 2px 0 rgba(200, 86, 60, 0.22);
+    }
+    .omikuji-stamp.is-daikichi {
+      color: #b83b24;
+      border-color: #c8563c;
+      background: linear-gradient(180deg, #fff5d6 0%, #fde6a8 100%);
+      box-shadow: 0 0 14px rgba(232, 164, 74, 0.45), 0 2px 0 rgba(184, 59, 36, 0.28);
+    }
+    .omikuji-stamp.is-chukichi {
+      color: #b94f35;
+      border-color: #c9684a;
+      background: #fff4ea;
+    }
+    .omikuji-stamp.is-kichi {
+      color: #4f734c;
+      border-color: #6a8d67;
+      background: #f2f7f0;
+    }
+    .omikuji-grade-note {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink-soft);
+      text-align: center;
+    }
+    .omikuji-actions {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 2px;
+    }
+
+    .omikuji-history-panel {
+      background: rgba(246, 234, 212, 0.72);
+      border: 2px solid rgba(74, 53, 37, 0.22);
+      border-radius: 14px;
+      padding: 12px 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .omikuji-history-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .omikuji-history-title {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+    .omikuji-history-count {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink-soft);
+      font-variant-numeric: tabular-nums;
+    }
+    .omikuji-history-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-height: 258px;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+    .omikuji-history-item {
+      width: 100%;
+      text-align: left;
+      font-family: inherit;
+      background: #fffdf8;
+      border: 1.6px solid rgba(74, 53, 37, 0.26);
+      border-radius: 11px;
+      padding: 8px 10px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      transition: background-color 140ms ease, border-color 140ms ease, transform 120ms ease;
+    }
+    .omikuji-history-item:hover {
+      background: #fff7e6;
+      border-color: rgba(74, 53, 37, 0.55);
+    }
+    .omikuji-history-item.active {
+      background: #fff4db;
+      border-color: #c8563c;
+      box-shadow: 0 2px 0 rgba(200, 86, 60, 0.22);
+    }
+    .omikuji-hist-text {
+      min-width: 0;
+      flex: 1;
+    }
+    .omikuji-hist-excerpt {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .omikuji-hist-time {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ink-soft);
+      font-variant-numeric: tabular-nums;
+      margin-top: 2px;
+    }
+    .omikuji-hist-grade {
+      flex-shrink: 0;
+      font-size: 12.5px;
+      font-weight: 900;
+      color: #c8563c;
+      letter-spacing: 0.05em;
+    }
+    .omikuji-hist-grade.is-kichi {
+      color: #4f734c;
+    }
+
+    /* Reduced Motion Safety */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+<script src="/_aistudio-iframe.js?v=659ba4cc"></script></head>
+<body>
+  <main class="stage-shell weather-clear" id="stage" aria-label="泰迪熊陪讀小書房">
+    <!-- Top HUD Controls -->
+    <header class="hud-top">
+      <div class="hud-group">
+        <button type="button" class="hud-capsule" id="btn-name" title="點擊修改專屬稱呼">
+          <span>🧸 陪 <span id="hud-username">Shirley</span> 讀書中 ✎</span>
+        </button>
+      </div>
+
+      <div class="hud-group">
+        <button type="button" class="hud-capsule exam-capsule" id="btn-exam-pill" title="開啟水獺月曆與考試倒數">
+          <span id="hud-exam-text">🦦 設定考試倒數</span>
+        </button>
+
+        <div class="hud-capsule" role="region" aria-label="30分鐘靜音倒數計時器">
+          <span class="timer-display" id="hud-timer">30:00</span>
+          <span class="hud-divider" aria-hidden="true"></span>
+          <span class="water-count" id="hud-water" title="今日喝水次數">💧 0</span>
+          <button type="button" class="hud-mini-btn" id="btn-timer-toggle" title="暫停或繼續倒數">⏸</button>
+          <button type="button" class="hud-mini-btn accent" id="btn-test-break" title="立刻體驗喝水伸展提醒">動一動</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- 30-Minute Silent Break Reminder Banner -->
+    <section class="break-banner" id="break-banner" aria-live="polite">
+      <div class="break-text" id="break-message">
+        Shirley，已經專心讀 30 分鐘囉！起來伸個懶腰、喝口水、看看遠方休息一下吧 🌿
+      </div>
+      <button type="button" class="break-btn" id="btn-break-done">我喝完水動一動囉！</button>
+    </section>
+
+    <!-- Teddy Bear Dynamic Speech Bubble -->
+    <div class="speech-bubble" id="speech-bubble" role="status" aria-live="polite"></div>
+
+    <!-- Floating Hearts / Clovers / Scallops / Ripples -->
+    <div class="fx-layer" id="fx-layer" aria-hidden="true"></div>
+
+    <!-- One-Click Standalone HTML Download Button -->
+    <button type="button" class="hud-capsule download-float-btn" id="btn-download-html" title="下載最新完整單一 HTML 檔案（可離線直接開啟）">
+      <span>⬇ 下載單檔</span>
+    </button>
+
+    <!-- ============================================================
+         FULL 16:10 HAND-DRAWN JAPANESE STORYBOOK STUDY ROOM SVG
+         ============================================================ -->
+    <svg id="room-svg" viewBox="0 0 1280 800" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="手繪日式泰迪熊小書房場景">
+      <defs>
+        <!-- Washi Paper Wall Texture -->
+        <linearGradient id="wall-grad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#f7eedf" />
+          <stop offset="65%" stop-color="#f2e4ce" />
+          <stop offset="100%" stop-color="#e8d6bc" />
+        </linearGradient>
+
+        <pattern id="washi-pattern" width="60" height="60" patternUnits="userSpaceOnUse">
+          <rect width="60" height="60" fill="none" />
+          <path d="M5 12 Q18 10 28 14 M36 30 Q46 28 56 32 M10 48 Q22 46 32 50" stroke="#d9c4a5" stroke-width="0.7" fill="none" opacity="0.35" />
+          <circle cx="16" cy="26" r="0.8" fill="#cbb18e" opacity="0.3" />
+          <circle cx="48" cy="14" r="0.7" fill="#cbb18e" opacity="0.28" />
+          <circle cx="40" cy="52" r="0.9" fill="#cbb18e" opacity="0.25" />
+        </pattern>
+
+        <!-- Wood Gradients -->
+        <linearGradient id="wainscot-grad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#cf9f70" />
+          <stop offset="100%" stop-color="#b98455" />
+        </linearGradient>
+
+        <linearGradient id="floor-grad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#c38f5e" />
+          <stop offset="55%" stop-color="#b27d4e" />
+          <stop offset="100%" stop-color="#98663d" />
+        </linearGradient>
+
+        <linearGradient id="desk-top-grad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#d49e6b" />
+          <stop offset="100%" stop-color="#b9814e" />
+        </linearGradient>
+
+        <linearGradient id="desk-front-grad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#a56f42" />
+          <stop offset="100%" stop-color="#875631" />
+        </linearGradient>
+
+        <linearGradient id="bookshelf-grad" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#9e693e" />
+          <stop offset="50%" stop-color="#b37b4d" />
+          <stop offset="100%" stop-color="#8e5c34" />
+        </linearGradient>
+
+        <!-- Dynamic Sky Gradient (Updated by JS based on Real Time) -->
+        <linearGradient id="sky-grad" x1="0" y1="0" x2="0" y2="1">
+          <stop id="sky-stop-1" offset="0%" stop-color="#86c5e3" />
+          <stop id="sky-stop-2" offset="58%" stop-color="#b9e2f2" />
+          <stop id="sky-stop-3" offset="100%" stop-color="#f6eed8" />
+        </linearGradient>
+
+        <!-- Sunbeam Gradient -->
+        <linearGradient id="sunbeam-grad" x1="0" y1="0" x2="0.65" y2="1">
+          <stop id="beam-stop-1" offset="0%" stop-color="#fff4cc" stop-opacity="0.45" />
+          <stop id="beam-stop-2" offset="70%" stop-color="#ffe7a3" stop-opacity="0.16" />
+          <stop offset="100%" stop-color="#ffe7a3" stop-opacity="0" />
+        </linearGradient>
+
+        <!-- Showa Banker's Lamp Warm Glow -->
+        <radialGradient id="lamp-radial-glow" cx="50%" cy="35%" r="65%">
+          <stop offset="0%" stop-color="#ffefaa" stop-opacity="0.72" />
+          <stop offset="42%" stop-color="#f8c86a" stop-opacity="0.34" />
+          <stop offset="78%" stop-color="#eba947" stop-opacity="0.1" />
+          <stop offset="100%" stop-color="#eba947" stop-opacity="0" />
+        </radialGradient>
+
+        <linearGradient id="lamp-shade-grad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#2c7a57" />
+          <stop offset="55%" stop-color="#226345" />
+          <stop offset="100%" stop-color="#194d35" />
+        </linearGradient>
+
+        <!-- Teddy Bear Fur Shading -->
+        <radialGradient id="teddy-fur-grad" cx="42%" cy="35%" r="65%">
+          <stop offset="0%" stop-color="#d59f6e" />
+          <stop offset="68%" stop-color="#c68f5e" />
+          <stop offset="100%" stop-color="#ae7749" />
+        </radialGradient>
+
+        <!-- Window Clip Path -->
+        <clipPath id="window-clip">
+          <rect x="356" y="90" width="392" height="274" rx="4" />
+        </clipPath>
+
+        <!-- Soft Hand-Drawn Shadow -->
+        <filter id="soft-shadow" x="-15%" y="-15%" width="130%" height="135%">
+          <feDropShadow dx="0" dy="4" stdDeviation="3.5" flood-color="#4a3525" flood-opacity="0.2" />
+        </filter>
+      </defs>
+
+      <!-- ================= 1. ROOM ARCHITECTURE ================= -->
+      <!-- Upper Washi Wall -->
+      <rect x="0" y="0" width="1280" height="390" fill="url(#wall-grad)" />
+      <rect x="0" y="0" width="1280" height="390" fill="url(#washi-pattern)" />
+
+      <!-- Wooden Wainscoting (Lower Wall Paneling) -->
+      <rect x="0" y="390" width="1280" height="126" fill="url(#wainscot-grad)" stroke="#4a3525" stroke-width="2.5" />
+      <!-- Wainscoting Recessed Panels -->
+      <g stroke="#7d5030" stroke-width="2" fill="#c39061" opacity="0.72">
+        <rect x="28" y="408" width="96" height="86" rx="4" />
+        <rect x="142" y="408" width="96" height="86" rx="4" />
+        <rect x="256" y="408" width="96" height="86" rx="4" />
+        <rect x="370" y="408" width="112" height="86" rx="4" />
+        <rect x="500" y="408" width="112" height="86" rx="4" />
+        <rect x="630" y="408" width="112" height="86" rx="4" />
+        <rect x="760" y="408" width="112" height="86" rx="4" />
+        <rect x="890" y="408" width="112" height="86" rx="4" />
+        <rect x="1020" y="408" width="112" height="86" rx="4" />
+        <rect x="1150" y="408" width="102" height="86" rx="4" />
+      </g>
+      <!-- Chair Rail Trim -->
+      <rect x="0" y="382" width="1280" height="14" fill="#a87347" stroke="#4a3525" stroke-width="2.5" />
+      <!-- Baseboard -->
+      <rect x="0" y="506" width="1280" height="16" fill="#8c5a35" stroke="#4a3525" stroke-width="2.5" />
+
+      <!-- Warm Old Wood Floor -->
+      <rect x="0" y="522" width="1280" height="278" fill="url(#floor-grad)" />
+      <!-- Floorboard Horizontal Planks & Perspective Seams -->
+      <g stroke="#6f4627" stroke-width="1.8" opacity="0.48" stroke-linecap="round">
+        <line x1="0" y1="556" x2="1280" y2="556" />
+        <line x1="0" y1="596" x2="1280" y2="596" />
+        <line x1="0" y1="642" x2="1280" y2="642" />
+        <line x1="0" y1="694" x2="1280" y2="694" />
+        <line x1="0" y1="750" x2="1280" y2="750" />
+        <!-- Plank Vertical Joints -->
+        <line x1="210" y1="522" x2="195" y2="556" />
+        <line x1="590" y1="522" x2="588" y2="556" />
+        <line x1="940" y1="522" x2="956" y2="556" />
+        <line x1="340" y1="556" x2="322" y2="596" />
+        <line x1="780" y1="556" x2="790" y2="596" />
+        <line x1="1120" y1="556" x2="1142" y2="596" />
+        <line x1="150" y1="596" x2="128" y2="642" />
+        <line x1="510" y1="596" x2="504" y2="642" />
+        <line x1="890" y1="596" x2="906" y2="642" />
+        <line x1="280" y1="642" x2="255" y2="694" />
+        <line x1="720" y1="642" x2="730" y2="694" />
+        <line x1="1060" y1="642" x2="1088" y2="694" />
+        <line x1="420" y1="694" x2="404" y2="750" />
+        <line x1="840" y1="694" x2="858" y2="750" />
+        <line x1="190" y1="750" x2="165" y2="800" />
+        <line x1="650" y1="750" x2="654" y2="800" />
+        <line x1="1010" y1="750" x2="1038" y2="800" />
+      </g>
+
+      <!-- ================= 2. BACK WALL WINDOW & DYNAMIC SKY/WEATHER ================= -->
+      <g id="window-unit">
+        <!-- Window Outer Frame Shadow -->
+        <rect x="342" y="80" width="420" height="296" rx="8" fill="#4a3525" opacity="0.12" />
+
+        <!-- Sky & Outdoor Landscape Clipped Inside Window -->
+        <g clip-path="url(#window-clip)">
+          <!-- Sky Backdrop -->
+          <rect id="sky-rect" x="356" y="90" width="392" height="274" fill="url(#sky-grad)" />
+
+          <!-- Day / Dawn Soft Sun -->
+          <g id="day-sun" opacity="0.9">
+            <circle cx="448" cy="148" r="36" fill="#fff4c4" opacity="0.35" />
+            <circle cx="448" cy="148" r="22" fill="#fff8d6" opacity="0.9" />
+          </g>
+
+          <!-- Night Stars -->
+          <g id="night-stars" opacity="0">
+            <circle class="star-twinkle" cx="395" cy="122" r="2.2" fill="#fff8d2" />
+            <circle class="star-twinkle s2" cx="448" cy="112" r="1.7" fill="#fff8d2" />
+            <circle class="star-twinkle s3" cx="508" cy="136" r="2.5" fill="#fff8d2" />
+            <circle class="star-twinkle" cx="566" cy="110" r="1.8" fill="#fff8d2" />
+            <circle class="star-twinkle s2" cx="628" cy="128" r="2.4" fill="#fff8d2" />
+            <circle class="star-twinkle s3" cx="712" cy="118" r="2" fill="#fff8d2" />
+            <circle class="star-twinkle" cx="422" cy="168" r="1.6" fill="#fff8d2" />
+            <circle class="star-twinkle s2" cx="595" cy="166" r="1.9" fill="#fff8d2" />
+            <circle class="star-twinkle s3" cx="728" cy="164" r="1.6" fill="#fff8d2" />
+            <circle class="star-twinkle" cx="476" cy="196" r="1.5" fill="#fff8d2" />
+          </g>
+
+          <!-- Night Crescent Moon -->
+          <g id="night-moon" opacity="0">
+            <circle cx="678" cy="142" r="26" fill="#fff5c0" opacity="0.22" />
+            <path d="M684 123 A20 20 0 1 0 694 156 A15.5 15.5 0 1 1 684 123 Z" fill="#fff4be" stroke="#e6d28c" stroke-width="1.2" />
+          </g>
+
+          <!-- Gentle Base Clouds -->
+          <g id="weather-clouds-base" opacity="0.88">
+            <g class="cloud-drift-slow">
+              <path d="M395 162 Q405 144 424 148 Q436 134 456 144 Q474 144 476 160 Q482 170 466 172 L398 172 Q386 170 395 162 Z" fill="#fffdf8" opacity="0.88" />
+            </g>
+            <g class="cloud-drift-med" style="animation-delay: -11s;">
+              <path d="M530 190 Q538 176 554 179 Q564 168 580 176 Q594 176 595 189 Q599 197 586 198 L534 198 Q524 196 530 190 Z" fill="#fffdf8" opacity="0.78" />
+            </g>
+          </g>
+
+          <!-- Extra Clouds for Cloudy / Rainy / Snowy Weather -->
+          <g id="weather-clouds-extra">
+            <g class="cloud-drift-med" style="animation-delay: -4s;">
+              <path d="M368 138 Q382 118 408 122 Q425 104 454 118 Q478 118 482 138 Q488 150 468 152 L374 152 Q356 149 368 138 Z" fill="#dce4ea" opacity="0.9" />
+            </g>
+            <g class="cloud-drift-slow" style="animation-delay: -19s;">
+              <path d="M510 156 Q526 132 558 136 Q576 120 606 134 Q630 136 634 155 Q640 168 618 170 L516 170 Q498 167 510 156 Z" fill="#ced9e2" opacity="0.88" />
+            </g>
+          </g>
+
+          <!-- Far Rolling Hills -->
+          <path id="hill-back" d="M350 296 Q445 244 552 276 Q655 236 756 278 L756 370 L350 370 Z" fill="#89aa84" stroke="#4a3525" stroke-width="1.6" />
+          <!-- Front Rolling Meadow -->
+          <path id="hill-front" d="M350 326 Q470 290 595 316 Q685 294 756 318 L756 370 L350 370 Z" fill="#6d9268" stroke="#4a3525" stroke-width="1.8" />
+
+          <!-- Storybook Distant Trees -->
+          <g stroke="#4a3525" stroke-width="1.5" stroke-linejoin="round">
+            <ellipse cx="406" cy="292" rx="16" ry="22" fill="#587c54" />
+            <ellipse cx="424" cy="298" rx="13" ry="18" fill="#688d62" />
+            <ellipse cx="708" cy="288" rx="18" ry="24" fill="#567a52" />
+            <ellipse cx="688" cy="296" rx="14" ry="18" fill="#678c61" />
+          </g>
+
+          <!-- Cozy Distant Cottage on the Hill -->
+          <g id="distant-cottage" transform="translate(612, 266)">
+            <rect x="6" y="20" width="44" height="28" rx="2" fill="#f3e5cc" stroke="#4a3525" stroke-width="1.8" />
+            <polygon points="0,22 28,2 56,22" fill="#b96348" stroke="#4a3525" stroke-width="1.8" stroke-linejoin="round" />
+            <rect x="38" y="4" width="7" height="12" fill="#9c523c" stroke="#4a3525" stroke-width="1.5" />
+            <!-- Cottage Door -->
+            <rect x="23" y="33" width="9" height="15" rx="2" fill="#7d5030" stroke="#4a3525" stroke-width="1.3" />
+            <!-- Cottage Windows (Glow warm amber at dusk & night!) -->
+            <g id="cottage-lights">
+              <rect class="cottage-pane" x="11" y="27" width="8" height="8" rx="1" fill="#7b99ab" stroke="#4a3525" stroke-width="1.2" />
+              <rect class="cottage-pane" x="36" y="27" width="8" height="8" rx="1" fill="#7b99ab" stroke="#4a3525" stroke-width="1.2" />
+            </g>
+          </g>
+
+          <!-- Visual Weather: Gentle Rain Streaks -->
+          <g id="weather-rain" stroke="#e4f1f8" stroke-width="1.8" stroke-linecap="round">
+            <line class="rain-drop" x1="382" y1="85" x2="372" y2="112" style="animation-delay: 0s;" />
+            <line class="rain-drop" x1="420" y1="85" x2="410" y2="114" style="animation-delay: 0.35s;" />
+            <line class="rain-drop" x1="464" y1="85" x2="454" y2="112" style="animation-delay: 0.7s;" />
+            <line class="rain-drop" x1="504" y1="85" x2="494" y2="115" style="animation-delay: 0.15s;" />
+            <line class="rain-drop" x1="548" y1="85" x2="538" y2="112" style="animation-delay: 0.52s;" />
+            <line class="rain-drop" x1="590" y1="85" x2="580" y2="114" style="animation-delay: 0.88s;" />
+            <line class="rain-drop" x1="636" y1="85" x2="626" y2="112" style="animation-delay: 0.28s;" />
+            <line class="rain-drop" x1="680" y1="85" x2="670" y2="115" style="animation-delay: 0.62s;" />
+            <line class="rain-drop" x1="726" y1="85" x2="716" y2="112" style="animation-delay: 0.44s;" />
+            <line class="rain-drop" x1="442" y1="85" x2="432" y2="110" style="animation-delay: 0.92s;" />
+            <line class="rain-drop" x1="568" y1="85" x2="558" y2="110" style="animation-delay: 0.08s;" />
+            <line class="rain-drop" x1="658" y1="85" x2="648" y2="110" style="animation-delay: 0.76s;" />
+          </g>
+
+          <!-- Visual Weather: Soft Falling Snowflakes -->
+          <g id="weather-snow" fill="#ffffff">
+            <circle class="snow-flake" cx="386" cy="95" r="3.4" style="animation-delay: 0s;" />
+            <circle class="snow-flake" cx="430" cy="95" r="2.6" style="animation-delay: 1.4s;" />
+            <circle class="snow-flake" cx="478" cy="95" r="3.8" style="animation-delay: 2.8s;" />
+            <circle class="snow-flake" cx="526" cy="95" r="2.8" style="animation-delay: 0.7s;" />
+            <circle class="snow-flake" cx="574" cy="95" r="3.5" style="animation-delay: 3.6s;" />
+            <circle class="snow-flake" cx="622" cy="95" r="2.5" style="animation-delay: 2.1s;" />
+            <circle class="snow-flake" cx="670" cy="95" r="3.6" style="animation-delay: 4.3s;" />
+            <circle class="snow-flake" cx="718" cy="95" r="3" style="animation-delay: 1.1s;" />
+            <circle class="snow-flake" cx="452" cy="95" r="2.2" style="animation-delay: 4.8s;" />
+            <circle class="snow-flake" cx="600" cy="95" r="2.4" style="animation-delay: 3.1s;" />
+          </g>
+        </g>
+
+        <!-- Window Wooden Frame & 6-Pane Mullions -->
+        <rect x="346" y="80" width="412" height="292" rx="6" fill="none" stroke="#8f5c35" stroke-width="18" />
+        <rect x="338" y="72" width="428" height="308" rx="8" fill="none" stroke="#4a3525" stroke-width="3" />
+        <rect x="355" y="89" width="394" height="275" rx="2" fill="none" stroke="#4a3525" stroke-width="2.5" />
+
+        <!-- Mullion Bars -->
+        <g fill="#9e6a40" stroke="#4a3525" stroke-width="2.2">
+          <rect x="482" y="89" width="10" height="275" />
+          <rect x="614" y="89" width="10" height="275" />
+          <rect x="355" y="218" width="394" height="10" />
+        </g>
+
+        <!-- Soft Linen Curtains (Left & Right) -->
+        <g stroke="#4a3525" stroke-width="2.4" stroke-linejoin="round">
+          <!-- Curtain Rod -->
+          <rect x="316" y="64" width="472" height="9" rx="4.5" fill="#7d5030" />
+          <circle cx="316" cy="68.5" r="7" fill="#9d683f" />
+          <circle cx="788" cy="68.5" r="7" fill="#9d683f" />
+          <!-- Left Curtain -->
+          <path d="M332 73 Q390 73 402 73 Q392 170 364 238 Q386 300 374 374 L322 374 Q326 245 332 73 Z" fill="#f5ead4" />
+          <path d="M350 75 Q346 165 344 238" fill="none" stroke="#c8b396" stroke-width="1.6" />
+          <path d="M326 238 Q348 246 368 236" fill="none" stroke="#b96d49" stroke-width="5" stroke-linecap="round" />
+          <!-- Right Curtain -->
+          <path d="M772 73 Q714 73 702 73 Q712 170 740 238 Q718 300 730 374 L782 374 Q778 245 772 73 Z" fill="#f5ead4" />
+          <path d="M754 75 Q758 165 760 238" fill="none" stroke="#c8b396" stroke-width="1.6" />
+          <path d="M736 236 Q756 246 778 238" fill="none" stroke="#b96d49" stroke-width="5" stroke-linecap="round" />
+        </g>
+
+        <!-- Wooden Windowsill -->
+        <rect x="322" y="366" width="460" height="20" rx="5" fill="#b77f4f" stroke="#4a3525" stroke-width="2.6" />
+        <!-- Potted Plant on Left Sill -->
+        <g transform="translate(390, 326)" stroke="#4a3525" stroke-width="2" stroke-linejoin="round">
+          <path d="M8 22 L32 22 L28 40 L12 40 Z" fill="#c77550" />
+          <rect x="6" y="18" width="28" height="6" rx="2" fill="#d78762" />
+          <path d="M20 18 Q10 4 6 12 Q12 16 18 18 Z" fill="#6f9766" />
+          <path d="M20 18 Q20 -2 28 8 Q26 14 21 18 Z" fill="#82ab77" />
+          <path d="M20 18 Q32 4 35 14 Q28 18 22 18 Z" fill="#5e8456" />
+        </g>
+        <!-- Tiny Glass Bottle with Flower on Right Sill -->
+        <g transform="translate(692, 324)" stroke="#4a3525" stroke-width="1.9" stroke-linejoin="round">
+          <path d="M12 20 L18 20 L21 42 L9 42 Z" fill="#d9edf2" fill-opacity="0.82" />
+          <path d="M15 22 Q14 10 17 4" fill="none" stroke="#5f8658" stroke-width="2" />
+          <circle cx="17" cy="4" r="4.5" fill="#f4d06f" />
+          <circle cx="17" cy="4" r="1.8" fill="#c97b38" stroke="none" />
+        </g>
+      </g>
+
+      <!-- Diagonal Soft Window Sunbeams -->
+      <polygon id="window-sunbeams" points="362,366 742,366 930,720 430,720" fill="url(#sunbeam-grad)" opacity="0.62" />
+
+      <!-- ================= 3. LEFT WALL: REAL-TIME VINTAGE WOODEN CLOCK ================= -->
+      <g id="vintage-clock" transform="translate(158, 134)" filter="url(#soft-shadow)">
+        <!-- Hanging Nail & String -->
+        <path d="M-16 -56 L0 -76 L16 -56" fill="none" stroke="#4a3525" stroke-width="2" />
+        <circle cx="0" cy="-76" r="3.2" fill="#4a3525" />
+        <!-- Outer Wooden Bezel -->
+        <circle cx="0" cy="0" r="56" fill="#9f6a3f" stroke="#4a3525" stroke-width="3" />
+        <circle cx="0" cy="0" r="47" fill="#c69160" stroke="#4a3525" stroke-width="1.8" />
+        <!-- Cream Clock Dial -->
+        <circle cx="0" cy="0" r="42" fill="#fdf6e9" stroke="#4a3525" stroke-width="2" />
+        <!-- Hour Markers -->
+        <g stroke="#4a3525" stroke-linecap="round">
+          <line x1="0" y1="-36" x2="0" y2="-30" stroke-width="2.6" />
+          <line x1="36" y1="0" x2="30" y2="0" stroke-width="2.6" />
+          <line x1="0" y1="36" x2="0" y2="30" stroke-width="2.6" />
+          <line x1="-36" y1="0" x2="-30" y2="0" stroke-width="2.6" />
+          <circle cx="17" cy="-29" r="1.4" fill="#6e523d" stroke="none" />
+          <circle cx="29" cy="-17" r="1.4" fill="#6e523d" stroke="none" />
+          <circle cx="29" cy="17" r="1.4" fill="#6e523d" stroke="none" />
+          <circle cx="17" cy="29" r="1.4" fill="#6e523d" stroke="none" />
+          <circle cx="-17" cy="29" r="1.4" fill="#6e523d" stroke="none" />
+          <circle cx="-29" cy="17" r="1.4" fill="#6e523d" stroke="none" />
+          <circle cx="-29" cy="-17" r="1.4" fill="#6e523d" stroke="none" />
+          <circle cx="-17" cy="-29" r="1.4" fill="#6e523d" stroke="none" />
+        </g>
+        <!-- Vintage Numerals -->
+        <g font-size="11" font-weight="800" fill="#4a3525" text-anchor="middle" dominant-baseline="central">
+          <text x="0" y="-22">12</text>
+          <text x="22" y="1">3</text>
+          <text x="0" y="23">6</text>
+          <text x="-22" y="1">9</text>
+        </g>
+        <!-- Clock Hands (Rotated dynamically by JS) -->
+        <line id="clock-hour-hand" x1="0" y1="4" x2="0" y2="-21" stroke="#4a3525" stroke-width="3.6" stroke-linecap="round" />
+        <line id="clock-minute-hand" x1="0" y1="6" x2="0" y2="-31" stroke="#5b3f2b" stroke-width="2.5" stroke-linecap="round" />
+        <line id="clock-second-hand" x1="0" y1="7" x2="0" y2="-33" stroke="#b95838" stroke-width="1.2" stroke-linecap="round" />
+        <!-- Brass Center Pin -->
+        <circle cx="0" cy="0" r="3.8" fill="#d9a14a" stroke="#4a3525" stroke-width="1.6" />
+      </g>
+
+      <!-- ================= 4. LEFT BOOKSHELF & PINK PIGGY BANK EASTER EGG ================= -->
+      <g id="bookshelf-unit" filter="url(#soft-shadow)">
+        <!-- Floor Shadow -->
+        <ellipse cx="164" cy="642" rx="126" ry="15" fill="#4a3525" opacity="0.22" />
+
+        <!-- Bookshelf Outer Carcass -->
+        <rect x="46" y="230" width="234" height="408" rx="6" fill="url(#bookshelf-grad)" stroke="#4a3525" stroke-width="3" />
+        <!-- Top Cornice -->
+        <rect x="38" y="220" width="250" height="16" rx="5" fill="#b77f4f" stroke="#4a3525" stroke-width="2.8" />
+        <!-- Inner Back Panels (4 Shelves) -->
+        <g fill="#734829" stroke="#4a3525" stroke-width="2">
+          <rect x="60" y="246" width="206" height="86" rx="2" />
+          <rect x="60" y="346" width="206" height="86" rx="2" />
+          <rect x="60" y="446" width="206" height="86" rx="2" />
+          <rect x="60" y="546" width="206" height="74" rx="2" />
+        </g>
+
+        <!-- Potted Trailing Ivy on Top of Bookshelf -->
+        <g transform="translate(86, 178)" stroke="#4a3525" stroke-width="2" stroke-linejoin="round">
+          <path d="M12 22 L42 22 L38 42 L16 42 Z" fill="#d4885c" />
+          <rect x="10" y="18" width="34" height="6" rx="2" fill="#e0996e" />
+          <circle cx="18" cy="14" r="9" fill="#6f9766" />
+          <circle cx="30" cy="12" r="10" fill="#7fa875" />
+          <circle cx="40" cy="18" r="7" fill="#5e8456" />
+          <path d="M40 20 Q56 32 52 52 Q48 64 56 72" fill="none" stroke="#53764b" stroke-width="2.2" />
+          <ellipse cx="52" cy="40" rx="5" ry="3.5" fill="#7ba372" transform="rotate(24 52 40)" />
+          <ellipse cx="51" cy="56" rx="4.5" ry="3" fill="#6a9161" transform="rotate(-18 51 56)" />
+        </g>
+
+        <!-- Decorative Folded Paper Omikuji Slip on Top of Bookshelf -->
+        <g transform="translate(267, 215) rotate(-10)" stroke="#4a3525" stroke-width="1.5" stroke-linejoin="round">
+          <rect x="-9" y="-3.5" width="18" height="7" rx="1.5" fill="#fffdf6" />
+          <line x1="-9" y1="0" x2="9" y2="0" stroke="#c8563c" stroke-width="1.5" />
+        </g>
+
+        <!-- Interactive Japanese Wooden Shrine Omikuji Cylinder on Bookshelf Top Right -->
+        <g id="easter-omikuji" class="clickable" transform="translate(236, 219)" role="button" tabindex="0" aria-label="日式木製神社抽籤筒，點擊抽取貼心祝福與吉中吉大吉運勢">
+          <!-- Generous Click Hit Area -->
+          <rect x="-42" y="-86" width="84" height="98" fill="transparent" />
+
+          <g id="omikuji-cylinder">
+            <!-- Animated Bamboo Fortune Stick Peeking Out of Top Slot -->
+            <g id="omikuji-stick">
+              <rect x="-2.6" y="-76" width="5.2" height="24" rx="2" fill="#f2deb4" stroke="#4a3525" stroke-width="1.7" />
+              <rect x="-2.6" y="-76" width="5.2" height="6" rx="1.5" fill="#c8563c" stroke="#4a3525" stroke-width="1.4" />
+            </g>
+
+            <!-- Hexagonal Hinoki Wood Cylinder Body (3 Visible Facets) -->
+            <g stroke="#4a3525" stroke-width="2.3" stroke-linejoin="round">
+              <polygon points="-23,-52 -12,-48 -12,0 -23,-4" fill="#d5a673" />
+              <polygon points="12,-48 23,-52 23,-4 12,0" fill="#b47e4d" />
+              <rect x="-12" y="-48" width="24" height="48" fill="#e5bd8c" />
+              <path d="M-24 -4 L-12 1 L12 1 L24 -4 L24 2 L12 5 L-12 5 L-24 2 Z" fill="#9a643b" />
+              <polygon points="-24,-52 -12,-59 12,-59 24,-52 12,-46 -12,-46" fill="#c99664" />
+              <ellipse cx="0" cy="-52.5" rx="5.2" ry="2.4" fill="#4a3525" stroke="none" />
+            </g>
+
+            <!-- Washi Label Strip on Front Face ("御神籤") -->
+            <rect x="-8" y="-42" width="16" height="33" rx="2" fill="#fffdf6" stroke="#c8563c" stroke-width="1.3" />
+            <g fill="#4a3525" font-size="8.6" font-weight="800" text-anchor="middle">
+              <text x="0" y="-31.5">御</text>
+              <text x="0" y="-22.2">神</text>
+              <text x="0" y="-13">籤</text>
+            </g>
+
+            <!-- Red & White Mizuhiki Cord Tied Around Cylinder -->
+            <g stroke-linecap="round" fill="none">
+              <path d="M-22 -10 Q0 -3 22 -10" stroke="#fffdf6" stroke-width="3.8" />
+              <path d="M-22 -10 Q0 -3 22 -10" stroke="#c8563c" stroke-width="2" />
+              <ellipse cx="-4.8" cy="-6.5" rx="4" ry="2.4" fill="#c8563c" stroke="#4a3525" stroke-width="1.2" />
+              <ellipse cx="4.8" cy="-6.5" rx="4" ry="2.4" fill="#fffdf6" stroke="#4a3525" stroke-width="1.2" />
+              <circle cx="0" cy="-6.5" r="2.1" fill="#c8563c" stroke="#4a3525" stroke-width="1.1" />
+            </g>
+          </g>
+        </g>
+
+        <!-- SHELF 1: Cozy Storybook Spines -->
+        <g stroke="#4a3525" stroke-width="2" stroke-linejoin="round">
+          <rect x="68" y="266" width="18" height="66" rx="2" fill="#c96b53" />
+          <rect x="86" y="258" width="22" height="74" rx="2" fill="#e4b765" />
+          <line x1="86" y1="274" x2="108" y2="274" stroke="#4a3525" stroke-width="1.5" />
+          <rect x="108" y="270" width="16" height="62" rx="2" fill="#6e9173" />
+          <rect x="124" y="262" width="20" height="70" rx="2" fill="#5b7a94" />
+          <rect x="144" y="274" width="17" height="58" rx="2" fill="#d99777" />
+          <rect x="166" y="268" width="19" height="64" rx="2" fill="#8f7598" transform="rotate(-9 175 332)" />
+          <!-- Small Wooden Owl Bookend -->
+          <ellipse cx="228" cy="312" rx="14" ry="18" fill="#c79563" />
+          <circle cx="223" cy="306" r="3" fill="#fdf6e9" />
+          <circle cx="233" cy="306" r="3" fill="#fdf6e9" />
+          <circle cx="223" cy="306" r="1.2" fill="#4a3525" stroke="none" />
+          <circle cx="233" cy="306" r="1.2" fill="#4a3525" stroke="none" />
+          <polygon points="228,309 225,314 231,314" fill="#d98b38" stroke-width="1.2" />
+        </g>
+
+        <!-- SHELF 2: Books + INTERACTIVE PINK PIGGY BANK -->
+        <g stroke="#4a3525" stroke-width="2" stroke-linejoin="round">
+          <rect x="68" y="362" width="20" height="70" rx="2" fill="#6e8c9e" />
+          <rect x="88" y="370" width="17" height="62" rx="2" fill="#d4a65a" />
+          <rect x="105" y="358" width="21" height="74" rx="2" fill="#7c9c74" />
+          <rect x="126" y="374" width="16" height="58" rx="2" fill="#c7755f" />
+        </g>
+
+        <!-- Easter Egg 1: Pink Piggy Bank (Shelf 2) -->
+        <g id="easter-piggy" class="clickable" transform="translate(200, 404)" role="button" tabindex="0" aria-label="粉紅小豬撲滿彩蛋">
+          <g id="piggy-inner" style="transform-origin: 0px 18px;">
+            <!-- Invisible generous hit box -->
+            <rect x="-42" y="-36" width="84" height="64" fill="transparent" />
+            <!-- Curly Tail -->
+            <path d="M24 2 Q35 -4 32 5 Q29 10 37 8" fill="none" stroke="#4a3525" stroke-width="2.2" stroke-linecap="round" />
+            <!-- Legs -->
+            <rect x="-18" y="14" width="10" height="14" rx="4" fill="#f3a6b4" stroke="#4a3525" stroke-width="2.2" />
+            <rect x="8" y="14" width="10" height="14" rx="4" fill="#f3a6b4" stroke="#4a3525" stroke-width="2.2" />
+            <!-- Round Piggy Body -->
+            <ellipse cx="0" cy="4" rx="28" ry="21" fill="#f9bcc8" stroke="#4a3525" stroke-width="2.4" />
+            <!-- Belly Soft Highlight -->
+            <ellipse cx="-4" cy="-3" rx="16" ry="8" fill="#ffd6df" opacity="0.65" />
+            <!-- Coin Slot -->
+            <rect x="-7" y="-13" width="14" height="3.8" rx="2" fill="#4a3525" />
+            <!-- Cute Ears -->
+            <path d="M-21 -10 L-26 -24 L-11 -16 Z" fill="#f5a2b2" stroke="#4a3525" stroke-width="2.2" stroke-linejoin="round" />
+            <path d="M-11 -15 L-11 -25 L-1 -16 Z" fill="#f9bcc8" stroke="#4a3525" stroke-width="2.2" stroke-linejoin="round" />
+            <!-- Snout -->
+            <ellipse cx="-27" cy="4" rx="7.5" ry="6.2" fill="#f59eae" stroke="#4a3525" stroke-width="2.2" />
+            <circle cx="-29.5" cy="3.5" r="1.4" fill="#4a3525" />
+            <circle cx="-24.8" cy="3.5" r="1.4" fill="#4a3525" />
+            <!-- Happy Eye & Rosy Cheek -->
+            <circle cx="-14" cy="-2" r="2.3" fill="#4a3525" />
+            <ellipse cx="-12" cy="5" rx="4" ry="2.4" fill="#ef869a" opacity="0.55" />
+          </g>
+        </g>
+
+        <!-- SHELF 3: Stacked Books & Vintage Keepsake Jar -->
+        <g stroke="#4a3525" stroke-width="2" stroke-linejoin="round">
+          <rect x="70" y="514" width="84" height="17" rx="3" fill="#c98956" />
+          <rect x="76" y="497" width="74" height="17" rx="3" fill="#6f9173" />
+          <rect x="82" y="482" width="60" height="15" rx="3" fill="#e5c377" />
+          <!-- More Standing Books -->
+          <rect x="174" y="466" width="19" height="66" rx="2" fill="#768ea0" />
+          <rect x="193" y="472" width="18" height="60" rx="2" fill="#d28669" />
+          <rect x="211" y="460" width="22" height="72" rx="2" fill="#b86b54" />
+          <rect x="233" y="476" width="18" height="56" rx="2" fill="#8ca37d" />
+        </g>
+
+        <!-- SHELF 4: Woven Wicker Basket & Large Art Albums -->
+        <g stroke="#4a3525" stroke-width="2" stroke-linejoin="round">
+          <rect x="72" y="566" width="96" height="52" rx="8" fill="#d9b07c" />
+          <line x1="74" y1="582" x2="166" y2="582" stroke="#8d623b" stroke-width="1.6" />
+          <line x1="74" y1="598" x2="166" y2="598" stroke="#8d623b" stroke-width="1.6" />
+          <rect x="106" y="574" width="28" height="9" rx="4" fill="#734829" />
+          <rect x="182" y="556" width="24" height="62" rx="2" fill="#678577" />
+          <rect x="206" y="562" width="22" height="56" rx="2" fill="#c9935a" />
+          <rect x="228" y="554" width="24" height="64" rx="2" fill="#8c6c7c" />
+        </g>
+      </g>
+
+      <!-- ================= 5. UPPER RIGHT WALL: OTTER BLACKBOARD COUNTDOWN ================= -->
+      <g id="easter-blackboard" class="clickable" transform="translate(848, 86)" role="button" tabindex="0" aria-label="水獺木框黑板考試倒數牌，點擊開啟月曆" filter="url(#soft-shadow)">
+        <!-- Hanging Cord & Wooden Peg -->
+        <path d="M90 12 L162 -16 L234 12" fill="none" stroke="#6e4b30" stroke-width="2.5" stroke-linecap="round" />
+        <circle cx="162" cy="-16" r="5" fill="#9d683f" stroke="#4a3525" stroke-width="2.2" />
+
+        <!-- Wooden Outer Frame -->
+        <rect x="0" y="10" width="324" height="184" rx="12" fill="#b47c4c" stroke="#4a3525" stroke-width="3" />
+        <!-- Chalkboard Green-Slate Interior -->
+        <rect x="14" y="24" width="296" height="156" rx="6" fill="#2e483e" stroke="#4a3525" stroke-width="2.2" />
+        <!-- Subtle Chalkboard Border Doodle -->
+        <rect x="23" y="33" width="278" height="138" rx="4" fill="none" stroke="#f7eed8" stroke-width="1.2" stroke-dasharray="5 5" opacity="0.32" />
+
+        <!-- Cute Sea Otter Peeking Over Top Frame -->
+        <g transform="translate(56, 8)" stroke="#4a3525" stroke-width="2.2" stroke-linejoin="round">
+          <!-- Otter Head -->
+          <circle cx="-18" cy="-4" r="7" fill="#9d7354" />
+          <circle cx="18" cy="-4" r="7" fill="#9d7354" />
+          <ellipse cx="0" cy="4" rx="23" ry="18" fill="#a87d5d" />
+          <ellipse cx="0" cy="8" rx="16" ry="11" fill="#f3e4cc" stroke="none" />
+          <!-- Eyes & Nose -->
+          <circle cx="-8" cy="1" r="2.2" fill="#4a3525" stroke="none" />
+          <circle cx="8" cy="1" r="2.2" fill="#4a3525" stroke="none" />
+          <ellipse cx="0" cy="5.5" rx="4.2" ry="3" fill="#4a3525" stroke="none" />
+          <path d="M-4 10 Q0 13 4 10" fill="none" stroke="#4a3525" stroke-width="1.6" stroke-linecap="round" />
+          <!-- Whiskers -->
+          <g stroke="#4a3525" stroke-width="1.2" stroke-linecap="round">
+            <line x1="-11" y1="6" x2="-20" y2="5" />
+            <line x1="-11" y1="9" x2="-19" y2="10" />
+            <line x1="11" y1="6" x2="20" y2="5" />
+            <line x1="11" y1="9" x2="19" y2="10" />
+          </g>
+          <!-- Little Otter Paws Holding Frame -->
+          <ellipse cx="-18" cy="15" rx="7" ry="5" fill="#8b6245" />
+          <ellipse cx="18" cy="15" rx="7" ry="5" fill="#8b6245" />
+          <!-- Tiny Golden Scallop Next to Paw -->
+          <path d="M26 17 Q32 6 38 17 Z" fill="#f4cb69" stroke="#4a3525" stroke-width="1.6" />
+        </g>
+
+        <!-- Dynamic Chalkboard Countdown Text -->
+        <text id="board-title" x="162" y="64" text-anchor="middle" fill="#f7eed8" font-size="18" font-weight="700" letter-spacing="0.04em">水獺陪你倒數重要日子</text>
+        <text id="board-days" x="162" y="118" text-anchor="middle" fill="#ffe08c" font-size="44" font-weight="800" style="font-variant-numeric: tabular-nums;">點我設定</text>
+        <text id="board-sub" x="162" y="152" text-anchor="middle" fill="#d7e4db" font-size="14" font-weight="600">點擊黑板或桌曆新增考試目標 ✎</text>
+
+        <!-- Bottom Chalk Ledge & Chalks -->
+        <rect x="26" y="188" width="272" height="10" rx="4" fill="#9a643b" stroke="#4a3525" stroke-width="2.2" />
+        <rect x="52" y="182" width="26" height="6" rx="2" fill="#fffdf7" stroke="#4a3525" stroke-width="1.4" />
+        <rect x="86" y="183" width="22" height="5" rx="2" fill="#f6d884" stroke="#4a3525" stroke-width="1.4" />
+        <rect x="234" y="177" width="34" height="11" rx="3" fill="#c78b56" stroke="#4a3525" stroke-width="1.6" />
+      </g>
+
+      <!-- ================= 6. CENTER FLOOR: SAGE-GREEN BRAIDED ROUND RUG ================= -->
+      <g id="carpet-zone" class="clickable" role="button" tabindex="0" aria-label="鼠尾草綠圓地毯，點擊讓泰迪熊走過來陪伴">
+        <!-- Floor Shadow Under Rug -->
+        <ellipse cx="560" cy="676" rx="242" ry="88" fill="#4a3525" opacity="0.22" />
+        <!-- Outer Braid Ring -->
+        <ellipse cx="560" cy="668" rx="236" ry="84" fill="#779373" stroke="#4a3525" stroke-width="3" />
+        <!-- Concentric Braided Rings -->
+        <ellipse cx="560" cy="668" rx="212" ry="74" fill="#8ea889" stroke="#5f7b5b" stroke-width="2" stroke-dasharray="10 6" />
+        <ellipse cx="560" cy="668" rx="184" ry="63" fill="#9ab395" stroke="#6d8a69" stroke-width="2" stroke-dasharray="9 6" />
+        <ellipse cx="560" cy="668" rx="152" ry="51" fill="#87a283" stroke="#5f7b5b" stroke-width="1.8" stroke-dasharray="8 5" />
+        <ellipse cx="560" cy="668" rx="116" ry="38" fill="#a2baa0" stroke="#708d6c" stroke-width="1.8" stroke-dasharray="7 5" />
+        <ellipse cx="560" cy="668" rx="74" ry="24" fill="#92ac8e" stroke="#627e5e" stroke-width="1.6" />
+      </g>
+
+      <!-- ================= 7. RIGHT SIDE: WOODEN CHAIR BACK + SEATED TEDDY LAYER ================= -->
+      <!-- Wooden Chair Behind Desk (Backrest & Cushion) -->
+      <g id="desk-chair" stroke="#4a3525" stroke-width="2.6" stroke-linejoin="round">
+        <!-- Chair Shadow -->
+        <ellipse cx="1008" cy="668" rx="56" ry="12" fill="#4a3525" opacity="0.18" stroke="none" />
+        <!-- Chair Back Legs -->
+        <rect x="960" y="555" width="12" height="110" rx="4" fill="#875632" />
+        <rect x="1044" y="555" width="12" height="110" rx="4" fill="#875632" />
+        <!-- Chair Backrest Posts & Slats -->
+        <rect x="954" y="394" width="14" height="114" rx="6" fill="#a66f43" />
+        <rect x="1048" y="394" width="14" height="114" rx="6" fill="#a66f43" />
+        <path d="M956 398 Q1008 384 1060 398 L1060 422 Q1008 410 956 422 Z" fill="#bd8555" />
+        <rect x="968" y="438" width="80" height="14" rx="4" fill="#b47b4c" />
+        <rect x="968" y="464" width="80" height="14" rx="4" fill="#b47b4c" />
+        <!-- Cozy Sage Seat Cushion -->
+        <ellipse cx="1008" cy="500" rx="52" ry="16" fill="#89a385" />
+      </g>
+
+      <!-- Layer where Teddy Bear sits when studying at the desk -->
+      <g id="layer-teddy-seated">
+        <!-- === MAIN CHARACTER: LIGHT-BROWN CREAM-BELLY TEDDY BEAR === -->
+        <g id="teddy-bear" class="clickable teddy-studying" transform="translate(1008, 468)" role="button" tabindex="0" aria-label="淺棕毛泰迪熊，點擊互動打氣">
+          <!-- Floor Contact Shadow (visible when on rug) -->
+          <ellipse id="teddy-shadow" cx="0" cy="62" rx="38" ry="11" fill="#4a3525" opacity="0" />
+
+          <!-- Flip Container (flips horizontally when walking left/right) -->
+          <g id="teddy-flip">
+            <!-- Body Animation Rig -->
+            <g id="teddy-body-rig">
+              <!-- Legs (Clearly visible when walking/stretching) -->
+              <g id="teddy-leg-left" stroke="#4a3525" stroke-width="2.6" stroke-linejoin="round">
+                <ellipse cx="-18" cy="48" rx="13" ry="16" fill="#be8655" />
+                <ellipse cx="-18" cy="51" rx="7.5" ry="9" fill="#fdf6e9" stroke="#9e6d44" stroke-width="1.2" />
+              </g>
+              <g id="teddy-leg-right" stroke="#4a3525" stroke-width="2.6" stroke-linejoin="round">
+                <ellipse cx="18" cy="48" rx="13" ry="16" fill="#be8655" />
+                <ellipse cx="18" cy="51" rx="7.5" ry="9" fill="#fdf6e9" stroke="#9e6d44" stroke-width="1.2" />
+              </g>
+
+              <!-- Torso: Light-Brown Fur -->
+              <ellipse cx="0" cy="24" rx="34" ry="34" fill="url(#teddy-fur-grad)" stroke="#4a3525" stroke-width="2.8" />
+              <!-- Cream Round Belly -->
+              <ellipse cx="0" cy="27" rx="22" ry="23" fill="#fdf6e9" stroke="#c69b72" stroke-width="1.4" />
+              <!-- Cute Doll Stitching Around Belly -->
+              <ellipse cx="0" cy="27" rx="19" ry="20" fill="none" stroke="#8a6243" stroke-width="1.4" stroke-dasharray="4 4" stroke-linecap="round" opacity="0.72" />
+              <!-- Vertical Center Belly Seam Stitch -->
+              <line x1="0" y1="8" x2="0" y2="46" stroke="#8a6243" stroke-width="1.2" stroke-dasharray="3 4" opacity="0.55" />
+
+              <!-- Left Arm -->
+              <g id="teddy-arm-left" stroke="#4a3525" stroke-width="2.6" stroke-linejoin="round">
+                <path d="M-26 6 Q-46 14 -39 34 Q-32 42 -22 33 Q-17 24 -20 12 Z" fill="#c68f5e" />
+                <ellipse cx="-32" cy="30" rx="5.5" ry="5" fill="#fdf6e9" stroke="none" opacity="0.85" />
+              </g>
+
+              <!-- Right Arm -->
+              <g id="teddy-arm-right" stroke="#4a3525" stroke-width="2.6" stroke-linejoin="round">
+                <path d="M26 6 Q46 14 39 34 Q32 42 22 33 Q17 24 20 12 Z" fill="#c68f5e" />
+                <ellipse cx="32" cy="30" rx="5.5" ry="5" fill="#fdf6e9" stroke="none" opacity="0.85" />
+              </g>
+
+              <!-- Cute Blue Water Cup (Upright sibling for 30-min Stretch & Drink) -->
+              <g id="teddy-blue-cup">
+                <path d="M-8 0 L8 0 L6 16 Q0 18 -6 16 Z" fill="#77b6db" stroke="#4a3525" stroke-width="2" />
+                <path d="M7 3 Q13 3 13 8 Q13 13 7 13" fill="none" stroke="#4a3525" stroke-width="2" />
+                <ellipse cx="0" cy="0" rx="8" ry="2.6" fill="#bce2f7" stroke="#4a3525" stroke-width="1.6" />
+                <circle cx="-1" cy="-7" r="2.2" fill="#8bd0f5" />
+                <circle cx="5" cy="-11" r="1.6" fill="#8bd0f5" />
+              </g>
+
+              <!-- Head Animation Rig -->
+              <g id="teddy-head-rig">
+                <!-- Outer Ears -->
+                <circle cx="-26" cy="-42" r="14" fill="#c68f5e" stroke="#4a3525" stroke-width="2.8" />
+                <circle cx="26" cy="-42" r="14" fill="#c68f5e" stroke="#4a3525" stroke-width="2.8" />
+                <!-- Cream Inner Ears -->
+                <circle cx="-26" cy="-42" r="7.5" fill="#fdf6e9" stroke="#a6744c" stroke-width="1.3" />
+                <circle cx="26" cy="-42" r="7.5" fill="#fdf6e9" stroke="#a6744c" stroke-width="1.3" />
+
+                <!-- Round Teddy Head -->
+                <ellipse cx="0" cy="-22" rx="34" ry="29" fill="url(#teddy-fur-grad)" stroke="#4a3525" stroke-width="2.8" />
+
+                <!-- Cute Forehead Doll Stitch Detail -->
+                <g stroke="#7a5338" stroke-width="1.4" stroke-linecap="round" opacity="0.72">
+                  <line x1="0" y1="-50" x2="0" y2="-35" stroke-dasharray="3 3" />
+                  <line x1="-3.5" y1="-45" x2="3.5" y2="-45" />
+                  <line x1="-3.5" y1="-39" x2="3.5" y2="-39" />
+                </g>
+
+                <!-- Cream Muzzle (Mouth & Nose Area) -->
+                <ellipse cx="0" cy="-13" rx="15.5" ry="12" fill="#fdf6e9" stroke="#b98b62" stroke-width="1.3" />
+                <!-- Warm Rosy Cheeks -->
+                <ellipse cx="-18" cy="-14" rx="5.5" ry="3.4" fill="#e89486" opacity="0.48" />
+                <ellipse cx="18" cy="-14" rx="5.5" ry="3.4" fill="#e89486" opacity="0.48" />
+
+                <!-- Eyes: Open State -->
+                <g id="eyes-open">
+                  <circle cx="-12.5" cy="-23.5" r="3.4" fill="#4a3525" />
+                  <circle cx="-11.3" cy="-24.8" r="1.2" fill="#ffffff" />
+                  <circle cx="12.5" cy="-23.5" r="3.4" fill="#4a3525" />
+                  <circle cx="13.7" cy="-24.8" r="1.2" fill="#ffffff" />
+                </g>
+
+                <!-- Eyes: Closed / Blink / Dozing State -->
+                <g id="eyes-closed" opacity="0" stroke="#4a3525" stroke-width="2.2" fill="none" stroke-linecap="round">
+                  <path d="M-16.5 -23 Q-12.5 -19.5 -8.5 -23" />
+                  <path d="M8.5 -23 Q12.5 -19.5 16.5 -23" />
+                </g>
+
+                <!-- Eyes: Happy ^ ^ State (Stretch / Petted) -->
+                <g id="eyes-happy" opacity="0" stroke="#4a3525" stroke-width="2.4" fill="none" stroke-linecap="round">
+                  <path d="M-16.5 -22 Q-12.5 -27.5 -8.5 -22" />
+                  <path d="M8.5 -22 Q12.5 -27.5 16.5 -22" />
+                </g>
+
+                <!-- Dark Brown Button Nose & Gentle Smile -->
+                <ellipse cx="0" cy="-16.5" rx="5.2" ry="3.8" fill="#4a3525" />
+                <ellipse cx="-1.5" cy="-17.6" rx="1.6" ry="1" fill="#8b6a52" />
+                <path d="M0 -12.7 L0 -9.5 M-5.5 -8.5 Q0 -4.8 5.5 -8.5" fill="none" stroke="#4a3525" stroke-width="2" stroke-linecap="round" />
+
+                <!-- Round Scholar Glasses (Worn when studying!) -->
+                <g id="teddy-glasses" style="transition: opacity 280ms ease, transform 380ms ease;">
+                  <circle cx="-12.5" cy="-23" r="8.8" fill="rgba(255, 252, 240, 0.24)" stroke="#5b3e26" stroke-width="2.1" />
+                  <circle cx="12.5" cy="-23" r="8.8" fill="rgba(255, 252, 240, 0.24)" stroke="#5b3e26" stroke-width="2.1" />
+                  <path d="M-3.6 -23 Q0 -25.2 3.6 -23" fill="none" stroke="#5b3e26" stroke-width="2" />
+                  <line x1="-21.3" y1="-23" x2="-28.5" y2="-25" stroke="#5b3e26" stroke-width="1.8" />
+                  <line x1="21.3" y1="-23" x2="28.5" y2="-25" stroke="#5b3e26" stroke-width="1.8" />
+                  <!-- Tiny Lens Glint -->
+                  <line x1="-16" y1="-26.5" x2="-13" y2="-28" stroke="#ffffff" stroke-width="1.5" stroke-linecap="round" opacity="0.8" />
+                  <line x1="9" y1="-26.5" x2="12" y2="-28" stroke="#ffffff" stroke-width="1.5" stroke-linecap="round" opacity="0.8" />
+                </g>
+              </g>
+            </g>
+          </g>
+
+          <!-- Floating zZ Animation (Dozing) -->
+          <g id="teddy-zzz" fill="#6b523e" font-weight="800">
+            <text class="zzz-1" x="28" y="-44" font-size="14">z</text>
+            <text class="zzz-2" x="40" y="-56" font-size="18">Z</text>
+            <text class="zzz-3" x="52" y="-70" font-size="13">z</text>
+          </g>
+
+          <!-- Stretch Sparkles (30-min Break) -->
+          <g id="stretch-sparkles" stroke="#e49b39" stroke-width="2.2" stroke-linecap="round">
+            <line x1="-54" y1="-34" x2="-46" y2="-28" />
+            <line x1="-58" y1="-16" x2="-48" y2="-16" />
+            <line x1="54" y1="-34" x2="46" y2="-28" />
+            <line x1="58" y1="-16" x2="48" y2="-16" />
+          </g>
+        </g>
+      </g>
+
+      <!-- ================= 8. SOLID WOOD STUDY DESK & DESKTOP INTERACTIVE ITEMS ================= -->
+      <g id="study-desk-unit" filter="url(#soft-shadow)">
+        <!-- Desk Floor Shadow -->
+        <ellipse cx="1018" cy="688" rx="224" ry="20" fill="#4a3525" opacity="0.22" />
+
+        <!-- Desk Left Legs -->
+        <rect x="822" y="544" width="22" height="142" rx="4" fill="#8f5c35" stroke="#4a3525" stroke-width="2.8" />
+        <rect x="844" y="544" width="16" height="122" rx="3" fill="#734829" stroke="#4a3525" stroke-width="2.2" />
+
+        <!-- Desk Right Drawer Pedestal -->
+        <rect x="1096" y="544" width="124" height="142" rx="4" fill="url(#desk-front-grad)" stroke="#4a3525" stroke-width="2.8" />
+        <!-- 3 Wooden Drawers -->
+        <g fill="#b57d4d" stroke="#4a3525" stroke-width="2.2">
+          <rect x="1108" y="556" width="100" height="36" rx="4" />
+          <rect x="1108" y="600" width="100" height="36" rx="4" />
+          <rect x="1108" y="644" width="100" height="32" rx="4" />
+        </g>
+        <!-- Drawer Knobs -->
+        <g fill="#e4b76e" stroke="#4a3525" stroke-width="2">
+          <circle cx="1158" cy="574" r="5" />
+          <circle cx="1158" cy="618" r="5" />
+          <circle cx="1158" cy="660" r="5" />
+        </g>
+
+        <!-- Desk Center Front Apron -->
+        <rect x="844" y="544" width="252" height="24" fill="#9a653c" stroke="#4a3525" stroke-width="2.6" />
+
+        <!-- Desktop Top Surface (Slightly angled perspective) -->
+        <polygon points="814,492 1222,492 1236,544 800,544" fill="url(#desk-top-grad)" stroke="#4a3525" stroke-width="3" stroke-linejoin="round" />
+        <!-- Desktop Front Lip -->
+        <rect x="800" y="540" width="436" height="11" rx="3" fill="#9f6a40" stroke="#4a3525" stroke-width="2.6" />
+
+        <!-- === DESK ITEM 1 (LEFT CORNER): CUTE OTTER FLIP DESK CALENDAR === -->
+        <g id="easter-calendar" class="clickable" transform="translate(856, 496)" role="button" tabindex="0" aria-label="可愛水獺造型翻頁桌曆，點擊開啟月曆">
+          <!-- Wooden Easel Stand -->
+          <polygon points="-28,28 -22,-18 24,-18 30,28" fill="#a87246" stroke="#4a3525" stroke-width="2.4" stroke-linejoin="round" />
+          <!-- Cute Otter Head Topper on Calendar -->
+          <g transform="translate(1, -24)" stroke="#4a3525" stroke-width="2" stroke-linejoin="round">
+            <circle cx="-13" cy="-2" r="5.5" fill="#9b7152" />
+            <circle cx="13" cy="-2" r="5.5" fill="#9b7152" />
+            <ellipse cx="0" cy="4" rx="16" ry="12" fill="#a87d5d" />
+            <ellipse cx="0" cy="7" rx="11" ry="7.5" fill="#f5e6cf" stroke="none" />
+            <circle cx="-5.5" cy="2.5" r="1.7" fill="#4a3525" stroke="none" />
+            <circle cx="5.5" cy="2.5" r="1.7" fill="#4a3525" stroke="none" />
+            <ellipse cx="0" cy="5.5" rx="3" ry="2" fill="#4a3525" stroke="none" />
+          </g>
+          <!-- Calendar Paper Card -->
+          <rect x="-24" y="-14" width="50" height="40" rx="4" fill="#fffdf7" stroke="#4a3525" stroke-width="2.2" />
+          <!-- Top Month Header Strip -->
+          <rect x="-24" y="-14" width="50" height="13" rx="3" fill="#c96b4b" stroke="#4a3525" stroke-width="2" />
+          <!-- Binding Rings -->
+          <line x1="-12" y1="-17" x2="-12" y2="-11" stroke="#4a3525" stroke-width="2.4" stroke-linecap="round" />
+          <line x1="14" y1="-17" x2="14" y2="-11" stroke="#4a3525" stroke-width="2.4" stroke-linecap="round" />
+          <!-- Live Real Month & Day Text -->
+          <text id="desk-cal-month" x="1" y="-5" text-anchor="middle" fill="#fffdf7" font-size="9.5" font-weight="800">12月</text>
+          <text id="desk-cal-day" x="1" y="18" text-anchor="middle" fill="#4a3525" font-size="19" font-weight="800" style="font-variant-numeric: tabular-nums;">5</text>
+        </g>
+
+        <!-- === DESK ITEM 2 (BACK LEFT): SHOWA VINTAGE GREEN BANKER'S LAMP === -->
+        <g id="easter-lamp" class="clickable" transform="translate(928, 496)" role="button" tabindex="0" aria-label="昭和復古綠罩檯燈，點擊開關檯燈">
+          <!-- Generous Hit Box -->
+          <rect x="-34" y="-96" width="72" height="114" fill="transparent" />
+          <!-- Brass Base -->
+          <ellipse cx="0" cy="10" rx="22" ry="7.5" fill="#c99b49" stroke="#4a3525" stroke-width="2.3" />
+          <ellipse cx="0" cy="5" rx="15" ry="5" fill="#dfb562" stroke="#4a3525" stroke-width="2" />
+          <!-- Curved Brass Stem -->
+          <path d="M0 3 C-8 -28 -8 -62 8 -74" fill="none" stroke="#c99b49" stroke-width="6.5" stroke-linecap="round" />
+          <path d="M0 3 C-8 -28 -8 -62 8 -74" fill="none" stroke="#4a3525" stroke-width="2.2" stroke-linecap="round" />
+          <!-- Pull Chain -->
+          <g id="lamp-chain">
+            <line x1="12" y1="-52" x2="12" y2="-33" stroke="#b98a38" stroke-width="1.8" stroke-dasharray="2 2" />
+            <circle cx="12" cy="-31" r="3" fill="#e5be6a" stroke="#4a3525" stroke-width="1.5" />
+          </g>
+          <!-- Warm Bulb Underside Glow -->
+          <ellipse id="lamp-bulb-glow" cx="10" cy="-54" rx="22" ry="7" fill="#fff3b5" stroke="#4a3525" stroke-width="1.8" opacity="0.95" />
+          <!-- Vintage Emerald Green Glass Shade -->
+          <path d="M-18 -56 C-16 -78 2 -84 18 -82 C34 -80 38 -64 36 -54 C20 -50 -2 -51 -18 -56 Z" fill="url(#lamp-shade-grad)" stroke="#4a3525" stroke-width="2.5" stroke-linejoin="round" />
+          <!-- Glass Highlight -->
+          <path d="M-8 -65 Q6 -76 24 -71" fill="none" stroke="#8ad4ab" stroke-width="2.5" stroke-linecap="round" opacity="0.55" />
+        </g>
+
+        <!-- === DESK ITEM 3 (CENTER): OPEN STUDY BOOK WITH ANIMATED PAGE TURN === -->
+        <g id="open-book" transform="translate(1014, 519)" stroke="#4a3525" stroke-width="2.2" stroke-linejoin="round">
+          <!-- Book Cover Underneath -->
+          <path d="M-54 14 L-48 -14 L0 -10 L48 -14 L54 14 L0 18 Z" fill="#8b5a3c" />
+          <!-- Left Open Page -->
+          <path d="M-49 10 L-44 -14 Q-22 -18 0 -10 L0 14 Q-24 6 -49 10 Z" fill="#fffdf6" />
+          <!-- Right Open Page -->
+          <path d="M49 10 L44 -14 Q22 -18 0 -10 L0 14 Q24 6 49 10 Z" fill="#fbf6e9" />
+          <!-- Subtle Handwritten Lines -->
+          <g stroke="#a8947d" stroke-width="1.3" stroke-linecap="round">
+            <line x1="-36" y1="-7" x2="-9" y2="-4" />
+            <line x1="-38" y1="-1" x2="-9" y2="2" />
+            <line x1="-39" y1="5" x2="-15" y2="7" />
+            <line x1="9" y1="-4" x2="36" y2="-7" />
+            <line x1="9" y1="2" x2="38" y2="-1" />
+            <line x1="9" y1="7" x2="32" y2="5" />
+          </g>
+          <!-- Red Ribbon Bookmark -->
+          <path d="M0 14 L4 22 L0 19 L-4 22 Z" fill="#c95742" stroke="#4a3525" stroke-width="1.3" />
+          <!-- Little Pencil Beside Book -->
+          <g transform="translate(56, 8) rotate(-14)">
+            <rect x="-14" y="-2.5" width="28" height="5" rx="1.5" fill="#e8b85a" stroke="#4a3525" stroke-width="1.5" />
+            <polygon points="14,-2.5 21,0 14,2.5" fill="#f5e2c4" stroke="#4a3525" stroke-width="1.3" />
+            <circle cx="20" cy="0" r="1" fill="#4a3525" stroke="none" />
+          </g>
+        </g>
+        <!-- Animated Flipping Page Overlay -->
+        <path id="turning-page" d="M1014 509 Q1036 501 1058 505 L1063 529 Q1038 525 1014 533 Z" fill="#fffdf7" stroke="#4a3525" stroke-width="1.8" />
+
+        <!-- Teddy's Cozy Paws Resting on Desk (Only shown when Teddy is seated) -->
+        <g id="seated-desk-paws" stroke="#4a3525" stroke-width="2.4">
+          <ellipse cx="964" cy="512" rx="11" ry="8" fill="#c68f5e" />
+          <ellipse cx="1062" cy="512" rx="11" ry="8" fill="#c68f5e" />
+        </g>
+
+        <!-- === DESK ITEM 4: CERAMIC WATER MUG EASTER EGG === -->
+        <g id="easter-mug" class="clickable" transform="translate(1110, 516)" role="button" tabindex="0" aria-label="陶瓷水杯，點擊喝一口水">
+          <g id="mug-inner" style="transform-origin: 0px 10px;">
+            <rect x="-22" y="-32" width="48" height="50" fill="transparent" />
+            <!-- Soft Rising Steam -->
+            <path class="steam-wisp" d="M-4 -20 Q-8 -28 -3 -34" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" opacity="0.6" />
+            <path class="steam-wisp w2" d="M5 -22 Q9 -30 4 -36" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" opacity="0.6" />
+            <!-- Mug Handle -->
+            <path d="M12 -6 Q22 -6 22 3 Q22 11 12 11" fill="none" stroke="#4a3525" stroke-width="2.6" stroke-linecap="round" />
+            <!-- Mug Body -->
+            <path d="M-13 -12 L13 -12 L11 14 Q0 18 -11 14 Z" fill="#f7efe1" stroke="#4a3525" stroke-width="2.3" stroke-linejoin="round" />
+            <!-- Mug Rim & Water Surface -->
+            <ellipse cx="0" cy="-12" rx="13" ry="4" fill="#d9edf5" stroke="#4a3525" stroke-width="2" />
+            <!-- Hand-Painted Warm Clay Band & Speckles -->
+            <path d="M-12 6 Q0 10 12 6" fill="none" stroke="#85a6b8" stroke-width="3" opacity="0.7" />
+            <circle cx="-5" cy="0" r="1.2" fill="#9c7a5c" />
+            <circle cx="4" cy="-2" r="1.2" fill="#9c7a5c" />
+            <circle cx="1" cy="3" r="1.1" fill="#9c7a5c" />
+          </g>
+        </g>
+
+        <!-- === DESK ITEM 5 (RIGHT CORNER): OTTER HUGGING SCALLOP PEN HOLDER === -->
+        <g id="easter-otter-cup" class="clickable" transform="translate(1182, 502)" role="button" tabindex="0" aria-label="抱貝殼小水獺筆筒彩蛋">
+          <g id="otter-cup-inner" style="transform-origin: 0px 20px;">
+            <rect x="-32" y="-56" width="64" height="84" fill="transparent" />
+            <!-- Pencils & Ruler Poking Out -->
+            <g stroke="#4a3525" stroke-width="1.8" stroke-linejoin="round">
+              <rect x="-14" y="-44" width="7" height="36" rx="1.5" fill="#e5c064" transform="rotate(-12 -10 -12)" />
+              <rect x="6" y="-48" width="8" height="40" rx="1.5" fill="#7fa37d" transform="rotate(10 10 -12)" />
+              <rect x="-2" y="-46" width="6" height="38" rx="1.5" fill="#d47660" transform="rotate(2 0 -12)" />
+            </g>
+            <!-- Ceramic Cup Cylinder -->
+            <path d="M-20 -12 L20 -12 L17 24 Q0 28 -17 24 Z" fill="#efe2cc" stroke="#4a3525" stroke-width="2.4" stroke-linejoin="round" />
+            <ellipse cx="0" cy="-12" rx="20" ry="5.5" fill="#c7b293" stroke="#4a3525" stroke-width="2.2" />
+            <!-- Cute Sea Otter Relief Hugging the Cup -->
+            <g transform="translate(0, 6)" stroke="#4a3525" stroke-width="2" stroke-linejoin="round">
+              <!-- Otter Ears -->
+              <circle cx="-13" cy="-12" r="4.8" fill="#9b7152" />
+              <circle cx="13" cy="-12" r="4.8" fill="#9b7152" />
+              <!-- Otter Head & Body -->
+              <ellipse cx="0" cy="-6" rx="14.5" ry="11.5" fill="#aa7f5f" />
+              <ellipse cx="0" cy="-3" rx="10" ry="7.2" fill="#f6e9d5" stroke="none" />
+              <!-- Eyes & Nose -->
+              <circle cx="-5" cy="-7" r="1.7" fill="#4a3525" stroke="none" />
+              <circle cx="5" cy="-7" r="1.7" fill="#4a3525" stroke="none" />
+              <ellipse cx="0" cy="-4.5" rx="2.8" ry="2" fill="#4a3525" stroke="none" />
+              <!-- Golden Scallop Shell Held in Front -->
+              <path d="M-9 13 Q-11 2 0 1 Q11 2 9 13 L5 16 L-5 16 Z" fill="#f4cb66" stroke="#4a3525" stroke-width="1.8" />
+              <line x1="0" y1="2" x2="0" y2="15" stroke="#b38228" stroke-width="1.2" />
+              <line x1="-4" y1="4" x2="-2" y2="15" stroke="#b38228" stroke-width="1.1" />
+              <line x1="4" y1="4" x2="2" y2="15" stroke="#b38228" stroke-width="1.1" />
+              <!-- Little Otter Paws Hugging Shell -->
+              <ellipse cx="-10" cy="8" rx="4.5" ry="3.4" fill="#8b6245" />
+              <ellipse cx="10" cy="8" rx="4.5" ry="3.4" fill="#8b6245" />
+            </g>
+          </g>
+        </g>
+      </g>
+
+      <!-- ================= 9. FLOOR FOREGROUND LAYER FOR WALKING / STRETCHING TEDDY ================= -->
+      <g id="layer-teddy-floor"></g>
+
+      <!-- ================= 10. ATMOSPHERIC LIGHTING LAYERS (NIGHT VEIL & LAMP GLOW) ================= -->
+      <!-- Night / Dusk Ambient Atmosphere Overlay -->
+      <rect id="ambient-veil" x="0" y="0" width="1280" height="800" fill="#1b243b" fill-opacity="0" />
+
+      <!-- Showa Banker's Lamp Warm Golden Radiance (Automatically on at dusk/night, or toggled) -->
+      <g id="lamp-glow-layer">
+        <ellipse cx="968" cy="498" rx="275" ry="188" fill="url(#lamp-radial-glow)" />
+        <ellipse cx="955" cy="512" rx="140" ry="74" fill="#fff1b8" opacity="0.22" />
+      </g>
+    </svg>
+
+    <!-- ============================================================
+         MODAL 1: WELCOME / CUSTOM NICKNAME DIALOG
+         ============================================================ -->
+    <div class="modal-backdrop" id="name-modal" role="dialog" aria-modal="true" aria-labelledby="name-modal-title">
+      <div class="modal-card name-card">
+        <!-- Mini Cute Teddy Portrait SVG -->
+        <svg width="78" height="72" viewBox="-45 -58 90 80" aria-hidden="true">
+          <circle cx="-24" cy="-38" r="13" fill="#c68f5e" stroke="#4a3525" stroke-width="3" />
+          <circle cx="24" cy="-38" r="13" fill="#c68f5e" stroke="#4a3525" stroke-width="3" />
+          <circle cx="-24" cy="-38" r="6.8" fill="#fdf6e9" />
+          <circle cx="24" cy="-38" r="6.8" fill="#fdf6e9" />
+          <ellipse cx="0" cy="-18" rx="32" ry="27" fill="#c68f5e" stroke="#4a3525" stroke-width="3" />
+          <line x1="0" y1="-44" x2="0" y2="-32" stroke="#7a5338" stroke-width="1.6" stroke-dasharray="3 3" />
+          <ellipse cx="0" cy="-10" rx="14.5" ry="11" fill="#fdf6e9" />
+          <circle cx="-11.5" cy="-20" r="3.2" fill="#4a3525" />
+          <circle cx="11.5" cy="-20" r="3.2" fill="#4a3525" />
+          <ellipse cx="0" cy="-13.5" rx="4.8" ry="3.5" fill="#4a3525" />
+          <path d="M-5 -6.5 Q0 -3 5 -6.5" fill="none" stroke="#4a3525" stroke-width="2" stroke-linecap="round" />
+          <circle cx="-11.5" cy="-19.5" r="8.2" fill="none" stroke="#5b3e26" stroke-width="2" />
+          <circle cx="11.5" cy="-19.5" r="8.2" fill="none" stroke="#5b3e26" stroke-width="2" />
+          <line x1="-3.3" y1="-19.5" x2="3.3" y2="-19.5" stroke="#5b3e26" stroke-width="2" />
+        </svg>
+
+        <h2 id="name-modal-title">希望泰迪熊怎麼稱呼妳？</h2>
+        <p>泰迪熊會在靜悄悄的小書房裡陪著妳專心讀書、提醒喝水伸展，並一起為重要日子倒數加油。</p>
+
+        <form id="name-form">
+          <input
+            type="text"
+            id="name-input"
+            class="storybook-input"
+            maxlength="20"
+            placeholder="例如：Shirley"
+            autocomplete="off"
+            required
+          />
+          <div class="modal-actions">
+            <button type="button" class="ghost-btn" id="btn-name-cancel" style="display: none;">先取消</button>
+            <button type="submit" class="primary-btn">開始一起讀書 🧸</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- ============================================================
+         MODAL 2: OTTER HELPER REAL CALENDAR & PRIORITY EXAM COUNTDOWN
+         ============================================================ -->
+    <div class="modal-backdrop" id="calendar-modal" role="dialog" aria-modal="true" aria-labelledby="cal-modal-title">
+      <div class="modal-card calendar-card">
+        <div class="cal-header">
+          <div class="cal-title-wrap">
+            <svg width="42" height="36" viewBox="-28 -22 56 46" aria-hidden="true">
+              <circle cx="-15" cy="-6" r="6" fill="#9b7152" stroke="#4a3525" stroke-width="2.2" />
+              <circle cx="15" cy="-6" r="6" fill="#9b7152" stroke="#4a3525" stroke-width="2.2" />
+              <ellipse cx="0" cy="2" rx="19" ry="15" fill="#a87d5d" stroke="#4a3525" stroke-width="2.2" />
+              <ellipse cx="0" cy="6" rx="13" ry="9" fill="#f5e6cf" />
+              <circle cx="-6.5" cy="0" r="2" fill="#4a3525" />
+              <circle cx="6.5" cy="0" r="2" fill="#4a3525" />
+              <ellipse cx="0" cy="3.5" rx="3.4" ry="2.4" fill="#4a3525" />
+              <path d="M-4 8 Q0 11 4 8" fill="none" stroke="#4a3525" stroke-width="1.6" stroke-linecap="round" />
+            </svg>
+            <h2 id="cal-modal-title">水獺小幫手月曆 ＆ 考試倒數</h2>
+          </div>
+          <button type="button" class="cal-close" id="btn-cal-close" aria-label="關閉月曆">✕</button>
+        </div>
+
+        <div class="cal-body">
+          <!-- Left: Real Interactive Calendar Grid -->
+          <div>
+            <div class="cal-month-bar">
+              <button type="button" class="cal-nav-btn" id="btn-cal-prev" aria-label="上個月">‹ 上月</button>
+              <span class="cal-month-label" id="cal-month-label">2026 年 12 月</span>
+              <div style="display:flex; gap:4px;">
+                <button type="button" class="cal-nav-btn" id="btn-cal-today">今天</button>
+                <button type="button" class="cal-nav-btn" id="btn-cal-next" aria-label="下個月">下月 ›</button>
+              </div>
+            </div>
+
+            <div class="cal-weekdays">
+              <span>日</span><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span>
+            </div>
+            <div class="cal-grid" id="cal-grid"></div>
+          </div>
+
+          <!-- Right: Add Exam / Goal & Priority List -->
+          <div class="cal-side">
+            <div class="cal-selected-date" id="cal-selected-label">已選擇：2026 年 12 月 5 日</div>
+            <form class="cal-add-row" id="exam-form">
+              <input
+                type="text"
+                id="exam-name-input"
+                class="storybook-input"
+                maxlength="24"
+                placeholder="輸入考試或重要日子名稱..."
+                autocomplete="off"
+                required
+              />
+              <button type="submit" class="cal-add-btn">加入</button>
+            </form>
+
+            <div class="exam-list-title">已紀錄的目標（自動優先顯示最近一場）</div>
+            <div class="exam-list" id="exam-list"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============================================================
+         MODAL 3: JAPANESE SHRINE OMIKUJI FORTUNE SLIP & DAILY HISTORY
+         ============================================================ -->
+    <div class="modal-backdrop" id="omikuji-modal" role="dialog" aria-modal="true" aria-labelledby="omikuji-modal-title">
+      <div class="modal-card omikuji-card">
+        <div class="cal-header">
+          <div class="cal-title-wrap">
+            <svg width="34" height="36" viewBox="-26 -62 52 70" aria-hidden="true">
+              <rect x="-2.5" y="-60" width="5" height="14" rx="1.8" fill="#c8563c" stroke="#4a3525" stroke-width="1.8" />
+              <polygon points="-20,-42 -11,-48 11,-48 20,-42 11,-36 -11,-36" fill="#c99664" stroke="#4a3525" stroke-width="2.2" />
+              <rect x="-11" y="-38" width="22" height="38" fill="#e5bd8c" stroke="#4a3525" stroke-width="2.2" />
+              <polygon points="-20,-42 -11,-38 -11,0 -20,-4" fill="#d5a673" stroke="#4a3525" stroke-width="2.2" />
+              <polygon points="11,-38 20,-42 20,-4 11,0" fill="#b47e4d" stroke="#4a3525" stroke-width="2.2" />
+              <rect x="-6.5" y="-32" width="13" height="22" rx="1.5" fill="#fffdf6" stroke="#c8563c" stroke-width="1.4" />
+              <path d="M-19 -8 Q0 -2 19 -8" fill="none" stroke="#c8563c" stroke-width="2.6" />
+            </svg>
+            <h2 id="omikuji-modal-title">小書房御神籤・貼心祝福</h2>
+          </div>
+          <button type="button" class="cal-close" id="btn-omikuji-close" aria-label="關閉抽籤視窗">✕</button>
+        </div>
+
+        <div class="omikuji-body">
+          <!-- Left: Active Japanese Washi Omikuji Slip -->
+          <div class="omikuji-slip" id="omikuji-slip">
+            <div class="omikuji-slip-top">
+              <span>泰迪熊小書房・御神籤</span>
+              <span id="omikuji-slip-time">今日</span>
+            </div>
+
+            <div class="omikuji-for" id="omikuji-for">給 Shirley 的貼心小語</div>
+            <div class="omikuji-message" id="omikuji-message">
+              今天的每一個小步，都正在悄悄帶妳前往很棒的地方。
+            </div>
+            <div class="omikuji-tip" id="omikuji-tip">
+              今日小建議：讀完這一頁後，給自己一個大大的微笑。
+            </div>
+
+            <!-- Bottom Random Fortune Grade Stamp (吉 / 中吉 / 大吉) -->
+            <div class="omikuji-grade-footer">
+              <div class="omikuji-stamp" id="omikuji-stamp">大吉</div>
+              <div class="omikuji-grade-note" id="omikuji-grade-note">
+                萬事順心，靈感與好運都站在妳這邊
+              </div>
+            </div>
+
+            <div class="omikuji-actions">
+              <button type="button" class="primary-btn" id="btn-omikuji-redraw">再搖一支籤</button>
+            </div>
+          </div>
+
+          <!-- Right: Today's Saved Draw History -->
+          <div class="omikuji-history-panel">
+            <div class="omikuji-history-head">
+              <span class="omikuji-history-title">今日抽籤紀錄</span>
+              <span class="omikuji-history-count" id="omikuji-history-count">今日已抽 0 支</span>
+            </div>
+            <div class="omikuji-history-list" id="omikuji-history-list"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* ============================================================
+         1. SAFE STORAGE & DATE HELPERS (100% SILENT, ZERO AUDIO)
+         ============================================================ */
+      const STORAGE_KEYS = {
+        USERNAME: "teddy_study_username_v1",
+        WATER: "teddy_study_water_v1",
+        EXAMS: "teddy_study_exams_v1",
+        FORTUNES: "teddy_study_fortunes_v1"
+      };
+
+      function safeGet(key, fallback) {
+        try {
+          const val = localStorage.getItem(key);
+          return val !== null ? val : fallback;
+        } catch (_) {
+          return fallback;
+        }
+      }
+
+      function safeSet(key, value) {
+        try {
+          localStorage.setItem(key, value);
+        } catch (_) {
+          /* ignore storage quota / private mode errors */
+        }
+      }
+
+      function pad2(n) {
+        return String(n).padStart(2, "0");
+      }
+
+      function formatDateKey(dateObj) {
+        return (
+          dateObj.getFullYear() +
+          "-" +
+          pad2(dateObj.getMonth() + 1) +
+          "-" +
+          pad2(dateObj.getDate())
+        );
+      }
+
+      function parseDateKeyLocal(dateStr) {
+        const parts = dateStr.split("-").map(Number);
+        return new Date(parts[0], parts[1] - 1, parts[2]);
+      }
+
+      function diffDaysFromToday(dateStr) {
+        const now = new Date();
+        const todayLocal = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+        const target = parseDateKeyLocal(dateStr);
+        return Math.round((target.getTime() - todayLocal.getTime()) / 86400000);
+      }
+
+      /* ============================================================
+         2. APPLICATION STATE
+         ============================================================ */
+      const BREAK_DURATION_SEC = 30 * 60; // 30 minutes silent countdown
+
+      const state = {
+        username: "Shirley",
+        waterCount: 0,
+        exams: [],
+        timerSeconds: BREAK_DURATION_SEC,
+        timerRunning: true,
+        inBreakMode: false,
+
+        // Lamp manual override: null = auto dusk/night, boolean = user manual choice
+        lampManualOverride: null,
+        lampIsOn: false,
+        currentTimePhase: "day",
+
+        // Teddy Bear State Machine
+        teddyMode: "STUDYING", // STUDYING | DOZING | WAKING | WALKING_RANDOM | WALKING_TO_POINT | STRETCH_BREAK | RETURNING
+        teddyX: 1008,
+        teddyY: 468,
+        teddyFacing: 1,
+        walkRafId: null,
+        idleActionTimeout: null,
+        roamStayTimeout: null,
+        speechTimeout: null,
+
+        // Calendar Modal State
+        calYear: new Date().getFullYear(),
+        calMonth: new Date().getMonth(),
+        calSelectedDate: formatDateKey(new Date()),
+
+        // Omikuji Fortune State (Daily records saved locally)
+        fortunesToday: [],
+        activeFortuneId: null,
+        lastFortuneMsgIdx: -1,
+        isDrawingFortune: false
+      };
+
+      /* ============================================================
+         3. DOM REFERENCES
+         ============================================================ */
+      const els = {
+        stage: document.getElementById("stage"),
+        roomSvg: document.getElementById("room-svg"),
+        hudUsername: document.getElementById("hud-username"),
+        hudTimer: document.getElementById("hud-timer"),
+        hudWater: document.getElementById("hud-water"),
+        hudExamText: document.getElementById("hud-exam-text"),
+        btnName: document.getElementById("btn-name"),
+        btnExamPill: document.getElementById("btn-exam-pill"),
+        btnTimerToggle: document.getElementById("btn-timer-toggle"),
+        btnTestBreak: document.getElementById("btn-test-break"),
+        btnDownloadHtml: document.getElementById("btn-download-html"),
+        breakBanner: document.getElementById("break-banner"),
+        breakMessage: document.getElementById("break-message"),
+        btnBreakDone: document.getElementById("btn-break-done"),
+        speechBubble: document.getElementById("speech-bubble"),
+        fxLayer: document.getElementById("fx-layer"),
+
+        // SVG Elements
+        layerTeddySeated: document.getElementById("layer-teddy-seated"),
+        layerTeddyFloor: document.getElementById("layer-teddy-floor"),
+        teddyBear: document.getElementById("teddy-bear"),
+        teddyFlip: document.getElementById("teddy-flip"),
+        teddyShadow: document.getElementById("teddy-shadow"),
+        teddyGlasses: document.getElementById("teddy-glasses"),
+        seatedDeskPaws: document.getElementById("seated-desk-paws"),
+        eyesOpen: document.getElementById("eyes-open"),
+        eyesClosed: document.getElementById("eyes-closed"),
+        eyesHappy: document.getElementById("eyes-happy"),
+        turningPage: document.getElementById("turning-page"),
+
+        // Clock & Sky & Lighting
+        clockHour: document.getElementById("clock-hour-hand"),
+        clockMinute: document.getElementById("clock-minute-hand"),
+        clockSecond: document.getElementById("clock-second-hand"),
+        skyStop1: document.getElementById("sky-stop-1"),
+        skyStop2: document.getElementById("sky-stop-2"),
+        skyStop3: document.getElementById("sky-stop-3"),
+        beamStop1: document.getElementById("beam-stop-1"),
+        beamStop2: document.getElementById("beam-stop-2"),
+        daySun: document.getElementById("day-sun"),
+        nightStars: document.getElementById("night-stars"),
+        nightMoon: document.getElementById("night-moon"),
+        hillBack: document.getElementById("hill-back"),
+        hillFront: document.getElementById("hill-front"),
+        cottagePanes: document.querySelectorAll(".cottage-pane"),
+        windowSunbeams: document.getElementById("window-sunbeams"),
+        ambientVeil: document.getElementById("ambient-veil"),
+        lampBulbGlow: document.getElementById("lamp-bulb-glow"),
+        lampChain: document.getElementById("lamp-chain"),
+
+        // Interactive Room Objects
+        carpetZone: document.getElementById("carpet-zone"),
+        easterLamp: document.getElementById("easter-lamp"),
+        easterPiggy: document.getElementById("easter-piggy"),
+        piggyInner: document.getElementById("piggy-inner"),
+        easterMug: document.getElementById("easter-mug"),
+        mugInner: document.getElementById("mug-inner"),
+        easterOtterCup: document.getElementById("easter-otter-cup"),
+        otterCupInner: document.getElementById("otter-cup-inner"),
+        easterCalendar: document.getElementById("easter-calendar"),
+        easterBlackboard: document.getElementById("easter-blackboard"),
+        easterOmikuji: document.getElementById("easter-omikuji"),
+
+        // Desk Calendar & Blackboard Dynamic Texts
+        deskCalMonth: document.getElementById("desk-cal-month"),
+        deskCalDay: document.getElementById("desk-cal-day"),
+        boardTitle: document.getElementById("board-title"),
+        boardDays: document.getElementById("board-days"),
+        boardSub: document.getElementById("board-sub"),
+
+        // Name Modal
+        nameModal: document.getElementById("name-modal"),
+        nameForm: document.getElementById("name-form"),
+        nameInput: document.getElementById("name-input"),
+        btnNameCancel: document.getElementById("btn-name-cancel"),
+
+        // Calendar Modal
+        calModal: document.getElementById("calendar-modal"),
+        btnCalClose: document.getElementById("btn-cal-close"),
+        btnCalPrev: document.getElementById("btn-cal-prev"),
+        btnCalNext: document.getElementById("btn-cal-next"),
+        btnCalToday: document.getElementById("btn-cal-today"),
+        calMonthLabel: document.getElementById("cal-month-label"),
+        calGrid: document.getElementById("cal-grid"),
+        calSelectedLabel: document.getElementById("cal-selected-label"),
+        examForm: document.getElementById("exam-form"),
+        examNameInput: document.getElementById("exam-name-input"),
+        examList: document.getElementById("exam-list"),
+
+        // Omikuji Fortune Modal
+        omikujiModal: document.getElementById("omikuji-modal"),
+        btnOmikujiClose: document.getElementById("btn-omikuji-close"),
+        btnOmikujiRedraw: document.getElementById("btn-omikuji-redraw"),
+        omikujiSlip: document.getElementById("omikuji-slip"),
+        omikujiSlipTime: document.getElementById("omikuji-slip-time"),
+        omikujiFor: document.getElementById("omikuji-for"),
+        omikujiMessage: document.getElementById("omikuji-message"),
+        omikujiTip: document.getElementById("omikuji-tip"),
+        omikujiStamp: document.getElementById("omikuji-stamp"),
+        omikujiGradeNote: document.getElementById("omikuji-grade-note"),
+        omikujiHistoryCount: document.getElementById("omikuji-history-count"),
+        omikujiHistoryList: document.getElementById("omikuji-history-list")
+      };
+
+      /* ============================================================
+         4. LOAD & SAVE USER DATA (NICKNAME, WATER, EXAMS, FORTUNES)
+         ============================================================ */
+      function loadUserData() {
+        const savedName = safeGet(STORAGE_KEYS.USERNAME, "");
+        if (savedName && savedName.trim()) {
+          state.username = savedName.trim();
+        }
+
+        // Load today's water count
+        const todayKey = formatDateKey(new Date());
+        try {
+          const rawWater = safeGet(STORAGE_KEYS.WATER, "");
+          if (rawWater) {
+            const parsed = JSON.parse(rawWater);
+            if (parsed && parsed.date === todayKey && typeof parsed.count === "number") {
+              state.waterCount = parsed.count;
+            }
+          }
+        } catch (_) {
+          state.waterCount = 0;
+        }
+
+        // Load exams
+        try {
+          const rawExams = safeGet(STORAGE_KEYS.EXAMS, "");
+          if (rawExams) {
+            const parsed = JSON.parse(rawExams);
+            if (Array.isArray(parsed)) {
+              state.exams = parsed.filter(
+                (item) => item && typeof item.date === "string" && typeof item.title === "string"
+              );
+            }
+          }
+        } catch (_) {
+          state.exams = [];
+        }
+
+        // Load today's drawn omikuji fortunes
+        loadTodayFortunes();
+
+        syncUsernameUI();
+        syncWaterUI();
+        syncPriorityExamUI();
+
+        // First visit: prompt user for nickname
+        if (!savedName || !savedName.trim()) {
+          openNameModal(true);
+        } else {
+          setTimeout(() => {
+            showSpeech(
+              state.username + "，歡迎回到我們的小書房！我會安靜陪妳一起努力喔 🧸",
+              4800
+            );
+          }, 700);
+        }
+      }
+
+      function saveWaterCount() {
+        const payload = { date: formatDateKey(new Date()), count: state.waterCount };
+        safeSet(STORAGE_KEYS.WATER, JSON.stringify(payload));
+        syncWaterUI();
+      }
+
+      function incrementWater() {
+        // Ensure date rollover is respected
+        const todayKey = formatDateKey(new Date());
+        try {
+          const raw = safeGet(STORAGE_KEYS.WATER, "");
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed.date !== todayKey) {
+              state.waterCount = 0;
+            }
+          }
+        } catch (_) {}
+        state.waterCount += 1;
+        saveWaterCount();
+      }
+
+      function saveExams() {
+        safeSet(STORAGE_KEYS.EXAMS, JSON.stringify(state.exams));
+        syncPriorityExamUI();
+        renderCalendarModal();
+      }
+
+      function syncUsernameUI() {
+        els.hudUsername.textContent = state.username;
+        els.breakMessage.textContent =
+          state.username +
+          "，已經專心讀 30 分鐘囉！起來伸個大懶腰、喝口水、看看遠方休息一下吧 🌿";
+      }
+
+      function syncWaterUI() {
+        els.hudWater.textContent = "💧 " + state.waterCount;
+      }
+
+      /* ============================================================
+         5. PRIORITY EXAM COUNTDOWN & REAL DESK CALENDAR SYNC
+         ============================================================ */
+      function getPriorityExam() {
+        const upcoming = state.exams
+          .map((e) => ({ ...e, diff: diffDaysFromToday(e.date) }))
+          .filter((e) => e.diff >= 0)
+          .sort((a, b) => a.diff - b.diff);
+        return upcoming.length > 0 ? upcoming[0] : null;
+      }
+
+      function syncDeskCalendarToToday() {
+        const now = new Date();
+        els.deskCalMonth.textContent = (now.getMonth() + 1) + "月";
+        els.deskCalDay.textContent = String(now.getDate());
+      }
+
+      function truncateText(str, maxLen) {
+        return str.length > maxLen ? str.slice(0, maxLen - 1) + "…" : str;
+      }
+
+      function syncPriorityExamUI() {
+        syncDeskCalendarToToday();
+        const priority = getPriorityExam();
+
+        if (!priority) {
+          els.hudExamText.textContent = "🦦 設定考試倒數";
+          els.boardTitle.textContent = "水獺陪你倒數重要日子";
+          els.boardDays.textContent = "點我設定";
+          els.boardDays.setAttribute("font-size", "36");
+          els.boardSub.textContent = "點擊黑板或桌曆新增考試目標 ✎";
+          return;
+        }
+
+        const shortTitle = truncateText(priority.title, 10);
+        const prettyDate = priority.date.replace(/-/g, ".");
+
+        if (priority.diff === 0) {
+          els.hudExamText.innerHTML =
+            "🦦 「" + escapeHtml(shortTitle) + "」<span class=\"exam-days-badge\">就是今天！</span>";
+          els.boardTitle.textContent = "「" + truncateText(priority.title, 12) + "」";
+          els.boardDays.textContent = "D - DAY!";
+          els.boardDays.setAttribute("font-size", "40");
+          els.boardSub.textContent = state.username + "，深呼吸，妳一定可以的 ✨";
+        } else {
+          els.hudExamText.innerHTML =
+            "🦦 距離「" +
+            escapeHtml(shortTitle) +
+            "」還有 <span class=\"exam-days-badge\">" +
+            priority.diff +
+            " 天</span>";
+          els.boardTitle.textContent = "距離「" + truncateText(priority.title, 11) + "」";
+          els.boardDays.textContent = "D - " + priority.diff;
+          els.boardDays.setAttribute("font-size", "46");
+          els.boardSub.textContent = prettyDate + " · 每天進步一點點";
+        }
+      }
+
+      function escapeHtml(str) {
+        return str
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      /* ============================================================
+         6. SPEECH BUBBLE & VISUAL PARTICLE EFFECTS
+         ============================================================ */
+      function positionSpeechBubble() {
+        // Map SVG coordinates (1280 x 800) to % inside .stage-shell
+        let leftPct = (state.teddyX / 1280) * 100;
+        let topPct = ((state.teddyY - 68) / 800) * 100;
+
+        // Clamp comfortably inside the 16:10 frame
+        leftPct = Math.max(18, Math.min(82, leftPct));
+        topPct = Math.max(20, Math.min(78, topPct));
+
+        els.speechBubble.style.left = leftPct + "%";
+        els.speechBubble.style.top = topPct + "%";
+      }
+
+      function showSpeech(text, durationMs) {
+        if (!text) return;
+        clearTimeout(state.speechTimeout);
+        positionSpeechBubble();
+        els.speechBubble.textContent = text;
+        els.speechBubble.classList.add("visible");
+
+        state.speechTimeout = setTimeout(() => {
+          els.speechBubble.classList.remove("visible");
+        }, durationMs || 4200);
+      }
+
+      function spawnParticles(svgX, svgY, symbols) {
+        const leftBase = (svgX / 1280) * 100;
+        const topBase = (svgY / 800) * 100;
+
+        symbols.forEach((sym, idx) => {
+          const el = document.createElement("span");
+          el.className = "fx-particle";
+          el.textContent = sym;
+          const jitterX = (Math.random() - 0.5) * 3.8;
+          const jitterY = (Math.random() - 0.5) * 2.2;
+          const driftPx = (Math.random() - 0.5) * 44;
+          const rotDeg = (Math.random() - 0.5) * 32;
+
+          el.style.left = leftBase + jitterX + "%";
+          el.style.top = topBase + jitterY + "%";
+          el.style.setProperty("--dx", driftPx + "px");
+          el.style.setProperty("--rot", rotDeg + "deg");
+          el.style.animationDelay = idx * 85 + "ms";
+
+          els.fxLayer.appendChild(el);
+          setTimeout(() => el.remove(), 1650);
+        });
+      }
+
+      function spawnCarpetRipple(svgX, svgY) {
+        const ripple = document.createElement("div");
+        ripple.className = "carpet-ripple";
+        ripple.style.left = (svgX / 1280) * 100 + "%";
+        ripple.style.top = (svgY / 800) * 100 + "%";
+        els.fxLayer.appendChild(ripple);
+        setTimeout(() => ripple.remove(), 750);
+      }
+
+      function triggerSvgAnim(el, className) {
+        el.classList.remove(className);
+        void el.getBoundingClientRect();
+        el.classList.add(className);
+        setTimeout(() => el.classList.remove(className), 750);
+      }
+
+      /* ============================================================
+         7. TEDDY BEAR VISUAL STATES & AUTONOMOUS COMPANION ENGINE
+         ============================================================ */
+      const DESK_SEAT = { x: 1008, y: 468 };
+      const DESK_EXIT = { x: 766, y: 598 };
+      const RUG_CENTER = { x: 560, y: 612 };
+
+      function setTeddyEyes(mode) {
+        els.eyesOpen.setAttribute("opacity", mode === "open" ? "1" : "0");
+        els.eyesClosed.setAttribute("opacity", mode === "closed" ? "1" : "0");
+        els.eyesHappy.setAttribute("opacity", mode === "happy" ? "1" : "0");
+      }
+
+      function setTeddyClass(cls) {
+        els.teddyBear.classList.remove(
+          "teddy-studying",
+          "teddy-dozing",
+          "teddy-waking",
+          "teddy-walking",
+          "teddy-stretch"
+        );
+        if (cls) els.teddyBear.classList.add(cls);
+      }
+
+      function setTeddyPosition(x, y, facing) {
+        state.teddyX = x;
+        state.teddyY = y;
+        if (typeof facing === "number") {
+          state.teddyFacing = facing;
+        }
+        els.teddyBear.setAttribute("transform", "translate(" + x.toFixed(1) + ", " + y.toFixed(1) + ")");
+        els.teddyFlip.setAttribute("transform", "scale(" + state.teddyFacing + ", 1)");
+        if (els.speechBubble.classList.contains("visible")) {
+          positionSpeechBubble();
+        }
+      }
+
+      function mountTeddySeated() {
+        if (els.teddyBear.parentNode !== els.layerTeddySeated) {
+          els.layerTeddySeated.appendChild(els.teddyBear);
+        }
+        els.seatedDeskPaws.setAttribute("opacity", "1");
+        els.teddyShadow.setAttribute("opacity", "0");
+        els.teddyGlasses.style.opacity = "1";
+        setTeddyPosition(DESK_SEAT.x, DESK_SEAT.y, 1);
+      }
+
+      function mountTeddyOnFloor(startX, startY) {
+        if (els.teddyBear.parentNode !== els.layerTeddyFloor) {
+          els.layerTeddyFloor.appendChild(els.teddyBear);
+        }
+        els.seatedDeskPaws.setAttribute("opacity", "0");
+        els.teddyShadow.setAttribute("opacity", "0.24");
+        els.teddyGlasses.style.opacity = "0";
+        if (typeof startX === "number" && typeof startY === "number") {
+          setTeddyPosition(startX, startY, state.teddyFacing);
+        }
+      }
+
+      function cancelWalk() {
+        if (state.walkRafId) {
+          cancelAnimationFrame(state.walkRafId);
+          state.walkRafId = null;
+        }
+      }
+
+      function clearCompanionTimers() {
+        clearTimeout(state.idleActionTimeout);
+        clearTimeout(state.roamStayTimeout);
+      }
+
+      function walkAlongWaypoints(waypoints, onComplete) {
+        cancelWalk();
+        if (!waypoints || waypoints.length === 0) {
+          if (onComplete) onComplete();
+          return;
+        }
+
+        let idx = 0;
+        const SPEED = 148; // SVG units per second
+        let segStartX = state.teddyX;
+        let segStartY = state.teddyY;
+        let segStartTime = null;
+
+        setTeddyClass("teddy-walking");
+        setTeddyEyes("open");
+
+        function step(ts) {
+          if (segStartTime === null) segStartTime = ts;
+          const target = waypoints[idx];
+          const dx = target.x - segStartX;
+          const dy = target.y - segStartY;
+          const dist = Math.hypot(dx, dy);
+          const duration = Math.max(180, (dist / SPEED) * 1000);
+          const elapsed = ts - segStartTime;
+          const t = Math.min(1, elapsed / duration);
+          // Gentle ease in-out
+          const ease = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+
+          const nx = segStartX + dx * ease;
+          const ny = segStartY + dy * ease;
+          const facing = Math.abs(dx) > 4 ? (dx < 0 ? -1 : 1) : state.teddyFacing;
+          setTeddyPosition(nx, ny, facing);
+
+          if (t < 1) {
+            state.walkRafId = requestAnimationFrame(step);
+          } else {
+            idx += 1;
+            if (idx < waypoints.length) {
+              segStartX = target.x;
+              segStartY = target.y;
+              segStartTime = ts;
+              state.walkRafId = requestAnimationFrame(step);
+            } else {
+              state.walkRafId = null;
+              if (onComplete) onComplete();
+            }
+          }
+        }
+
+        state.walkRafId = requestAnimationFrame(step);
+      }
+
+      function enterStudyingMode(silent) {
+        clearCompanionTimers();
+        cancelWalk();
+        state.teddyMode = "STUDYING";
+        mountTeddySeated();
+        setTeddyClass("teddy-studying");
+        setTeddyEyes("open");
+        scheduleNextAutonomousBehavior();
+
+        if (!silent) {
+          const priority = getPriorityExam();
+          const line =
+            priority && priority.diff > 0 && Math.random() < 0.45
+              ? state.username + "，距離「" + priority.title + "」還有 " + priority.diff + " 天，我們一步一步慢慢讀 📖"
+              : state.username + "，我回來坐好陪妳看書囉 📖";
+          showSpeech(line, 3600);
+        }
+      }
+
+      function returnToDesk(silent) {
+        clearCompanionTimers();
+        if (state.teddyMode === "STUDYING" && els.teddyBear.parentNode === els.layerTeddySeated) {
+          return;
+        }
+        state.teddyMode = "RETURNING";
+        walkAlongWaypoints([DESK_EXIT], () => {
+          enterStudyingMode(silent);
+        });
+      }
+
+      function scheduleNextAutonomousBehavior() {
+        clearTimeout(state.idleActionTimeout);
+        if (state.inBreakMode) return;
+
+        // Random autonomous doze or rug stroll every 24 - 40 seconds
+        const delay = 24000 + Math.random() * 16000;
+        state.idleActionTimeout = setTimeout(() => {
+          if (state.inBreakMode || state.teddyMode !== "STUDYING") return;
+          if (Math.random() < 0.52) {
+            startDozingMode();
+          } else {
+            startRandomStroll();
+          }
+        }, delay);
+      }
+
+      function startDozingMode() {
+        clearCompanionTimers();
+        state.teddyMode = "DOZING";
+        setTeddyClass("teddy-dozing");
+        setTeddyEyes("closed");
+
+        // Doze for ~7.5 seconds, then rub eyes and wake up
+        state.idleActionTimeout = setTimeout(() => {
+          if (state.inBreakMode || state.teddyMode !== "DOZING") return;
+          state.teddyMode = "WAKING";
+          els.seatedDeskPaws.setAttribute("opacity", "0");
+          setTeddyClass("teddy-waking");
+          setTeddyEyes("open");
+          showSpeech(
+            "呼啊…不小心點頭打瞌睡了一下，揉揉眼睛繼續陪 " + state.username + " 讀書！✨",
+            4200
+          );
+
+          state.idleActionTimeout = setTimeout(() => {
+            if (state.inBreakMode) return;
+            enterStudyingMode(true);
+          }, 2200);
+        }, 7600);
+      }
+
+      function startRandomStroll() {
+        clearCompanionTimers();
+        state.teddyMode = "WALKING_RANDOM";
+
+        const wasSeated = els.teddyBear.parentNode === els.layerTeddySeated;
+        if (wasSeated) {
+          mountTeddyOnFloor(DESK_EXIT.x, DESK_EXIT.y);
+        }
+
+        const p1 = { x: 465 + Math.random() * 195, y: 586 + Math.random() * 44 };
+        const p2 = { x: 430 + Math.random() * 255, y: 584 + Math.random() * 46 };
+
+        walkAlongWaypoints([p1], () => {
+          if (state.inBreakMode) return;
+          setTeddyClass("teddy-studying");
+          setTeddyEyes("happy");
+          showSpeech(state.username + "，我在地毯上散散步活動一下筋骨～ 🐾", 3600);
+
+          state.roamStayTimeout = setTimeout(() => {
+            if (state.inBreakMode || state.teddyMode !== "WALKING_RANDOM") return;
+            walkAlongWaypoints([p2], () => {
+              if (state.inBreakMode) return;
+              setTeddyClass("teddy-studying");
+              setTeddyEyes("open");
+              state.roamStayTimeout = setTimeout(() => {
+                if (state.inBreakMode || state.teddyMode !== "WALKING_RANDOM") return;
+                returnToDesk(true);
+              }, 4600);
+            });
+          }, 3600);
+        });
+      }
+
+      function walkToCarpetPoint(targetX, targetY) {
+        if (state.inBreakMode) {
+          showSpeech(
+            state.username + "，現在是伸展喝水時間喔！喝口水再點上方按鈕繼續吧 💧",
+            3600
+          );
+          return;
+        }
+        clearCompanionTimers();
+        state.teddyMode = "WALKING_TO_POINT";
+
+        const wasSeated = els.teddyBear.parentNode === els.layerTeddySeated;
+        if (wasSeated) {
+          mountTeddyOnFloor(DESK_EXIT.x, DESK_EXIT.y);
+        }
+
+        walkAlongWaypoints([{ x: targetX, y: targetY }], () => {
+          if (state.inBreakMode) return;
+          setTeddyClass("teddy-studying");
+          setTeddyEyes("happy");
+          spawnParticles(targetX, targetY - 46, ["💛", "✨"]);
+          const lines = [
+            state.username + "，我走過來陪妳啦～這塊綠地毯踩起來好軟！",
+            "噠噠噠～來到 " + state.username + " 選的位置報到 🧸",
+            state.username + "，稍微看看地毯休息一下眼睛也不錯喔 🌿"
+          ];
+          showSpeech(lines[Math.floor(Math.random() * lines.length)], 4000);
+
+          state.roamStayTimeout = setTimeout(() => {
+            if (state.inBreakMode || state.teddyMode !== "WALKING_TO_POINT") return;
+            setTeddyEyes("open");
+            returnToDesk(true);
+          }, 8500);
+        });
+      }
+
+      /* Natural Blinking & Book Page Flipping Loops */
+      function startAmbientTeddyDetails() {
+        // Gentle blinking
+        function scheduleBlink() {
+          const nextMs = 2800 + Math.random() * 3400;
+          setTimeout(() => {
+            if (state.teddyMode === "STUDYING" || state.teddyMode === "WALKING_RANDOM") {
+              setTeddyEyes("closed");
+              setTimeout(() => {
+                if (state.teddyMode === "STUDYING" || state.teddyMode === "WALKING_RANDOM") {
+                  setTeddyEyes("open");
+                }
+              }, 145);
+            }
+            scheduleBlink();
+          }, nextMs);
+        }
+        scheduleBlink();
+
+        // Book gentle page-turn when Teddy is studying
+        function schedulePageTurn() {
+          const nextMs = 5800 + Math.random() * 4400;
+          setTimeout(() => {
+            if (state.teddyMode === "STUDYING" && !state.inBreakMode) {
+              els.turningPage.classList.remove("flipping");
+              void els.turningPage.getBoundingClientRect();
+              els.turningPage.classList.add("flipping");
+            }
+            schedulePageTurn();
+          }, nextMs);
+        }
+        schedulePageTurn();
+      }
+
+      /* ============================================================
+         8. 30-MINUTE SILENT COUNTDOWN & STRETCH + DRINK REMINDER
+         ============================================================ */
+      function renderTimerUI() {
+        const mins = Math.floor(state.timerSeconds / 60);
+        const secs = state.timerSeconds % 60;
+        els.hudTimer.textContent = pad2(mins) + ":" + pad2(secs);
+        els.btnTimerToggle.textContent = state.timerRunning ? "⏸" : "▶";
+      }
+
+      function triggerBreakReminder() {
+        if (state.inBreakMode) return;
+        state.inBreakMode = true;
+        state.timerRunning = false;
+        state.timerSeconds = 0;
+        renderTimerUI();
+        clearCompanionTimers();
+
+        syncUsernameUI();
+        els.breakBanner.classList.add("active");
+
+        const wasSeated = els.teddyBear.parentNode === els.layerTeddySeated;
+        if (wasSeated) {
+          mountTeddyOnFloor(DESK_EXIT.x, DESK_EXIT.y);
+        }
+
+        state.teddyMode = "STRETCH_BREAK";
+        walkAlongWaypoints([RUG_CENTER], () => {
+          if (!state.inBreakMode) return;
+          setTeddyPosition(RUG_CENTER.x, RUG_CENTER.y, 1);
+          setTeddyClass("teddy-stretch");
+          setTeddyEyes("happy");
+          spawnParticles(RUG_CENTER.x, RUG_CENTER.y - 54, ["💧", "✨", "🌿"]);
+          showSpeech(
+            state.username + "！跟我一起高舉雙手伸懶腰、喝一口水、看看遠方吧 💧",
+            5600
+          );
+        });
+      }
+
+      function completeBreakReminder() {
+        if (!state.inBreakMode) return;
+        state.inBreakMode = false;
+        els.breakBanner.classList.remove("active");
+        incrementWater();
+
+        spawnParticles(state.teddyX, state.teddyY - 48, ["💧", "💛", "✨", "🌿"]);
+        showSpeech(
+          state.username +
+            " 好棒！今天已經補充 " +
+            state.waterCount +
+            " 杯水囉，我們開啟下一輪 30 分鐘專注吧！",
+          4600
+        );
+
+        // Restart next 30-minute silent countdown automatically
+        state.timerSeconds = BREAK_DURATION_SEC;
+        state.timerRunning = true;
+        renderTimerUI();
+
+        returnToDesk(true);
+      }
+
+      function startTimerLoop() {
+        renderTimerUI();
+        setInterval(() => {
+          if (!state.timerRunning || state.inBreakMode) return;
+          if (state.timerSeconds > 0) {
+            state.timerSeconds -= 1;
+            renderTimerUI();
+            if (state.timerSeconds === 0) {
+              triggerBreakReminder();
+            }
+          }
+        }, 1000);
+      }
+
+      /* ============================================================
+         9. REAL-TIME WALL CLOCK, SKY PHASES & SHOWA BANKER'S LAMP
+         ============================================================ */
+      function applyLampState() {
+        const autoLampOn =
+          state.currentTimePhase === "dusk" || state.currentTimePhase === "night";
+        state.lampIsOn =
+          state.lampManualOverride !== null ? state.lampManualOverride : autoLampOn;
+
+        els.stage.classList.toggle("lamp-on", state.lampIsOn);
+        els.lampBulbGlow.setAttribute("fill", state.lampIsOn ? "#fff5b8" : "#c7c5b2");
+      }
+
+      function updateClockAndSky() {
+        const now = new Date();
+        const hours = now.getHours();
+        const minutes = now.getMinutes();
+        const seconds = now.getSeconds();
+        const hourDecimal = hours + minutes / 60;
+
+        // Real Clock Hands
+        const secAngle = seconds * 6;
+        const minAngle = minutes * 6 + seconds * 0.1;
+        const hrAngle = (hours % 12) * 30 + minutes * 0.5;
+
+        els.clockHour.setAttribute("transform", "rotate(" + hrAngle.toFixed(1) + ")");
+        els.clockMinute.setAttribute("transform", "rotate(" + minAngle.toFixed(1) + ")");
+        els.clockSecond.setAttribute("transform", "rotate(" + secAngle.toFixed(1) + ")");
+
+        // Keep desk calendar synced across midnight
+        syncDeskCalendarToToday();
+
+        // Real Time-of-Day Sky Palette (Automatic, No Manual Sun/Moon Switch)
+        let phase = "day";
+        if (hourDecimal >= 5 && hourDecimal < 8) {
+          phase = "dawn";
+        } else if (hourDecimal >= 8 && hourDecimal < 16.5) {
+          phase = "day";
+        } else if (hourDecimal >= 16.5 && hourDecimal < 19) {
+          phase = "dusk";
+        } else {
+          phase = "night";
+        }
+
+        if (phase !== state.currentTimePhase || !els.stage.dataset.phaseInit) {
+          state.currentTimePhase = phase;
+          els.stage.dataset.phaseInit = "1";
+
+          if (phase === "dawn") {
+            els.skyStop1.setAttribute("stop-color", "#c996a7");
+            els.skyStop2.setAttribute("stop-color", "#f2b89b");
+            els.skyStop3.setAttribute("stop-color", "#fce5c5");
+            els.daySun.setAttribute("opacity", "0.8");
+            els.nightStars.setAttribute("opacity", "0");
+            els.nightMoon.setAttribute("opacity", "0");
+            els.hillBack.setAttribute("fill", "#8f9b86");
+            els.hillFront.setAttribute("fill", "#748b6c");
+            els.cottagePanes.forEach((p) => p.setAttribute("fill", "#8aa3b0"));
+            els.beamStop1.setAttribute("stop-color", "#ffd7b3");
+            els.windowSunbeams.setAttribute("opacity", "0.48");
+            els.ambientVeil.setAttribute("fill", "#4a2e23");
+            els.ambientVeil.setAttribute("fill-opacity", "0.04");
+          } else if (phase === "day") {
+            els.skyStop1.setAttribute("stop-color", "#7fc0e2");
+            els.skyStop2.setAttribute("stop-color", "#b8e2f3");
+            els.skyStop3.setAttribute("stop-color", "#f4eedb");
+            els.daySun.setAttribute("opacity", "0.92");
+            els.nightStars.setAttribute("opacity", "0");
+            els.nightMoon.setAttribute("opacity", "0");
+            els.hillBack.setAttribute("fill", "#89aa84");
+            els.hillFront.setAttribute("fill", "#6d9268");
+            els.cottagePanes.forEach((p) => p.setAttribute("fill", "#7b99ab"));
+            els.beamStop1.setAttribute("stop-color", "#fff4cc");
+            els.windowSunbeams.setAttribute("opacity", "0.62");
+            els.ambientVeil.setAttribute("fill", "#1b243b");
+            els.ambientVeil.setAttribute("fill-opacity", "0");
+          } else if (phase === "dusk") {
+            els.skyStop1.setAttribute("stop-color", "#6e618c");
+            els.skyStop2.setAttribute("stop-color", "#dc8962");
+            els.skyStop3.setAttribute("stop-color", "#f7cc85");
+            els.daySun.setAttribute("opacity", "0.45");
+            els.nightStars.setAttribute("opacity", "0.35");
+            els.nightMoon.setAttribute("opacity", "0.25");
+            els.hillBack.setAttribute("fill", "#6b7365");
+            els.hillFront.setAttribute("fill", "#546350");
+            els.cottagePanes.forEach((p) => p.setAttribute("fill", "#ffd670"));
+            els.beamStop1.setAttribute("stop-color", "#ffb86c");
+            els.windowSunbeams.setAttribute("opacity", "0.42");
+            els.ambientVeil.setAttribute("fill", "#3c2319");
+            els.ambientVeil.setAttribute("fill-opacity", "0.14");
+          } else {
+            // Night
+            els.skyStop1.setAttribute("stop-color", "#17223d");
+            els.skyStop2.setAttribute("stop-color", "#26395e");
+            els.skyStop3.setAttribute("stop-color", "#3e557b");
+            els.daySun.setAttribute("opacity", "0");
+            els.nightStars.setAttribute("opacity", "1");
+            els.nightMoon.setAttribute("opacity", "1");
+            els.hillBack.setAttribute("fill", "#384b49");
+            els.hillFront.setAttribute("fill", "#2a3c38");
+            els.cottagePanes.forEach((p) => p.setAttribute("fill", "#ffe07d"));
+            els.windowSunbeams.setAttribute("opacity", "0");
+            els.ambientVeil.setAttribute("fill", "#151d33");
+            els.ambientVeil.setAttribute("fill-opacity", "0.34");
+          }
+
+          applyLampState();
+        }
+      }
+
+      /* ============================================================
+         10. AUTOMATIC GEOLOCATION / IP FALLBACK -> VISUAL-ONLY WEATHER
+         ============================================================ */
+      function setVisualWeather(kind) {
+        els.stage.classList.remove(
+          "weather-clear",
+          "weather-cloudy",
+          "weather-rain",
+          "weather-snow"
+        );
+        els.stage.classList.add("weather-" + kind);
+      }
+
+      function mapWmoToVisualWeather(code) {
+        if (code === 0 || code === 1) return "clear";
+        if (code === 2 || code === 3 || code === 45 || code === 48) return "cloudy";
+        if (
+          (code >= 71 && code <= 77) ||
+          code === 85 ||
+          code === 86
+        ) {
+          return "snow";
+        }
+        if (
+          (code >= 51 && code <= 67) ||
+          (code >= 80 && code <= 82) ||
+          (code >= 95 && code <= 99)
+        ) {
+          return "rain";
+        }
+        return "clear";
+      }
+
+      async function fetchWithTimeout(url, ms) {
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), ms);
+        try {
+          const res = await fetch(url, { signal: controller.signal });
+          if (!res.ok) throw new Error("HTTP " + res.status);
+          return await res.json();
+        } finally {
+          clearTimeout(timer);
+        }
+      }
+
+      function getBrowserCoords() {
+        return new Promise((resolve, reject) => {
+          if (!navigator.geolocation) {
+            reject(new Error("No geolocation"));
+            return;
+          }
+          navigator.geolocation.getCurrentPosition(
+            (pos) => resolve({ lat: pos.coords.latitude, lon: pos.coords.longitude }),
+            (err) => reject(err),
+            { enableHighAccuracy: false, timeout: 4500, maximumAge: 600000 }
+          );
+        });
+      }
+
+      async function getIpFallbackCoords() {
+        const data = await fetchWithTimeout("https://get.geojs.io/v1/ip/geo.json", 5000);
+        const lat = parseFloat(data.latitude);
+        const lon = parseFloat(data.longitude);
+        if (Number.isFinite(lat) && Number.isFinite(lon)) {
+          return { lat, lon };
+        }
+        throw new Error("Invalid IP coords");
+      }
+
+      async function loadVisualWeather() {
+        try {
+          let coords;
+          try {
+            coords = await getBrowserCoords();
+          } catch (_) {
+            coords = await getIpFallbackCoords();
+          }
+
+          const url =
+            "https://api.open-meteo.com/v1/forecast?latitude=" +
+            encodeURIComponent(coords.lat.toFixed(3)) +
+            "&longitude=" +
+            encodeURIComponent(coords.lon.toFixed(3)) +
+            "&current=weather_code";
+
+          const weather = await fetchWithTimeout(url, 6000);
+          if (weather && weather.current && typeof weather.current.weather_code === "number") {
+            setVisualWeather(mapWmoToVisualWeather(weather.current.weather_code));
+          }
+        } catch (_) {
+          // Stay serenely in default clear weather if offline
+        }
+      }
+
+      /* ============================================================
+         11. MODALS: NICKNAME & OTTER REAL CALENDAR
+         ============================================================ */
+      function openNameModal(isFirstVisit) {
+        els.nameInput.value = state.username || "Shirley";
+        els.btnNameCancel.style.display = isFirstVisit ? "none" : "inline-block";
+        els.nameModal.classList.add("open");
+        setTimeout(() => {
+          els.nameInput.focus();
+          els.nameInput.select();
+        }, 120);
+      }
+
+      function closeNameModal() {
+        els.nameModal.classList.remove("open");
+      }
+
+      function openCalendarModal() {
+        const now = new Date();
+        state.calYear = now.getFullYear();
+        state.calMonth = now.getMonth();
+        state.calSelectedDate = formatDateKey(now);
+        renderCalendarModal();
+        els.calModal.classList.add("open");
+      }
+
+      function closeCalendarModal() {
+        els.calModal.classList.remove("open");
+      }
+
+      function renderCalendarModal() {
+        const year = state.calYear;
+        const month = state.calMonth;
+        els.calMonthLabel.textContent = year + " 年 " + (month + 1) + " 月";
+
+        const selParts = state.calSelectedDate.split("-").map(Number);
+        els.calSelectedLabel.textContent =
+          "已選擇：" + selParts[0] + " 年 " + selParts[1] + " 月 " + selParts[2] + " 日";
+
+        const firstWeekday = new Date(year, month, 1).getDay();
+        const daysInMonth = new Date(year, month + 1, 0).getDate();
+        const todayKey = formatDateKey(new Date());
+
+        const examDateSet = new Set(state.exams.map((e) => e.date));
+
+        els.calGrid.innerHTML = "";
+        for (let i = 0; i < firstWeekday; i++) {
+          const emptyCell = document.createElement("button");
+          emptyCell.type = "button";
+          emptyCell.className = "cal-day empty";
+          emptyCell.disabled = true;
+          els.calGrid.appendChild(emptyCell);
+        }
+
+        for (let d = 1; d <= daysInMonth; d++) {
+          const dateKey = year + "-" + pad2(month + 1) + "-" + pad2(d);
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "cal-day";
+          if (dateKey === todayKey) btn.classList.add("today");
+          if (dateKey === state.calSelectedDate) btn.classList.add("selected");
+
+          const numSpan = document.createElement("span");
+          numSpan.textContent = String(d);
+          btn.appendChild(numSpan);
+
+          if (examDateSet.has(dateKey)) {
+            const dot = document.createElement("span");
+            dot.className = "cal-day-dot";
+            btn.appendChild(dot);
+          }
+
+          btn.addEventListener("click", () => {
+            state.calSelectedDate = dateKey;
+            renderCalendarModal();
+            els.examNameInput.focus();
+          });
+
+          els.calGrid.appendChild(btn);
+        }
+
+        // Render Saved Exams List
+        els.examList.innerHTML = "";
+        if (state.exams.length === 0) {
+          const empty = document.createElement("div");
+          empty.className = "exam-empty";
+          empty.textContent = "還沒有設定目標喔～點擊左邊任一日期，讓水獺幫妳一起倒數吧 🦦";
+          els.examList.appendChild(empty);
+          return;
+        }
+
+        const priority = getPriorityExam();
+        const sorted = [...state.exams].sort((a, b) => a.date.localeCompare(b.date));
+
+        sorted.forEach((item) => {
+          const diff = diffDaysFromToday(item.date);
+          const row = document.createElement("div");
+          row.className = "exam-item" + (priority && priority.id === item.id ? " priority" : "");
+
+          const info = document.createElement("div");
+          info.className = "exam-item-info";
+
+          const titleEl = document.createElement("div");
+          titleEl.className = "exam-item-name";
+          titleEl.textContent =
+            (priority && priority.id === item.id ? "⭐ " : "🦦 ") + item.title;
+
+          const metaEl = document.createElement("div");
+          metaEl.className = "exam-item-meta";
+          let statusLabel = "";
+          if (diff > 0) statusLabel = "倒數 " + diff + " 天";
+          else if (diff === 0) statusLabel = "就是今天！加油";
+          else statusLabel = "已過 " + Math.abs(diff) + " 天";
+
+          metaEl.textContent = item.date.replace(/-/g, "/") + " · " + statusLabel;
+
+          info.appendChild(titleEl);
+          info.appendChild(metaEl);
+
+          const delBtn = document.createElement("button");
+          delBtn.type = "button";
+          delBtn.className = "exam-del-btn";
+          delBtn.title = "刪除目標";
+          delBtn.textContent = "✕";
+          delBtn.addEventListener("click", () => {
+            state.exams = state.exams.filter((e) => e.id !== item.id);
+            saveExams();
+          });
+
+          row.appendChild(info);
+          row.appendChild(delBtn);
+          els.examList.appendChild(row);
+        });
+      }
+
+      /* ============================================================
+         12. INTERACTIVE HANDLERS & EASTER EGGS
+         ============================================================ */
+      function bindEvents() {
+        // Edit Name Capsule
+        els.btnName.addEventListener("click", () => openNameModal(false));
+        els.btnNameCancel.addEventListener("click", closeNameModal);
+        els.nameForm.addEventListener("submit", (e) => {
+          e.preventDefault();
+          const val = els.nameInput.value.trim() || "Shirley";
+          state.username = val;
+          safeSet(STORAGE_KEYS.USERNAME, val);
+          syncUsernameUI();
+          syncPriorityExamUI();
+          closeNameModal();
+          spawnParticles(state.teddyX, state.teddyY - 50, ["💛", "🧸", "✨"]);
+          showSpeech(val + "，以後我都會這樣溫柔地叫妳喔！一起專心讀書吧 🧸", 4600);
+        });
+
+        // Timer Pause / Resume & Test Stretch Break Button
+        els.btnTimerToggle.addEventListener("click", () => {
+          if (state.inBreakMode) return;
+          state.timerRunning = !state.timerRunning;
+          renderTimerUI();
+          showSpeech(
+            state.timerRunning
+              ? state.username + "，繼續專心倒數囉，我就在旁邊陪妳 📖"
+              : "先暫停一下下，等 " + state.username + " 準備好我們再繼續 🌿",
+            3200
+          );
+        });
+
+        els.btnTestBreak.addEventListener("click", () => {
+          triggerBreakReminder();
+        });
+
+        els.btnBreakDone.addEventListener("click", () => {
+          completeBreakReminder();
+        });
+
+        // Teddy Bear Click -> Hearts + Warm Encouragement
+        els.teddyBear.addEventListener("click", (e) => {
+          e.stopPropagation();
+          triggerSvgAnim(els.teddyBear, "teddy-happy");
+          spawnParticles(state.teddyX, state.teddyY - 54, ["💛", "🧡", "✨"]);
+
+          const prevMode = state.teddyMode;
+          setTeddyEyes("happy");
+          setTimeout(() => {
+            if (state.teddyMode === prevMode && state.teddyMode !== "STRETCH_BREAK") {
+              setTeddyEyes(state.teddyMode === "DOZING" ? "closed" : "open");
+            }
+          }, 1200);
+
+          if (state.teddyMode === "DOZING") {
+            state.teddyMode = "STUDYING";
+            setTeddyClass("teddy-studying");
+            setTeddyEyes("happy");
+            scheduleNextAutonomousBehavior();
+            showSpeech(
+              "哎呀被 " + state.username + " 抓到在打瞌睡了！馬上打起精神陪妳 ✨",
+              4000
+            );
+            return;
+          }
+
+          const priority = getPriorityExam();
+          const cheers = [
+            state.username + "，妳真的很棒，每一頁努力都會變成未來的光芒 ✨",
+            "累的時候就拍拍我，" + state.username + " 慢慢來沒關係喔 🧸",
+            state.username + " 專心的樣子最閃亮了，我會一直安靜陪著妳 💛",
+            "深呼吸一下，" + state.username + "，今天的進度一定可以順利完成的 📖"
+          ];
+          if (priority && priority.diff > 0) {
+            cheers.push(
+              state.username +
+                "，距離「" +
+                priority.title +
+                "」還有 " +
+                priority.diff +
+                " 天，我們一起穩穩準備吧！"
+            );
+          } else if (priority && priority.diff === 0) {
+            cheers.push(
+              state.username + "，今天就是「" + priority.title + "」！相信平常努力的自己 💛"
+            );
+          }
+          showSpeech(cheers[Math.floor(Math.random() * cheers.length)], 4200);
+        });
+
+        // Click Anywhere on Sage-Green Round Rug -> Teddy Strolls Over
+        els.carpetZone.addEventListener("click", (e) => {
+          const rect = els.roomSvg.getBoundingClientRect();
+          const svgX = ((e.clientX - rect.left) / rect.width) * 1280;
+          const svgY = ((e.clientY - rect.top) / rect.height) * 800;
+
+          // Keep point nicely inside the braided rug ellipse
+          const cx = 560;
+          const cy = 668;
+          const rx = 205;
+          const ry = 66;
+          let dx = svgX - cx;
+          let dy = svgY - cy;
+          const norm = Math.hypot(dx / rx, dy / ry);
+          if (norm > 1) {
+            dx /= norm;
+            dy /= norm;
+          }
+          const finalX = cx + dx;
+          const finalY = cy + dy;
+
+          spawnCarpetRipple(finalX, finalY);
+          walkToCarpetPoint(finalX, finalY - 56);
+        });
+
+        // Easter Egg: Showa Vintage Green Banker's Lamp Toggle
+        els.easterLamp.addEventListener("click", (e) => {
+          e.stopPropagation();
+          state.lampManualOverride = !state.lampIsOn;
+          applyLampState();
+          triggerSvgAnim(els.lampChain, "lamp-pull-anim");
+          spawnParticles(938, 424, state.lampIsOn ? ["✨", "💡"] : ["🌿"]);
+          showSpeech(
+            state.lampIsOn
+              ? "點亮昭和綠罩小檯燈，書桌瞬間變得暖呼呼的呢 ✨"
+              : "關掉檯燈囉，" + state.username + "，感受一下窗外的自然光吧 ☀️",
+            3600
+          );
+        });
+
+        // Easter Egg: Shelf 2 Pink Piggy Bank
+        els.easterPiggy.addEventListener("click", (e) => {
+          e.stopPropagation();
+          triggerSvgAnim(els.piggyInner, "wiggle-anim");
+          spawnParticles(200, 384, ["🍀", "🐷", "✨", "🍀"]);
+          const lines = [
+            "粉紅小豬撲滿搖一搖～把滿滿好運跟幸運草都送給 " + state.username + " 🍀",
+            "叮噹叮噹！小豬撲滿幫 " + state.username + " 存下今天的專注力囉 🐷✨"
+          ];
+          showSpeech(lines[Math.floor(Math.random() * lines.length)], 4000);
+        });
+
+        // Easter Egg: Desk Right Corner Otter Hugging Scallop Pen Holder
+        els.easterOtterCup.addEventListener("click", (e) => {
+          e.stopPropagation();
+          triggerSvgAnim(els.otterCupInner, "wiggle-anim");
+          spawnParticles(1182, 464, ["🦦", "🐚", "✨", "🐚"]);
+          const lines = [
+            "抱著金色干貝的小水獺跟 " + state.username + " 說：今天也會順順利利喔 🦦🐚",
+            "小水獺遞來一顆閃亮亮金色干貝，祝 " + state.username + " 考試滿分好運 ✨"
+          ];
+          showSpeech(lines[Math.floor(Math.random() * lines.length)], 4000);
+        });
+
+        // Easter Egg: Ceramic Water Mug -> Drink & Record Today's Water Count
+        els.easterMug.addEventListener("click", (e) => {
+          e.stopPropagation();
+          triggerSvgAnim(els.mugInner, "sip-anim");
+          incrementWater();
+          spawnParticles(1110, 488, ["💧", "✨", "💧"]);
+          showSpeech(
+            state.username +
+              " 喝了一口溫開水！今日已補充 " +
+              state.waterCount +
+              " 杯水，身體水潤潤的 💧",
+            4000
+          );
+        });
+
+        // Open Otter Calendar Modal from Desk Calendar, Blackboard, or Top Capsule
+        els.easterCalendar.addEventListener("click", openCalendarModal);
+        els.easterBlackboard.addEventListener("click", openCalendarModal);
+        els.btnExamPill.addEventListener("click", openCalendarModal);
+
+        // One-Click Standalone HTML Download
+        els.btnDownloadHtml.addEventListener("click", async () => {
+          let htmlContent = "";
+          try {
+            const res = await fetch("./teddy_study_companion.html", { cache: "no-store" });
+            if (res.ok) {
+              const txt = await res.text();
+              if (txt.trimStart().toLowerCase().startsWith("<!doctype html")) {
+                htmlContent = txt;
+              }
+            }
+          } catch (_) {
+            /* offline fallback below */
+          }
+
+          if (!htmlContent) {
+            const clone = document.documentElement.cloneNode(true);
+            const fx = clone.querySelector("#fx-layer");
+            if (fx) fx.innerHTML = "";
+            clone.querySelectorAll(".modal-backdrop.open").forEach((m) => m.classList.remove("open"));
+            const sb = clone.querySelector("#speech-bubble");
+            if (sb) sb.classList.remove("visible");
+            htmlContent = "<!DOCTYPE html>\n" + clone.outerHTML;
+          }
+
+          const blob = new Blob([htmlContent], { type: "text/html;charset=utf-8" });
+          const url = URL.createObjectURL(blob);
+          const link = document.createElement("a");
+          link.href = url;
+          link.download = "teddy_study_companion.html";
+          document.body.appendChild(link);
+          link.click();
+          link.remove();
+          setTimeout(() => URL.revokeObjectURL(url), 1500);
+
+          showSpeech(
+            "已經幫 " + state.username + " 開始下載最新版的 teddy_study_companion.html 囉 🧸",
+            4200
+          );
+        });
+
+        // Calendar Modal Navigation & Form
+        els.btnCalClose.addEventListener("click", closeCalendarModal);
+        els.calModal.addEventListener("click", (e) => {
+          if (e.target === els.calModal) closeCalendarModal();
+        });
+        els.nameModal.addEventListener("click", (e) => {
+          if (e.target === els.nameModal && els.btnNameCancel.style.display !== "none") {
+            closeNameModal();
+          }
+        });
+
+        els.btnCalPrev.addEventListener("click", () => {
+          state.calMonth -= 1;
+          if (state.calMonth < 0) {
+            state.calMonth = 11;
+            state.calYear -= 1;
+          }
+          renderCalendarModal();
+        });
+
+        els.btnCalNext.addEventListener("click", () => {
+          state.calMonth += 1;
+          if (state.calMonth > 11) {
+            state.calMonth = 0;
+            state.calYear += 1;
+          }
+          renderCalendarModal();
+        });
+
+        els.btnCalToday.addEventListener("click", () => {
+          const now = new Date();
+          state.calYear = now.getFullYear();
+          state.calMonth = now.getMonth();
+          state.calSelectedDate = formatDateKey(now);
+          renderCalendarModal();
+        });
+
+        els.examForm.addEventListener("submit", (e) => {
+          e.preventDefault();
+          const title = els.examNameInput.value.trim();
+          if (!title) return;
+          state.exams.push({
+            id: "ex_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+            date: state.calSelectedDate,
+            title: title
+          });
+          els.examNameInput.value = "";
+          saveExams();
+          spawnParticles(1010, 175, ["🦦", "✨", "🐚"]);
+          showSpeech(
+            "已經把「" + title + "」記在黑板上了，我跟水獺會一起陪 " + state.username + " 倒數加油！",
+            4400
+          );
+        });
+
+        // Interactive Japanese Shrine Omikuji Box
+        els.easterOmikuji.addEventListener("click", (e) => {
+          e.stopPropagation();
+          handleRoomOmikujiClick();
+        });
+        els.btnOmikujiClose.addEventListener("click", closeOmikujiModal);
+        els.omikujiModal.addEventListener("click", (e) => {
+          if (e.target === els.omikujiModal) closeOmikujiModal();
+        });
+        els.btnOmikujiRedraw.addEventListener("click", () => {
+          drawAndShowFortune(true);
+        });
+
+        // Keyboard Accessibility for Interactive SVG Items
+        [
+          els.teddyBear,
+          els.easterLamp,
+          els.easterPiggy,
+          els.easterMug,
+          els.easterOtterCup,
+          els.easterCalendar,
+          els.easterBlackboard,
+          els.easterOmikuji
+        ].forEach((node) => {
+          node.addEventListener("keydown", (e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              node.dispatchEvent(new MouseEvent("click", { bubbles: true }));
+            }
+          });
+        });
+
+        // Escape key closes modals
+        document.addEventListener("keydown", (e) => {
+          if (e.key === "Escape") {
+            if (els.calModal.classList.contains("open")) closeCalendarModal();
+            if (els.omikujiModal.classList.contains("open")) closeOmikujiModal();
+            if (
+              els.nameModal.classList.contains("open") &&
+              els.btnNameCancel.style.display !== "none"
+            ) {
+              closeNameModal();
+            }
+          }
+        });
+      }
+
+      /* ============================================================
+         12B. JAPANESE SHRINE OMIKUJI FORTUNE SYSTEM (吉 / 中吉 / 大吉)
+         ============================================================ */
+      const OMIKUJI_MESSAGES = [
+        {
+          msg: "妳現在認真讀進心裡的每一行字，都在悄悄變成未來最閃亮的光。",
+          tip: "把肩膀輕輕放下三秒，深吸一口氣再往下看一頁吧。"
+        },
+        {
+          msg: "不用一下子做到滿分，只要今天比昨天多懂了一點點，就已經非常厲害了。",
+          tip: "讀完這一小節後，喝一口溫水犒賞努力的自己。"
+        },
+        {
+          msg: "書桌前安靜前行的時光最溫柔，願所有好運都輕輕落在妳筆尖上。",
+          tip: "把剛剛看懂的重點用一句自己的話默念一次。"
+        },
+        {
+          msg: "累的時候允許自己喘口氣，休息不是偷懶，而是為了讓思緒更清澈。",
+          tip: "抬頭看看窗外遠方 20 秒，讓雙眼放鬆一下。"
+        },
+        {
+          msg: "願妳今天翻開的每一頁都剛好讀到關鍵，卡住的題目也突然靈光乍現。",
+          tip: "遇到難題先標記起來，先寫會的題目建立好節奏。"
+        },
+        {
+          msg: "泰迪熊和小水獺都在書房裡為妳加油，妳一直都比自己想像的更勇敢。",
+          tip: "給自己一個小小的微笑，好心情會讓記憶力加倍。"
+        },
+        {
+          msg: "所有的累積都不會白費，就像春天會準時到來，妳的努力也會開出花。",
+          tip: "整理一下手邊的筆與筆記，清爽的桌面會帶來好靈感。"
+        },
+        {
+          msg: "今天特別適合用自己的步調慢慢前進，穩穩走完的每一步都很踏實。",
+          tip: "訂一個 15 分鐘就能完成的小目標，享受打勾的成就感。"
+        },
+        {
+          msg: "願這間溫暖的小書房接住妳所有不安，把平靜與篤定悄悄放進妳心裡。",
+          tip: "伸伸手指、轉轉手腕，讓緊繃感跟著散開。"
+        },
+        {
+          msg: "妳專注時散發出的溫柔力量真的很動人，相信自己，妳一定做得到！",
+          tip: "寫下一個今天最想完成的章節，完成後拍拍泰迪熊慶祝。"
+        },
+        {
+          msg: "就算偶爾分心也沒關係，溫柔地把思緒拉回來，就是最棒的練習。",
+          tip: "閉上眼輕輕數到五，重新找回專注的小宇宙。"
+        },
+        {
+          msg: "祝福妳考場上思路清晰如晨光，平常讀過的記憶全都準時前來幫忙。",
+          tip: "睡前簡單回顧三個關鍵字，記憶會鎖得更牢喔。"
+        },
+        {
+          msg: "今天會有意想不到的好靈感敲門，保持好奇心，學習會變得輕盈許多。",
+          tip: "試著把複雜概念畫成一個可愛的小圖示記下來。"
+        },
+        {
+          msg: "謝謝妳一直這麼努力地照顧自己的夢想，今天的妳也值得被好好稱讚。",
+          tip: "完成這輪 30 分鐘後，記得站起來伸個大大的懶腰。"
+        },
+        {
+          msg: "別急著跟別人比較，妳走在屬於自己的花路上，每一刻都是剛剛好的進度。",
+          tip: "點一下桌上陶瓷水杯，順便幫身體補充一點水分吧。"
+        },
+        {
+          msg: "願溫暖的微風吹散妳的疲憊，讓今天接下來的讀書時光既順暢又安心。",
+          tip: "把最難的重點拆成兩個小步驟，立刻變得親切許多。"
+        },
+        {
+          msg: "今天的理解力正在悄悄升級中，原本覺得模糊的地方很快就會豁然開朗。",
+          tip: "用不同顏色的筆標出最關鍵的一句話吧。"
+        },
+        {
+          msg: "無論外頭晴天還是下雨，這座小書房永遠為妳留著一盞暖黃的小燈。",
+          tip: "夜晚讀書時別忘了點亮桌上的昭和綠罩檯燈陪伴喔。"
+        },
+        {
+          msg: "好運正在路上趕來和努力的妳會合，請繼續保持這份溫柔而堅定的心。",
+          tip: "對著心裡的自己說一聲：辛苦了，我今天做得很棒！"
+        },
+        {
+          msg: "每一次提筆與翻頁，都是在替未來的自己寫下一封充滿底氣的情書。",
+          tip: "讀累時點一點書櫃上的粉紅小豬撲滿，收下幸運草吧。"
+        },
+        {
+          msg: "願妳今天遇見的每個考點都眼熟親切，心想事成、順順利利！",
+          tip: "用輕鬆的心情再看一遍錯題本，收穫會比想像中更大。"
+        },
+        {
+          msg: "今天是個適合溫柔對待自己的好日子，專注之餘也別忘了多喝水喔。",
+          tip: "挺直背脊再輕輕放鬆，呼吸順暢了，腦袋也會更清醒。"
+        },
+        {
+          msg: "一頁一頁翻過去的不只是書本，更是越來越靠近夢想的腳印。",
+          tip: "設定一場下一個期待的目標日期，讓水獺陪妳一起倒數。"
+        },
+        {
+          msg: "願所有溫柔與幸運都圍繞著妳，讓妳在安靜的日子裡閃閃發光。",
+          tip: "結束今日讀書時，記得幫自己留一段放鬆的小時光。"
+        }
+      ];
+
+      const OMIKUJI_GRADE_META = {
+        "大吉": {
+          className: "is-daikichi",
+          note: "萬事順心，滿滿靈感與好運都站在妳這邊 ✨",
+          particles: ["🌸", "✨", "💛", "🎋"]
+        },
+        "中吉": {
+          className: "is-chukichi",
+          note: "步調穩健，今天會有意想不到的溫柔小收穫 🌿",
+          particles: ["🌸", "✨", "🌿"]
+        },
+        "吉": {
+          className: "is-kichi",
+          note: "平靜安穩，今天踏出的每一步累積都算數 ☀️",
+          particles: ["✨", "🍀", "☀️"]
+        }
+      };
+
+      function loadTodayFortunes() {
+        const todayKey = formatDateKey(new Date());
+        state.fortunesToday = [];
+        try {
+          const raw = safeGet(STORAGE_KEYS.FORTUNES, "");
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && parsed.date === todayKey && Array.isArray(parsed.records)) {
+              state.fortunesToday = parsed.records.filter(
+                (r) => r && r.id && r.grade && r.message
+              );
+            }
+          }
+        } catch (_) {
+          state.fortunesToday = [];
+        }
+      }
+
+      function saveTodayFortunes() {
+        const payload = {
+          date: formatDateKey(new Date()),
+          records: state.fortunesToday.slice(0, 30)
+        };
+        safeSet(STORAGE_KEYS.FORTUNES, JSON.stringify(payload));
+      }
+
+      function rollFortuneGrade() {
+        const r = Math.random();
+        if (r < 0.25) return "大吉";
+        if (r < 0.65) return "中吉";
+        return "吉";
+      }
+
+      function pickFortuneMessage() {
+        let idx = Math.floor(Math.random() * OMIKUJI_MESSAGES.length);
+        if (OMIKUJI_MESSAGES.length > 1 && idx === state.lastFortuneMsgIdx) {
+          idx = (idx + 1 + Math.floor(Math.random() * (OMIKUJI_MESSAGES.length - 1))) % OMIKUJI_MESSAGES.length;
+        }
+        state.lastFortuneMsgIdx = idx;
+        return OMIKUJI_MESSAGES[idx];
+      }
+
+      function renderFortuneSlip(record, animateReveal) {
+        if (!record) return;
+        const meta = OMIKUJI_GRADE_META[record.grade] || OMIKUJI_GRADE_META["吉"];
+
+        els.omikujiSlipTime.textContent = "今日 " + record.time;
+        els.omikujiFor.textContent = "給 " + state.username + " 的貼心小語";
+        els.omikujiMessage.textContent = record.message;
+        els.omikujiTip.textContent = "今日小建議：" + record.tip;
+        els.omikujiStamp.textContent = record.grade;
+        els.omikujiGradeNote.textContent = meta.note;
+
+        els.omikujiStamp.className = "omikuji-stamp " + meta.className;
+        els.omikujiSlip.classList.toggle("grade-daikichi", record.grade === "大吉");
+
+        if (animateReveal) {
+          els.omikujiSlip.classList.remove("revealing");
+          void els.omikujiSlip.offsetWidth;
+          els.omikujiSlip.classList.add("revealing");
+        }
+      }
+
+      function renderFortuneHistory() {
+        // Ensure midnight rollover if left open overnight
+        const todayKey = formatDateKey(new Date());
+        try {
+          const raw = safeGet(STORAGE_KEYS.FORTUNES, "");
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed.date !== todayKey) {
+              state.fortunesToday = [];
+            }
+          }
+        } catch (_) {}
+
+        els.omikujiHistoryCount.textContent = "今日已抽 " + state.fortunesToday.length + " 支";
+        els.omikujiHistoryList.innerHTML = "";
+
+        if (state.fortunesToday.length === 0) {
+          const empty = document.createElement("div");
+          empty.className = "exam-empty";
+          empty.textContent = "今天還沒抽籤喔～按下按鈕搖出一支暖心祝福吧 🎋";
+          els.omikujiHistoryList.appendChild(empty);
+          return;
+        }
+
+        state.fortunesToday.forEach((rec) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className =
+            "omikuji-history-item" + (rec.id === state.activeFortuneId ? " active" : "");
+
+          const textWrap = document.createElement("div");
+          textWrap.className = "omikuji-hist-text";
+
+          const excerpt = document.createElement("div");
+          excerpt.className = "omikuji-hist-excerpt";
+          excerpt.textContent = rec.message;
+
+          const timeEl = document.createElement("div");
+          timeEl.className = "omikuji-hist-time";
+          timeEl.textContent = rec.time;
+
+          textWrap.appendChild(excerpt);
+          textWrap.appendChild(timeEl);
+
+          const gradeEl = document.createElement("span");
+          gradeEl.className =
+            "omikuji-hist-grade" + (rec.grade === "吉" ? " is-kichi" : "");
+          gradeEl.textContent = rec.grade;
+
+          btn.appendChild(textWrap);
+          btn.appendChild(gradeEl);
+
+          btn.addEventListener("click", () => {
+            state.activeFortuneId = rec.id;
+            renderFortuneSlip(rec, true);
+            renderFortuneHistory();
+          });
+
+          els.omikujiHistoryList.appendChild(btn);
+        });
+      }
+
+      function drawAndShowFortune(fromInsideModal) {
+        // Check day rollover before pushing
+        const now = new Date();
+        const todayKey = formatDateKey(now);
+        try {
+          const raw = safeGet(STORAGE_KEYS.FORTUNES, "");
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed.date !== todayKey) {
+              state.fortunesToday = [];
+            }
+          }
+        } catch (_) {}
+
+        const picked = pickFortuneMessage();
+        const grade = rollFortuneGrade();
+        const record = {
+          id: "om_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+          time: pad2(now.getHours()) + ":" + pad2(now.getMinutes()),
+          grade: grade,
+          message: picked.msg,
+          tip: picked.tip
+        };
+
+        state.fortunesToday.unshift(record);
+        if (state.fortunesToday.length > 30) {
+          state.fortunesToday = state.fortunesToday.slice(0, 30);
+        }
+        state.activeFortuneId = record.id;
+        saveTodayFortunes();
+
+        renderFortuneSlip(record, true);
+        renderFortuneHistory();
+
+        if (!fromInsideModal) {
+          els.omikujiModal.classList.add("open");
+        }
+
+        const meta = OMIKUJI_GRADE_META[grade] || OMIKUJI_GRADE_META["吉"];
+        spawnParticles(236, 154, meta.particles);
+
+        const teddyLines = {
+          "大吉": "哇～" + state.username + " 抽到「大吉」了！今天讀書一定超級順利 ✨",
+          "中吉": state.username + " 抽到「中吉」！穩穩前進就會遇見很棒的好事喔 🌿",
+          "吉": state.username + " 抽到「吉」！平靜踏實的每一刻都充滿好運 ☀️"
+        };
+        showSpeech(teddyLines[grade], 4600);
+      }
+
+      function handleRoomOmikujiClick() {
+        if (state.isDrawingFortune) return;
+        state.isDrawingFortune = true;
+
+        els.easterOmikuji.classList.remove("omikuji-shaking");
+        void els.easterOmikuji.getBoundingClientRect();
+        els.easterOmikuji.classList.add("omikuji-shaking");
+        spawnParticles(236, 148, ["✨", "🌸"]);
+
+        setTimeout(() => {
+          els.easterOmikuji.classList.remove("omikuji-shaking");
+          state.isDrawingFortune = false;
+          drawAndShowFortune(false);
+        }, 560);
+      }
+
+      function closeOmikujiModal() {
+        els.omikujiModal.classList.remove("open");
+      }
+
+      /* ============================================================
+         13. BOOTSTRAP
+         ============================================================ */
+      function init() {
+        bindEvents();
+        loadUserData();
+        updateClockAndSky();
+        setInterval(updateClockAndSky, 1000);
+
+        startTimerLoop();
+        startAmbientTeddyDetails();
+        scheduleNextAutonomousBehavior();
+
+        // Fetch silent real-world visual weather automatically (every 30 min)
+        loadVisualWeather();
+        setInterval(loadVisualWeather, 30 * 60 * 1000);
+      }
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", init);
+      } else {
+        init();
+      }
+    })();
+  </script>
+</body>
+</html>
