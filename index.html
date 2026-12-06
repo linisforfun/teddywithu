@@ -753,8 +753,16 @@
       opacity: 0;
       transition: opacity 400ms ease;
     }
-    .teddy-dozing #teddy-zzz {
+    .teddy-dozing #teddy-zzz,
+    .teddy-resting #teddy-zzz {
       opacity: 1;
+    }
+    .teddy-resting #teddy-body-rig {
+      animation: teddyRestBreathe 4.2s ease-in-out infinite;
+    }
+    @keyframes teddyRestBreathe {
+      0%, 100% { transform: scaleY(1) translateY(0px); }
+      50% { transform: scaleY(1.028) translateY(-1.6px); }
     }
     .zzz-1 { animation: zzzFloat 2.4s ease-in-out infinite; }
     .zzz-2 { animation: zzzFloat 2.4s ease-in-out 0.8s infinite; }
@@ -1588,6 +1596,132 @@
       min-height: 15px;
     }
 
+    /* Lights-Off Rest Mode (Window Vintage Sofa + Dim Room) */
+    .rest-mode #ambient-veil {
+      fill: #0f162b !important;
+      fill-opacity: 0.56 !important;
+    }
+    .rest-mode #window-sunbeams {
+      opacity: 0.04 !important;
+    }
+    .rest-mode #lamp-glow-layer {
+      opacity: 0 !important;
+    }
+    #sofa-arm-blanket {
+      transition: opacity 380ms ease;
+    }
+    .rest-mode.teddy-on-sofa #sofa-arm-blanket {
+      opacity: 0;
+    }
+    #sofa-nap-blanket {
+      opacity: 0;
+      transition: opacity 420ms ease;
+      pointer-events: none;
+    }
+    .rest-mode.teddy-on-sofa #sofa-nap-blanket {
+      opacity: 1;
+    }
+    #btn-rest-toggle.is-resting {
+      background: rgba(44, 54, 84, 0.92);
+      color: #f7eed8;
+      border-color: #d8c7a3;
+    }
+    .rest-banner {
+      position: absolute;
+      top: clamp(56px, 7.6%, 72px);
+      left: 50%;
+      transform: translate(-50%, -18px);
+      z-index: 24;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 16px;
+      background: rgba(32, 41, 66, 0.94);
+      color: #f7eed8;
+      border: 2.2px solid #d9c79f;
+      border-radius: 16px;
+      box-shadow: 0 10px 26px rgba(12, 18, 34, 0.35);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 280ms ease, transform 300ms cubic-bezier(0.16, 1, 0.3, 1);
+      max-width: 90%;
+    }
+    .rest-banner.active {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translate(-50%, 0);
+    }
+    .rest-banner-text {
+      font-size: clamp(12px, 1.15vw, 14px);
+      font-weight: 700;
+      line-height: 1.4;
+    }
+    .rest-wake-btn {
+      flex-shrink: 0;
+      appearance: none;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 800;
+      padding: 6px 12px;
+      border-radius: 10px;
+      border: 2px solid var(--ink);
+      background: #f5d88b;
+      color: var(--ink);
+      cursor: pointer;
+      transition: transform 140ms ease, background 140ms ease;
+    }
+    .rest-wake-btn:hover {
+      transform: translateY(-1px);
+      background: #fae4a6;
+    }
+
+    /* 4/21 20th Birthday Strawberry Cake Flames & Preview Strip */
+    .cake-flame {
+      transform-origin: center bottom;
+      animation: candleFlicker 1.35s ease-in-out infinite alternate;
+    }
+    .cake-flame.f2 {
+      animation-delay: 0.45s;
+    }
+    @keyframes candleFlicker {
+      0% { transform: scale(0.95) rotate(-3deg); opacity: 0.9; }
+      50% { transform: scale(1.08) rotate(3deg); opacity: 1; }
+      100% { transform: scale(0.98) rotate(-2deg); opacity: 0.94; }
+    }
+    .cake-smoke-puff {
+      animation: cakeSmokeRise 1.6s ease-out forwards;
+    }
+    @keyframes cakeSmokeRise {
+      0% { opacity: 0.78; transform: translateY(0px) scale(0.8); }
+      100% { opacity: 0; transform: translateY(-18px) scale(1.35); }
+    }
+    .wardrobe-bday-strip {
+      margin-top: 14px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: #fdf2f3;
+      border: 1.8px dashed #d7959e;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .cal-day.is-birthday {
+      background: #fdecef;
+      border-color: #d98290;
+      color: #a93b50;
+      font-weight: 900;
+    }
+    .cal-day.is-birthday.selected {
+      background: #c8586d;
+      border-color: var(--ink);
+      color: #ffffff;
+    }
+
     /* Reduced Motion Safety */
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
@@ -1604,6 +1738,9 @@
       <div class="hud-group">
         <button type="button" class="hud-capsule" id="btn-name" title="點擊修改專屬稱呼">
           <span>🧸 陪 <span id="hud-username">Shirley</span> 讀書中 ✎</span>
+        </button>
+        <button type="button" class="hud-capsule" id="btn-rest-toggle" title="關燈靠在窗邊沙發休息（自動暫停計時與關閉音樂）">
+          <span>🌙 關燈休息</span>
         </button>
       </div>
 
@@ -1628,6 +1765,14 @@
         Shirley，已經專心讀 30 分鐘囉！起來伸個懶腰、喝口水、看看遠方休息一下吧 🌿
       </div>
       <button type="button" class="break-btn" id="btn-break-done">我喝完水動一動囉！</button>
+    </section>
+
+    <!-- Lights-Off Rest Mode Banner -->
+    <section class="rest-banner" id="rest-banner" aria-live="polite">
+      <div class="rest-banner-text" id="rest-banner-text">
+        🌙 關燈休息中 · 音樂與計時都先暫停了，靠在窗邊沙發閉眼充個電吧
+      </div>
+      <button type="button" class="rest-wake-btn" id="btn-rest-wake">☀️ 開燈繼續讀書</button>
     </section>
 
     <!-- Teddy Bear Dynamic Speech Bubble -->
@@ -1948,6 +2093,67 @@
           <circle cx="17" cy="4" r="4.5" fill="#f4d06f" />
           <circle cx="17" cy="4" r="1.8" fill="#c97b38" stroke="none" />
         </g>
+
+        <!-- 4/14-4/21 Birthday Week Pastel Bunting Flags (Auto-shown during birthday week) -->
+        <g id="birthday-bunting" style="display: none;" stroke="#4a3525" stroke-width="1.8" stroke-linejoin="round">
+          <path d="M334 74 Q552 108 770 74" fill="none" stroke="#8c5a35" stroke-width="2" />
+          <polygon points="366,80 398,84 380,108" fill="#f4a8b6" />
+          <polygon points="418,86 450,89 432,113" fill="#f8df8c" />
+          <polygon points="472,91 504,93 487,117" fill="#a6c7a4" />
+          <polygon points="536,94 568,94 552,119" fill="#f6c1a2" />
+          <polygon points="600,93 632,91 617,117" fill="#f4a8b6" />
+          <polygon points="654,89 686,86 672,113" fill="#f8df8c" />
+          <polygon points="706,84 738,80 724,108" fill="#a6c7a4" />
+        </g>
+
+        <!-- 4/14-4/21 20th Birthday Strawberry Shortcake on Windowsill (Click to blow candles!) -->
+        <g id="birthday-cake" class="clickable" transform="translate(556, 368)" style="display: none;" role="button" tabindex="0" aria-label="20歲生日草莓鮮奶油蛋糕，點擊吹蠟燭許願">
+          <rect x="-42" y="-66" width="84" height="76" fill="transparent" />
+          <!-- Scalloped Cream Porcelain Plate -->
+          <ellipse cx="0" cy="1" rx="34" ry="7.5" fill="#fffaf0" stroke="#4a3525" stroke-width="2.1" />
+          <ellipse cx="0" cy="0" rx="25" ry="4.5" fill="none" stroke="#dfc7a7" stroke-width="1.2" />
+          <!-- Cake Body (Fluffy Whipped Cream & Sponge Layer) -->
+          <rect x="-24" y="-29" width="48" height="29" rx="5" fill="#fffaf2" stroke="#4a3525" stroke-width="2.2" />
+          <!-- Middle Sponge & Fresh Strawberry Slice Band -->
+          <rect x="-22.8" y="-17" width="45.6" height="8" fill="#f6de9e" stroke="none" />
+          <line x1="-23" y1="-17" x2="23" y2="-17" stroke="#d4b378" stroke-width="1.1" />
+          <line x1="-23" y1="-9" x2="23" y2="-9" stroke="#d4b378" stroke-width="1.1" />
+          <circle cx="-13" cy="-13" r="3.1" fill="#e04f5f" />
+          <circle cx="0" cy="-13" r="3.1" fill="#e04f5f" />
+          <circle cx="13" cy="-13" r="3.1" fill="#e04f5f" />
+          <!-- Scalloped Whipped Cream Frosting Drip -->
+          <path d="M-24 -26 Q-18 -19 -12 -26 Q-6 -19 0 -26 Q6 -19 12 -26 Q18 -19 24 -26 L24 -29 L-24 -29 Z" fill="#ffffff" stroke="#4a3525" stroke-width="1.8" stroke-linejoin="round" />
+          <!-- Top Fresh Ruby Strawberries -->
+          <g stroke="#4a3525" stroke-width="1.6" stroke-linejoin="round">
+            <path d="M-19 -28 Q-15 -40 -11 -28 Z" fill="#dc4454" />
+            <path d="M-17 -29 L-15 -31 L-13 -29" fill="none" stroke="#5b8c52" stroke-width="1.8" />
+            <path d="M11 -28 Q15 -40 19 -28 Z" fill="#dc4454" />
+            <path d="M13 -29 L15 -31 L17 -29" fill="none" stroke="#5b8c52" stroke-width="1.8" />
+            <path d="M-4 -29 Q0 -41 4 -29 Z" fill="#e24d5d" />
+            <path d="M-2 -30 L0 -32 L2 -30" fill="none" stroke="#5b8c52" stroke-width="1.8" />
+          </g>
+          <!-- Number "20" Golden Birthday Candles -->
+          <g stroke="#4a3525" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round">
+            <text x="-8.5" y="-33" text-anchor="middle" font-size="16" font-weight="900" fill="#f4b756">2</text>
+            <text x="8.5" y="-33" text-anchor="middle" font-size="16" font-weight="900" fill="#f4b756">0</text>
+          </g>
+          <!-- Warm Flickering Candle Flames -->
+          <g id="cake-flames">
+            <g class="cake-flame">
+              <path d="M-8.5 -46 Q-12 -52 -8.5 -57 Q-5 -52 -8.5 -46 Z" fill="#ffcf56" stroke="#c96b2b" stroke-width="1.1" />
+              <circle cx="-8.5" cy="-50.5" r="1.4" fill="#fff9d6" />
+            </g>
+            <g class="cake-flame f2">
+              <path d="M8.5 -46 Q5 -52 8.5 -57 Q12 -52 8.5 -46 Z" fill="#ffcf56" stroke="#c96b2b" stroke-width="1.1" />
+              <circle cx="8.5" cy="-50.5" r="1.4" fill="#fff9d6" />
+            </g>
+          </g>
+          <!-- Gentle Wish Smoke Wisps (Shown right after blowing out candles) -->
+          <g id="cake-smoke" style="display: none;" fill="none" stroke="#ede6da" stroke-width="2" stroke-linecap="round">
+            <path d="M-8.5 -47 Q-12 -55 -6 -62" />
+            <path d="M8.5 -47 Q12 -55 6 -62" />
+          </g>
+        </g>
       </g>
 
       <!-- Diagonal Soft Window Sunbeams -->
@@ -2266,6 +2472,77 @@
             <text class="cd-note-1" x="-28" y="-48" font-size="14">♪</text>
             <text class="cd-note-2" x="14" y="-52" font-size="16">♫</text>
           </g>
+        </g>
+      </g>
+
+      <!-- ================= 5C. WINDOW-SIDE VINTAGE LOVESEAT SOFA (LIGHTS-OFF REST MODE) ================= -->
+      <g id="window-sofa-wrap">
+        <!-- Soft Floor Shadow Under Sofa -->
+        <ellipse cx="556" cy="566" rx="164" ry="14" fill="#4a3525" opacity="0.18" />
+
+        <g id="window-sofa" class="clickable" role="button" tabindex="0" aria-label="窗邊復古溫暖小沙發，點擊關燈靠著蓋毯子小憩或開燈起床" filter="url(#soft-shadow)">
+          <rect x="382" y="438" width="348" height="134" fill="transparent" />
+
+          <!-- Tapered Warm-Walnut Wooden Sofa Legs -->
+          <g fill="#7d4f2e" stroke="#4a3525" stroke-width="2.4" stroke-linejoin="round">
+            <path d="M408 544 L420 544 L416 566 L406 566 Z" />
+            <path d="M692 544 L704 544 L706 566 L696 566 Z" />
+            <path d="M436 544 L446 544 L444 561 L436 561 Z" opacity="0.82" />
+            <path d="M666 544 L676 544 L676 561 L668 561 Z" opacity="0.82" />
+          </g>
+
+          <!-- Rounded Wooden Frame Backrest & Linen Cushions -->
+          <rect x="404" y="444" width="304" height="72" rx="22" fill="#e7d9c2" stroke="#4a3525" stroke-width="2.8" />
+          <!-- Center Back Cushion Seam & Cozy Tuft Buttons -->
+          <line x1="556" y1="448" x2="556" y2="510" stroke="#bfa98b" stroke-width="2" />
+          <g fill="#bfa586" stroke="#4a3525" stroke-width="1.4">
+            <circle cx="480" cy="476" r="3.4" />
+            <circle cx="632" cy="476" r="3.4" />
+          </g>
+
+          <!-- Plush Seat Cushions & Wooden Apron -->
+          <rect x="400" y="534" width="312" height="14" rx="5" fill="#9c673e" stroke="#4a3525" stroke-width="2.4" />
+          <rect x="404" y="502" width="152" height="36" rx="12" fill="#f3e9d6" stroke="#4a3525" stroke-width="2.5" />
+          <rect x="556" y="502" width="152" height="36" rx="12" fill="#f3e9d6" stroke="#4a3525" stroke-width="2.5" />
+
+          <!-- Left & Right Throw Pillows -->
+          <g stroke="#4a3525" stroke-width="2.2" stroke-linejoin="round">
+            <!-- Left Sage-Green Linen Pillow -->
+            <g transform="translate(442, 490) rotate(-10)">
+              <rect x="-24" y="-22" width="48" height="42" rx="13" fill="#9cb296" />
+              <rect x="-17" y="-15" width="34" height="28" rx="8" fill="none" stroke="#dfeadc" stroke-width="1.4" stroke-dasharray="4 3" opacity="0.7" />
+            </g>
+            <!-- Right Butter-Cream Stitched Pillow -->
+            <g transform="translate(670, 490) rotate(9)">
+              <rect x="-24" y="-22" width="48" height="42" rx="13" fill="#f5dfaa" />
+              <circle cx="0" cy="-1" r="4" fill="#d98976" stroke-width="1.4" />
+            </g>
+          </g>
+
+          <!-- Rounded Rolled Left & Right Armrests -->
+          <rect x="386" y="476" width="28" height="68" rx="13" fill="#e5d5bc" stroke="#4a3525" stroke-width="2.6" />
+          <rect x="698" y="476" width="28" height="68" rx="13" fill="#e5d5bc" stroke="#4a3525" stroke-width="2.6" />
+
+          <!-- Cozy Folded Knit Throw Blanket Draped Over Right Armrest (Moves onto Teddy during rest!) -->
+          <g id="sofa-arm-blanket" stroke="#4a3525" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+            <path d="M694 480 Q712 472 729 481 L732 536 Q713 542 694 535 Z" fill="#d99b88" />
+            <line x1="696" y1="496" x2="729" y2="496" stroke="#f7e8d4" stroke-width="2.6" />
+            <line x1="696" y1="510" x2="730" y2="510" stroke="#96ad91" stroke-width="2.4" />
+            <line x1="696" y1="524" x2="731" y2="524" stroke="#f7e8d4" stroke-width="2.2" />
+            <path d="M698 536 L697 544 M706 537 L706 545 M715 538 L715 546 M724 537 L725 545" stroke="#4a3525" stroke-width="1.6" />
+          </g>
+        </g>
+
+        <!-- Layer Where Teddy Bear Sits When Resting on Window Sofa -->
+        <g id="layer-teddy-sofa"></g>
+
+        <!-- Cozy Knit Nap Blanket Draped Over Teddy During Lights-Off Rest Mode -->
+        <g id="sofa-nap-blanket" stroke="#4a3525" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round">
+          <path d="M506 496 Q556 484 606 496 Q618 524 610 546 Q556 554 502 546 Q494 524 506 496 Z" fill="#d99b88" />
+          <path d="M505 512 Q556 504 607 512" fill="none" stroke="#f7e8d4" stroke-width="3.2" />
+          <path d="M503 526 Q556 520 609 526" fill="none" stroke="#96ad91" stroke-width="2.8" />
+          <path d="M505 538 Q556 534 607 538" fill="none" stroke="#f7e8d4" stroke-width="2.4" />
+          <path d="M510 547 L509 554 M526 549 L526 556 M544 550 L544 557 M564 550 L564 557 M584 549 L584 556 M601 547 L602 554" stroke="#4a3525" stroke-width="1.6" />
         </g>
       </g>
 
@@ -3048,6 +3325,10 @@
           <span class="wardrobe-current" id="wardrobe-current-label">目前穿著：原味泰迪熊</span>
         </div>
         <div class="wardrobe-grid" id="wardrobe-grid"></div>
+        <div class="wardrobe-bday-strip">
+          <span>🍓 4/21 二十歲生日驚喜（4/14～4/21 自動換裝＋草莓蛋糕）</span>
+          <button type="button" class="cd-btn" id="btn-bday-preview">🎂 預覽 4/21 慶生</button>
+        </div>
       </div>
     </div>
   </main>
@@ -3066,7 +3347,8 @@
         FORTUNES: "teddy_study_fortunes_v1",
         PLAYLISTS: "teddy_study_playlists_v1",
         LAST_PLAYLIST: "teddy_study_last_playlist_v1",
-        OUTFIT: "teddy_study_outfit_v1"
+        OUTFIT: "teddy_study_outfit_v1",
+        OUTFIT_MANUAL_DATE: "teddy_study_outfit_manual_date_v1"
       };
 
       function safeGet(key, fallback) {
@@ -3157,8 +3439,16 @@
         lastPlaylistId: null,
         cdSpinning: false,
 
-        // Teddy Bear Wardrobe Outfit State
-        outfit: "none"
+        // Teddy Bear Wardrobe Outfit & 4/21 20th Birthday State
+        outfit: "none",
+        previewBirthday20: false,
+        candlesLit: true,
+        outfitBeforeBirthdayPreview: null,
+
+        // Window Sofa Lights-Off Rest Mode State
+        inRestMode: false,
+        timerWasRunningBeforeRest: true,
+        outfitBeforeRest: "none"
       };
 
       /* ============================================================
@@ -3175,15 +3465,19 @@
         btnExamPill: document.getElementById("btn-exam-pill"),
         btnTimerToggle: document.getElementById("btn-timer-toggle"),
         btnTestBreak: document.getElementById("btn-test-break"),
+        btnRestToggle: document.getElementById("btn-rest-toggle"),
         btnDownloadHtml: document.getElementById("btn-download-html"),
         breakBanner: document.getElementById("break-banner"),
         breakMessage: document.getElementById("break-message"),
         btnBreakDone: document.getElementById("btn-break-done"),
+        restBanner: document.getElementById("rest-banner"),
+        btnRestWake: document.getElementById("btn-rest-wake"),
         speechBubble: document.getElementById("speech-bubble"),
         fxLayer: document.getElementById("fx-layer"),
 
         // SVG Elements
         layerTeddySeated: document.getElementById("layer-teddy-seated"),
+        layerTeddySofa: document.getElementById("layer-teddy-sofa"),
         layerTeddyFloor: document.getElementById("layer-teddy-floor"),
         teddyBear: document.getElementById("teddy-bear"),
         teddyFlip: document.getElementById("teddy-flip"),
@@ -3229,6 +3523,11 @@
         easterOmikuji: document.getElementById("easter-omikuji"),
         easterBasket: document.getElementById("easter-basket"),
         basketInner: document.getElementById("basket-inner"),
+        windowSofa: document.getElementById("window-sofa"),
+        birthdayBunting: document.getElementById("birthday-bunting"),
+        birthdayCake: document.getElementById("birthday-cake"),
+        cakeFlames: document.getElementById("cake-flames"),
+        cakeSmoke: document.getElementById("cake-smoke"),
 
         // Desk Calendar & Blackboard Dynamic Texts
         deskCalMonth: document.getElementById("desk-cal-month"),
@@ -3293,7 +3592,8 @@
         wardrobeModal: document.getElementById("wardrobe-modal"),
         btnWardrobeClose: document.getElementById("btn-wardrobe-close"),
         wardrobeCurrentLabel: document.getElementById("wardrobe-current-label"),
-        wardrobeGrid: document.getElementById("wardrobe-grid")
+        wardrobeGrid: document.getElementById("wardrobe-grid"),
+        btnBdayPreview: document.getElementById("btn-bday-preview")
       };
 
       /* ============================================================
@@ -3334,10 +3634,11 @@
           state.exams = [];
         }
 
-        // Load today's drawn omikuji fortunes, saved CD playlists & Teddy's outfit
+        // Load today's drawn omikuji fortunes, saved CD playlists, Teddy's outfit & 4/21 birthday decor
         loadTodayFortunes();
         loadPlaylists();
         loadSavedOutfit();
+        syncBirthdayDecor();
 
         syncUsernameUI();
         syncWaterUI();
@@ -3348,10 +3649,31 @@
           openNameModal(true);
         } else {
           setTimeout(() => {
-            showSpeech(
-              state.username + "，歡迎回到我們的小書房！我會安靜陪妳一起努力喔 🧸",
-              4800
-            );
+            const bday = getBirthdayStatus();
+            if (bday.isDay) {
+              spawnParticles(state.teddyX, state.teddyY - 54, ["🍓", "🎂", "✨", "💛"]);
+              showSpeech(
+                "親愛的 " +
+                  state.username +
+                  "，祝妳 20 歲生日快樂！🍓🎂 我換上派對帽、在窗台準備好草莓蛋糕等妳許願喔！",
+                6000
+              );
+            } else if (bday.isWeek) {
+              spawnParticles(state.teddyX, state.teddyY - 54, ["🍓", "🎂", "✨"]);
+              showSpeech(
+                "再過 " +
+                  bday.daysUntil +
+                  " 天就是 " +
+                  state.username +
+                  " 的 20 歲生日了耶！我先偷偷換上派對帽、準備好草莓蛋糕幫妳暖壽 🍓🎂",
+                5600
+              );
+            } else {
+              showSpeech(
+                state.username + "，歡迎回到我們的小書房！我會安靜陪妳一起努力喔 🧸",
+                4800
+              );
+            }
           }, 700);
         }
       }
@@ -3548,7 +3870,8 @@
           "teddy-dozing",
           "teddy-waking",
           "teddy-walking",
-          "teddy-stretch"
+          "teddy-stretch",
+          "teddy-resting"
         );
         if (cls) els.teddyBear.classList.add(cls);
       }
@@ -3567,6 +3890,7 @@
       }
 
       function mountTeddySeated() {
+        els.stage.classList.remove("teddy-on-sofa");
         if (els.teddyBear.parentNode !== els.layerTeddySeated) {
           els.layerTeddySeated.appendChild(els.teddyBear);
         }
@@ -3577,6 +3901,7 @@
       }
 
       function mountTeddyOnFloor(startX, startY) {
+        els.stage.classList.remove("teddy-on-sofa");
         if (els.teddyBear.parentNode !== els.layerTeddyFloor) {
           els.layerTeddyFloor.appendChild(els.teddyBear);
         }
@@ -3586,6 +3911,17 @@
         if (typeof startX === "number" && typeof startY === "number") {
           setTeddyPosition(startX, startY, state.teddyFacing);
         }
+      }
+
+      function mountTeddyOnSofa() {
+        if (els.teddyBear.parentNode !== els.layerTeddySofa) {
+          els.layerTeddySofa.appendChild(els.teddyBear);
+        }
+        els.seatedDeskPaws.setAttribute("opacity", "0");
+        els.teddyShadow.setAttribute("opacity", "0");
+        els.teddyGlasses.style.opacity = "0";
+        setTeddyPosition(556, 478, 1);
+        els.stage.classList.add("teddy-on-sofa");
       }
 
       function cancelWalk() {
@@ -3684,12 +4020,12 @@
 
       function scheduleNextAutonomousBehavior() {
         clearTimeout(state.idleActionTimeout);
-        if (state.inBreakMode) return;
+        if (state.inBreakMode || state.inRestMode) return;
 
         // Random autonomous doze or rug stroll every 24 - 40 seconds
         const delay = 24000 + Math.random() * 16000;
         state.idleActionTimeout = setTimeout(() => {
-          if (state.inBreakMode || state.teddyMode !== "STUDYING") return;
+          if (state.inBreakMode || state.inRestMode || state.teddyMode !== "STUDYING") return;
           if (Math.random() < 0.52) {
             startDozingMode();
           } else {
@@ -3757,6 +4093,10 @@
       }
 
       function walkToCarpetPoint(targetX, targetY) {
+        if (state.inRestMode) {
+          showSpeech("現在正在窗邊關燈休息喔～點一下沙發或上方按鈕就能開燈繼續讀書 🌙", 3600);
+          return;
+        }
         if (state.inBreakMode) {
           showSpeech(
             state.username + "，現在是伸展喝水時間喔！喝口水再點上方按鈕繼續吧 💧",
@@ -3892,7 +4232,7 @@
       function startTimerLoop() {
         renderTimerUI();
         setInterval(() => {
-          if (!state.timerRunning || state.inBreakMode) return;
+          if (!state.timerRunning || state.inBreakMode || state.inRestMode) return;
           if (state.timerSeconds > 0) {
             state.timerSeconds -= 1;
             renderTimerUI();
@@ -3907,6 +4247,12 @@
          9. REAL-TIME WALL CLOCK, SKY PHASES & SHOWA BANKER'S LAMP
          ============================================================ */
       function applyLampState() {
+        if (state.inRestMode) {
+          state.lampIsOn = false;
+          els.stage.classList.remove("lamp-on");
+          els.lampBulbGlow.setAttribute("fill", "#9d9b8c");
+          return;
+        }
         const autoLampOn =
           state.currentTimePhase === "dusk" || state.currentTimePhase === "night";
         state.lampIsOn =
@@ -4143,8 +4489,16 @@
         els.calMonthLabel.textContent = year + " 年 " + (month + 1) + " 月";
 
         const selParts = state.calSelectedDate.split("-").map(Number);
+        const isSelBday = selParts[1] === 4 && selParts[2] === 21;
         els.calSelectedLabel.textContent =
-          "已選擇：" + selParts[0] + " 年 " + selParts[1] + " 月 " + selParts[2] + " 日";
+          "已選擇：" +
+          selParts[0] +
+          " 年 " +
+          selParts[1] +
+          " 月 " +
+          selParts[2] +
+          " 日" +
+          (isSelBday ? " · 🍓 20 歲生日快樂！" : "");
 
         const firstWeekday = new Date(year, month, 1).getDay();
         const daysInMonth = new Date(year, month + 1, 0).getDate();
@@ -4163,14 +4517,19 @@
 
         for (let d = 1; d <= daysInMonth; d++) {
           const dateKey = year + "-" + pad2(month + 1) + "-" + pad2(d);
+          const isBirthdayCell = month === 3 && d === 21;
           const btn = document.createElement("button");
           btn.type = "button";
           btn.className = "cal-day";
           if (dateKey === todayKey) btn.classList.add("today");
+          if (isBirthdayCell) {
+            btn.classList.add("is-birthday");
+            btn.title = "4/21 二十歲生日快樂 🍓🎂";
+          }
           if (dateKey === state.calSelectedDate) btn.classList.add("selected");
 
           const numSpan = document.createElement("span");
-          numSpan.textContent = String(d);
+          numSpan.textContent = isBirthdayCell ? "🎂" : String(d);
           btn.appendChild(numSpan);
 
           if (examDateSet.has(dateKey)) {
@@ -4275,6 +4634,7 @@
         });
 
         els.btnTestBreak.addEventListener("click", () => {
+          if (state.inRestMode) exitRestMode();
           triggerBreakReminder();
         });
 
@@ -4282,9 +4642,28 @@
           completeBreakReminder();
         });
 
-        // Teddy Bear Click -> Hearts + Warm Encouragement
+        // Window Vintage Sofa & Lights-Off Rest Mode Toggle
+        els.btnRestToggle.addEventListener("click", toggleRestMode);
+        els.btnRestWake.addEventListener("click", exitRestMode);
+        els.windowSofa.addEventListener("click", (e) => {
+          e.stopPropagation();
+          toggleRestMode();
+        });
+
+        // 4/21 20th Birthday Strawberry Cake Click -> Blow Out / Relight Candles
+        els.birthdayCake.addEventListener("click", (e) => {
+          e.stopPropagation();
+          handleBirthdayCakeClick();
+        });
+        els.btnBdayPreview.addEventListener("click", toggleBirthdayPreview);
+
+        // Teddy Bear Click -> Hearts + Warm Encouragement (or wake up when resting)
         els.teddyBear.addEventListener("click", (e) => {
           e.stopPropagation();
+          if (state.inRestMode) {
+            exitRestMode();
+            return;
+          }
           triggerSvgAnim(els.teddyBear, "teddy-happy");
           spawnParticles(state.teddyX, state.teddyY - 54, ["💛", "🧡", "✨"]);
 
@@ -4360,6 +4739,10 @@
         // Easter Egg: Showa Vintage Green Banker's Lamp Toggle
         els.easterLamp.addEventListener("click", (e) => {
           e.stopPropagation();
+          if (state.inRestMode) {
+            exitRestMode();
+            return;
+          }
           state.lampManualOverride = !state.lampIsOn;
           applyLampState();
           triggerSvgAnim(els.lampChain, "lamp-pull-anim");
@@ -4565,6 +4948,8 @@
           els.easterBlackboard,
           els.easterOmikuji,
           els.easterBasket,
+          els.windowSofa,
+          els.birthdayCake,
           els.cdBodyHit,
           els.cdCordHit
         ].forEach((node) => {
@@ -4759,7 +5144,7 @@
         }
       }
 
-      function stopCdPlayback(fromCord) {
+      function stopCdPlayback(fromCord, silent) {
         state.activePlaylistId = null;
         els.cdIframe.src = "about:blank";
         els.cdIframe.style.display = "none";
@@ -4768,6 +5153,7 @@
         els.btnCdOpenExternal.classList.add("disabled");
         setCdSpinning(false);
         renderPlaylists();
+        if (silent) return;
         if (fromCord) {
           showSpeech("喀噠！拉一下拉繩關閉播放器，恢復安靜純粹的小書房囉 🌿", 3400);
         } else {
@@ -4949,15 +5335,25 @@
       const OUTFIT_IDS = TEDDY_OUTFITS.map((o) => o.id).filter((id) => id !== "none");
 
       function loadSavedOutfit() {
+        const bday = getBirthdayStatus();
+        const todayKey = formatDateKey(new Date());
+        const manualDate = safeGet(STORAGE_KEYS.OUTFIT_MANUAL_DATE, "");
+        if (bday.isWeek && manualDate !== todayKey) {
+          applyTeddyOutfit("birthday", false, true);
+          return;
+        }
         const saved = safeGet(STORAGE_KEYS.OUTFIT, "none");
         const valid = TEDDY_OUTFITS.some((o) => o.id === saved) ? saved : "none";
-        applyTeddyOutfit(valid, false);
+        applyTeddyOutfit(valid, false, true);
       }
 
-      function applyTeddyOutfit(outfitId, announce) {
+      function applyTeddyOutfit(outfitId, announce, skipSave) {
         const meta = TEDDY_OUTFITS.find((o) => o.id === outfitId) || TEDDY_OUTFITS[0];
         state.outfit = meta.id;
-        safeSet(STORAGE_KEYS.OUTFIT, meta.id);
+        if (!skipSave) {
+          safeSet(STORAGE_KEYS.OUTFIT, meta.id);
+          safeSet(STORAGE_KEYS.OUTFIT_MANUAL_DATE, formatDateKey(new Date()));
+        }
 
         OUTFIT_IDS.forEach((id) => {
           const bodyEl = document.getElementById("outfit-body-" + id);
@@ -5007,7 +5403,7 @@
           btn.appendChild(stateEl);
 
           btn.addEventListener("click", () => {
-            applyTeddyOutfit(item.id, true);
+            applyTeddyOutfit(item.id, true, false);
           });
 
           els.wardrobeGrid.appendChild(btn);
@@ -5022,11 +5418,206 @@
 
       function openWardrobeModal() {
         renderWardrobeGrid();
+        syncBirthdayDecor();
         els.wardrobeModal.classList.add("open");
       }
 
       function closeWardrobeModal() {
         els.wardrobeModal.classList.remove("open");
+      }
+
+      /* ============================================================
+         12D. 4/21 20TH BIRTHDAY WEEK SURPRISE & STRAWBERRY CAKE
+         ============================================================ */
+      function getBirthdayStatus() {
+        if (state.previewBirthday20) {
+          return { isWeek: true, isDay: true, daysUntil: 0, isPreview: true };
+        }
+        const now = new Date();
+        const m = now.getMonth(); // April === 3
+        const d = now.getDate();
+        if (m === 3 && d >= 14 && d <= 21) {
+          return { isWeek: true, isDay: d === 21, daysUntil: 21 - d, isPreview: false };
+        }
+        return { isWeek: false, isDay: false, daysUntil: null, isPreview: false };
+      }
+
+      function syncBirthdayDecor() {
+        const bday = getBirthdayStatus();
+        els.birthdayBunting.style.display = bday.isWeek ? "" : "none";
+        els.birthdayCake.style.display = bday.isWeek ? "" : "none";
+        els.cakeFlames.style.display = state.candlesLit ? "" : "none";
+        if (state.candlesLit) {
+          els.cakeSmoke.style.display = "none";
+        }
+        els.btnBdayPreview.textContent = state.previewBirthday20
+          ? "結束 4/21 預覽"
+          : "🎂 預覽 4/21 慶生";
+      }
+
+      function handleBirthdayCakeClick() {
+        const bday = getBirthdayStatus();
+        if (state.candlesLit) {
+          state.candlesLit = false;
+          els.cakeFlames.style.display = "none";
+          els.cakeSmoke.style.display = "";
+          triggerSvgAnim(els.cakeSmoke, "cake-smoke-puff");
+          spawnParticles(556, 332, ["🍓", "🎂", "✨", "💛", "🎉"]);
+          if (bday.isDay) {
+            showSpeech(
+              "親愛的 " +
+                state.username +
+                "，祝妳 20 歲生日快樂！🍓🎂 願妳二十歲的每一天都溫柔閃亮，這顆草莓蛋糕送給最棒的妳喔！",
+              6200
+            );
+          } else {
+            showSpeech(
+              "呼～吹熄暖壽蠟燭！再過 " +
+                bday.daysUntil +
+                " 天就是 " +
+                state.username +
+                " 的 20 歲生日啦，先送上草莓蛋糕 🍓🎂",
+              5200
+            );
+          }
+        } else {
+          state.candlesLit = true;
+          els.cakeFlames.style.display = "";
+          els.cakeSmoke.style.display = "none";
+          spawnParticles(556, 326, ["✨", "🍓", "💛"]);
+          showSpeech("又把 20 歲草莓蛋糕的蠟燭點亮囉，再許一個美好的心願吧 🍓🎂", 4200);
+        }
+      }
+
+      function toggleBirthdayPreview() {
+        if (!state.previewBirthday20) {
+          state.outfitBeforeBirthdayPreview = state.outfit;
+          state.previewBirthday20 = true;
+          state.candlesLit = true;
+          if (!state.inRestMode) {
+            applyTeddyOutfit("birthday", false, true);
+          }
+          syncBirthdayDecor();
+          closeWardrobeModal();
+          spawnParticles(556, 336, ["🍓", "🎂", "✨", "💛"]);
+          spawnParticles(state.teddyX, state.teddyY - 52, ["🎂", "🍓", "✨"]);
+          showSpeech(
+            "親愛的 " +
+              state.username +
+              "，祝妳 20 歲生日快樂！🍓🎂 這是 4/21 慶生預覽，點窗台上的草莓蛋糕還能吹蠟燭許願喔！",
+            6400
+          );
+        } else {
+          state.previewBirthday20 = false;
+          state.candlesLit = true;
+          const restoreOutfit =
+            state.outfitBeforeBirthdayPreview || safeGet(STORAGE_KEYS.OUTFIT, "none");
+          if (!state.inRestMode) {
+            applyTeddyOutfit(restoreOutfit, false, true);
+          }
+          syncBirthdayDecor();
+          closeWardrobeModal();
+          showSpeech("已經結束慶生預覽囉～到了 4/14 起泰迪熊就會自動換裝準備草莓蛋糕 🍓", 4200);
+        }
+      }
+
+      /* ============================================================
+         12E. WINDOW VINTAGE SOFA & LIGHTS-OFF REST MODE
+         ============================================================ */
+      function enterRestMode() {
+        if (state.inRestMode) return;
+        clearCompanionTimers();
+        cancelWalk();
+
+        // Dismiss break banner quietly if open
+        if (state.inBreakMode) {
+          state.inBreakMode = false;
+          els.breakBanner.classList.remove("active");
+        }
+
+        // Pause 30-min study timer & remember prior state
+        state.timerWasRunningBeforeRest = state.timerRunning;
+        state.timerRunning = false;
+        renderTimerUI();
+
+        // Automatically turn off wall CD player music as requested
+        if (state.cdSpinning || state.activePlaylistId) {
+          stopCdPlayback(false, true);
+        }
+
+        // Dim room & turn off banker's lamp
+        state.inRestMode = true;
+        els.stage.classList.add("rest-mode");
+        els.btnRestToggle.classList.add("is-resting");
+        els.btnRestToggle.innerHTML = "<span>☀️ 結束休息</span>";
+        els.restBanner.classList.add("active");
+        applyLampState();
+
+        // Temporarily switch Teddy to cozy Pajama outfit without altering saved choice
+        state.outfitBeforeRest = state.outfit;
+        applyTeddyOutfit("pajama", false, true);
+
+        const wasSeated = els.teddyBear.parentNode === els.layerTeddySeated;
+        if (wasSeated) {
+          mountTeddyOnFloor(DESK_EXIT.x, DESK_EXIT.y);
+        }
+
+        state.teddyMode = "RESTING";
+        showSpeech(
+          "關燈休息囉～音樂和計時都幫 " +
+            state.username +
+            " 一起關掉了，靠在窗邊沙發蓋上毛毯好好閉眼小憩吧 🌙",
+          5200
+        );
+
+        walkAlongWaypoints([{ x: 556, y: 582 }], () => {
+          if (!state.inRestMode) return;
+          mountTeddyOnSofa();
+          setTeddyClass("teddy-resting");
+          setTeddyEyes("closed");
+          spawnParticles(556, 434, ["🌙", "✨"]);
+        });
+      }
+
+      function exitRestMode() {
+        if (!state.inRestMode) return;
+        clearCompanionTimers();
+        cancelWalk();
+
+        state.inRestMode = false;
+        els.stage.classList.remove("rest-mode", "teddy-on-sofa");
+        els.btnRestToggle.classList.remove("is-resting");
+        els.btnRestToggle.innerHTML = "<span>🌙 關燈休息</span>";
+        els.restBanner.classList.remove("active");
+        applyLampState();
+
+        // Restore Teddy's outfit before resting
+        const bday = getBirthdayStatus();
+        const targetOutfit =
+          bday.isPreview ? "birthday" : state.outfitBeforeRest || safeGet(STORAGE_KEYS.OUTFIT, "none");
+        applyTeddyOutfit(targetOutfit, false, true);
+
+        // Resume countdown timer if it was running before rest
+        if (state.timerWasRunningBeforeRest) {
+          state.timerRunning = true;
+          renderTimerUI();
+        }
+
+        mountTeddyOnFloor(556, 582);
+        spawnParticles(556, 520, ["☀️", "✨", "💛"]);
+        showSpeech(
+          "休息充好電囉！" + state.username + "，我開燈回來書桌繼續安靜陪妳讀書 ☀️",
+          4200
+        );
+        returnToDesk(true);
+      }
+
+      function toggleRestMode() {
+        if (state.inRestMode) {
+          exitRestMode();
+        } else {
+          enterRestMode();
+        }
       }
 
       /* ============================================================
