@@ -1489,6 +1489,105 @@
       margin-top: 1px;
     }
 
+    /* Bookshelf Shelf 4 Basket Wiggle & Teddy Wardrobe Modal */
+    .basket-wiggle {
+      animation: basketWiggle 0.52s cubic-bezier(0.36, 0.07, 0.19, 0.97);
+    }
+    @keyframes basketWiggle {
+      0%, 100% { transform: rotate(0deg) scale(1); }
+      22% { transform: rotate(-4deg) scale(1.03); }
+      48% { transform: rotate(4.2deg) scale(1.04); }
+      74% { transform: rotate(-2.2deg) scale(1.01); }
+    }
+    .wardrobe-card {
+      width: min(680px, 94%);
+      padding: clamp(16px, 2.2vw, 24px);
+    }
+    .wardrobe-subtitle {
+      margin: -6px 0 14px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink-soft);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .wardrobe-current {
+      color: var(--sage-dark);
+      font-weight: 800;
+    }
+    .wardrobe-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+    @media (max-width: 620px) {
+      .wardrobe-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+    .outfit-tile {
+      appearance: none;
+      font-family: inherit;
+      background: #fffcf5;
+      border: 2px solid #d7c3a8;
+      border-radius: 14px;
+      padding: 12px 10px 11px;
+      text-align: center;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      transition: transform 140ms ease, border-color 140ms ease, background 140ms ease, box-shadow 140ms ease;
+    }
+    .outfit-tile:hover {
+      transform: translateY(-2px);
+      border-color: var(--ink);
+      background: #fff8e7;
+    }
+    .outfit-tile.active {
+      border-color: var(--sage-dark);
+      background: #eef4ec;
+      box-shadow: 0 3px 0 rgba(90, 117, 87, 0.25);
+    }
+    .outfit-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      background: #f6ecdb;
+      border: 1.6px solid rgba(74, 53, 37, 0.22);
+    }
+    .outfit-tile.active .outfit-icon {
+      background: #ffffff;
+      border-color: var(--sage-dark);
+    }
+    .outfit-name {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.25;
+    }
+    .outfit-desc {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ink-soft);
+      line-height: 1.35;
+    }
+    .outfit-state {
+      margin-top: 2px;
+      font-size: 10.5px;
+      font-weight: 800;
+      color: var(--sage-dark);
+      min-height: 15px;
+    }
+
     /* Reduced Motion Safety */
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
@@ -2037,12 +2136,23 @@
           <rect x="233" y="476" width="18" height="56" rx="2" fill="#8ca37d" />
         </g>
 
-        <!-- SHELF 4: Woven Wicker Basket & Large Art Albums -->
+        <!-- SHELF 4: Interactive Teddy Wardrobe Wicker Basket & Large Art Albums -->
+        <g id="easter-basket" class="clickable" role="button" tabindex="0" aria-label="泰迪熊節日衣帽收納籃，點擊幫泰迪熊換裝">
+          <rect x="68" y="553" width="104" height="67" fill="transparent" />
+          <g id="basket-inner" style="transform-origin: 120px 610px;" stroke="#4a3525" stroke-width="2" stroke-linejoin="round">
+            <!-- Subtle Cozy Folded Scarf & Hat Tip Peeking Out of Basket -->
+            <path d="M84 567 Q94 556 108 564 L112 567 Z" fill="#c96b59" />
+            <path d="M112 567 Q124 557 137 565 L140 567 Z" fill="#89a385" />
+            <path d="M134 567 Q145 558 156 566 Z" fill="#f3d58d" />
+            <!-- Woven Wicker Basket Body -->
+            <rect x="72" y="566" width="96" height="52" rx="8" fill="#d9b07c" />
+            <line x1="74" y1="582" x2="166" y2="582" stroke="#8d623b" stroke-width="1.6" />
+            <line x1="74" y1="598" x2="166" y2="598" stroke="#8d623b" stroke-width="1.6" />
+            <rect x="106" y="574" width="28" height="9" rx="4" fill="#734829" />
+          </g>
+        </g>
+        <!-- Large Standing Art Albums (Untouched) -->
         <g stroke="#4a3525" stroke-width="2" stroke-linejoin="round">
-          <rect x="72" y="566" width="96" height="52" rx="8" fill="#d9b07c" />
-          <line x1="74" y1="582" x2="166" y2="582" stroke="#8d623b" stroke-width="1.6" />
-          <line x1="74" y1="598" x2="166" y2="598" stroke="#8d623b" stroke-width="1.6" />
-          <rect x="106" y="574" width="28" height="9" rx="4" fill="#734829" />
           <rect x="182" y="556" width="24" height="62" rx="2" fill="#678577" />
           <rect x="206" y="562" width="22" height="56" rx="2" fill="#c9935a" />
           <rect x="228" y="554" width="24" height="64" rx="2" fill="#8c6c7c" />
@@ -2101,56 +2211,61 @@
       </g>
 
       <!-- ================= 5B. MUJI-STYLE WALL-MOUNTED CD PLAYER (NEXT TO BLACKBOARD) ================= -->
-      <g id="easter-cd-player" class="clickable" transform="translate(1208, 180)" role="button" tabindex="0" aria-label="無印良品風格壁掛式 CD 播放器，點擊開啟 YouTube 或 Apple Music 歌單" filter="url(#soft-shadow)">
-        <!-- Generous Hit Box Covering Player & Pull Cord -->
-        <rect x="-48" y="-48" width="96" height="196" fill="transparent" />
-
-        <!-- Iconic MUJI Pull-Down Power Cord -->
-        <g id="cd-cord">
-          <line x1="0" y1="42" x2="0" y2="136" stroke="#4a3525" stroke-width="4.4" stroke-linecap="round" />
-          <line x1="0" y1="42" x2="0" y2="136" stroke="#f5f1e8" stroke-width="2.2" stroke-linecap="round" />
-          <!-- Cord Switch / Pull Grip -->
-          <rect x="-4.5" y="132" width="9" height="14" rx="4" fill="#f5f1e8" stroke="#4a3525" stroke-width="2" />
+      <g id="easter-cd-player" transform="translate(1208, 180)" filter="url(#soft-shadow)">
+        <!-- Click Target 1: Iconic MUJI Pull-Down Power Cord (Directly Toggles Power ON/OFF) -->
+        <g id="cd-cord-hit" class="clickable" role="button" tabindex="0" aria-label="拉動 CD 播放器電源拉繩，一鍵開啟或關閉音樂">
+          <rect x="-24" y="42" width="48" height="114" fill="transparent" />
+          <g id="cd-cord">
+            <line x1="0" y1="42" x2="0" y2="136" stroke="#4a3525" stroke-width="4.4" stroke-linecap="round" />
+            <line x1="0" y1="42" x2="0" y2="136" stroke="#f5f1e8" stroke-width="2.2" stroke-linecap="round" />
+            <!-- Cord Switch / Pull Grip -->
+            <rect x="-4.5" y="132" width="9" height="14" rx="4" fill="#f5f1e8" stroke="#4a3525" stroke-width="2" />
+          </g>
         </g>
 
-        <!-- Square Matte Warm-White MUJI Chassis -->
-        <rect x="-42" y="-42" width="84" height="84" rx="7" fill="#f7f3ea" stroke="#4a3525" stroke-width="2.6" />
-        <!-- Subtle Top Edge Bevel & Bottom Depth -->
-        <path d="M-38 -39 L38 -39" stroke="#ffffff" stroke-width="2" stroke-linecap="round" opacity="0.8" />
-        <rect x="-39" y="36" width="78" height="4" rx="2" fill="#dfd8cb" />
+        <!-- Click Target 2: Square Matte Warm-White MUJI Chassis & Disc (Opens Playlist Modal) -->
+        <g id="cd-body-hit" class="clickable" role="button" tabindex="0" aria-label="無印良品壁掛式 CD 播放器機身，點擊管理 YouTube 或 Apple Music 歌單">
+          <rect x="-46" y="-46" width="92" height="88" fill="transparent" />
 
-        <!-- Minimal MUJI Speaker Micro-Perforation Corners -->
-        <g fill="#a69c8e" opacity="0.65">
-          <circle cx="-33" cy="-33" r="1.2" /><circle cx="-28" cy="-33" r="1.2" /><circle cx="-33" cy="-28" r="1.2" />
-          <circle cx="33" cy="-33" r="1.2" /><circle cx="28" cy="-33" r="1.2" /><circle cx="33" cy="-28" r="1.2" />
-          <circle cx="-33" cy="33" r="1.2" /><circle cx="-28" cy="33" r="1.2" /><circle cx="-33" cy="28" r="1.2" />
-        </g>
+          <!-- Square Matte Warm-White MUJI Chassis -->
+          <rect x="-42" y="-42" width="84" height="84" rx="7" fill="#f7f3ea" stroke="#4a3525" stroke-width="2.6" />
+          <!-- Subtle Top Edge Bevel & Bottom Depth -->
+          <path d="M-38 -39 L38 -39" stroke="#ffffff" stroke-width="2" stroke-linecap="round" opacity="0.8" />
+          <rect x="-39" y="36" width="78" height="4" rx="2" fill="#dfd8cb" />
 
-        <!-- Recessed Circular Disc Tray -->
-        <circle cx="0" cy="0" r="31" fill="#e6e0d4" stroke="#4a3525" stroke-width="1.6" />
+          <!-- Minimal MUJI Speaker Micro-Perforation Corners -->
+          <g fill="#a69c8e" opacity="0.65">
+            <circle cx="-33" cy="-33" r="1.2" /><circle cx="-28" cy="-33" r="1.2" /><circle cx="-33" cy="-28" r="1.2" />
+            <circle cx="33" cy="-33" r="1.2" /><circle cx="28" cy="-33" r="1.2" /><circle cx="33" cy="-28" r="1.2" />
+            <circle cx="-33" cy="33" r="1.2" /><circle cx="-28" cy="33" r="1.2" /><circle cx="-33" cy="28" r="1.2" />
+          </g>
 
-        <!-- Spinning Pearlescent CD Disc -->
-        <g id="cd-disc">
-          <circle cx="0" cy="0" r="28" fill="#f4f1ea" stroke="#4a3525" stroke-width="1.8" />
-          <!-- Soft Iridescent Pastel Sheen Arcs -->
-          <path d="M-19 -14 A24 24 0 0 1 11 -21 L4 -8 A10 10 0 0 0 -8 -5 Z" fill="#d9e7ec" opacity="0.85" />
-          <path d="M19 14 A24 24 0 0 1 -11 21 L-4 8 A10 10 0 0 0 8 5 Z" fill="#efdce0" opacity="0.82" />
-          <path d="M18 -14 A23 23 0 0 1 22 7 L9 3 A10 10 0 0 0 7 -6 Z" fill="#f5ecc8" opacity="0.78" />
-          <!-- Minimalist Printed Track Arc (makes spin clearly visible) -->
-          <path d="M-16 8 A18 18 0 0 1 -10 -15" fill="none" stroke="#8a7c6d" stroke-width="1.5" stroke-linecap="round" opacity="0.7" />
-          <circle cx="14" cy="-9" r="1.8" fill="#b86b52" opacity="0.75" />
-          <!-- Center Transparent Ring & Spindle Hub -->
-          <circle cx="0" cy="0" r="9" fill="#e9e3d7" stroke="#4a3525" stroke-width="1.4" />
-          <circle cx="0" cy="0" r="4.5" fill="#7d6e5f" stroke="#4a3525" stroke-width="1.5" />
-        </g>
+          <!-- Recessed Circular Disc Tray -->
+          <circle cx="0" cy="0" r="31" fill="#e6e0d4" stroke="#4a3525" stroke-width="1.6" />
 
-        <!-- Tiny Status LED Dot -->
-        <circle id="cd-led" cx="31" cy="31" r="2.6" fill="#b9b0a2" stroke="#4a3525" stroke-width="1.1" />
+          <!-- Spinning Pearlescent CD Disc -->
+          <g id="cd-disc">
+            <circle cx="0" cy="0" r="28" fill="#f4f1ea" stroke="#4a3525" stroke-width="1.8" />
+            <!-- Soft Iridescent Pastel Sheen Arcs -->
+            <path d="M-19 -14 A24 24 0 0 1 11 -21 L4 -8 A10 10 0 0 0 -8 -5 Z" fill="#d9e7ec" opacity="0.85" />
+            <path d="M19 14 A24 24 0 0 1 -11 21 L-4 8 A10 10 0 0 0 8 5 Z" fill="#efdce0" opacity="0.82" />
+            <path d="M18 -14 A23 23 0 0 1 22 7 L9 3 A10 10 0 0 0 7 -6 Z" fill="#f5ecc8" opacity="0.78" />
+            <!-- Minimalist Printed Track Arc (makes spin clearly visible) -->
+            <path d="M-16 8 A18 18 0 0 1 -10 -15" fill="none" stroke="#8a7c6d" stroke-width="1.5" stroke-linecap="round" opacity="0.7" />
+            <circle cx="14" cy="-9" r="1.8" fill="#b86b52" opacity="0.75" />
+            <!-- Center Transparent Ring & Spindle Hub -->
+            <circle cx="0" cy="0" r="9" fill="#e9e3d7" stroke="#4a3525" stroke-width="1.4" />
+            <circle cx="0" cy="0" r="4.5" fill="#7d6e5f" stroke="#4a3525" stroke-width="1.5" />
+          </g>
 
-        <!-- Subtle Floating Musical Notes (Visible Only When CD Spins) -->
-        <g id="cd-notes" fill="#6d5642" font-weight="800">
-          <text class="cd-note-1" x="-28" y="-48" font-size="14">♪</text>
-          <text class="cd-note-2" x="14" y="-52" font-size="16">♫</text>
+          <!-- Tiny Status LED Dot -->
+          <circle id="cd-led" cx="31" cy="31" r="2.6" fill="#b9b0a2" stroke="#4a3525" stroke-width="1.1" />
+
+          <!-- Subtle Floating Musical Notes (Visible Only When CD Spins) -->
+          <g id="cd-notes" fill="#6d5642" font-weight="800">
+            <text class="cd-note-1" x="-28" y="-48" font-size="14">♪</text>
+            <text class="cd-note-2" x="14" y="-52" font-size="16">♫</text>
+          </g>
         </g>
       </g>
 
@@ -2237,6 +2352,86 @@
                 <circle cx="5" cy="-11" r="1.6" fill="#8bd0f5" />
               </g>
 
+              <!-- Teddy Bear Body Outfits (Scarves, Collars, Capes, Bowties — follows body rig) -->
+              <g id="teddy-outfits" stroke="#4a3525" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+                <!-- 1. Autumn Academic: Burgundy Plaid Knit Scarf -->
+                <g id="outfit-body-autumn" style="display: none;">
+                  <path d="M-21 12 L-24 31 L-10 31 L-9 12 Z" fill="#8f363c" />
+                  <line x1="-22" y1="21" x2="-10" y2="21" stroke="#f0d8a8" stroke-width="1.8" />
+                  <line x1="-16" y1="13" x2="-17" y2="30" stroke="#c89e64" stroke-width="1.5" />
+                  <path d="M-23 31 L-23 35 M-18 31 L-18 35 M-12 31 L-12 35" stroke="#4a3525" stroke-width="1.5" />
+                  <path d="M-25 4 Q0 16 25 4 Q27 11 22 15 Q0 24 -22 15 Q-27 11 -25 4 Z" fill="#9c3c42" />
+                  <path d="M-12 10 L-10 17 M0 12 L0 19 M12 10 L10 17" stroke="#f0d8a8" stroke-width="1.6" />
+                </g>
+
+                <!-- 2. Christmas: Red & Pine-Green Striped Scarf + Golden Bell -->
+                <g id="outfit-body-christmas" style="display: none;">
+                  <path d="M10 12 L22 12 L25 31 L11 31 Z" fill="#c93b3b" />
+                  <line x1="11" y1="19" x2="23" y2="19" stroke="#497b55" stroke-width="3" />
+                  <line x1="12" y1="25" x2="24" y2="25" stroke="#fff6e3" stroke-width="2.2" />
+                  <path d="M13 31 L13 35 M18 31 L18 35 M23 31 L23 35" stroke="#4a3525" stroke-width="1.5" />
+                  <path d="M-25 4 Q0 16 25 4 Q27 11 22 15 Q0 24 -22 15 Q-27 11 -25 4 Z" fill="#cf3e3e" />
+                  <path d="M-15 8 L-13 17 M-5 11 L-5 19 M5 11 L5 19 M15 8 L13 17" stroke="#497b55" stroke-width="3.2" />
+                  <circle cx="0" cy="18" r="4.2" fill="#f3ca5a" stroke-width="1.6" />
+                  <circle cx="0" cy="19.2" r="1" fill="#4a3525" stroke="none" />
+                </g>
+
+                <!-- 3. Lunar New Year: Crimson Brocade Mandarin Collar & Gold Frog Buttons -->
+                <g id="outfit-body-newyear" style="display: none;">
+                  <path d="M-28 8 Q-18 2 0 5 Q18 2 28 8 Q32 18 24 26 Q0 31 -24 26 Q-32 18 -28 8 Z" fill="#c83333" />
+                  <path d="M-24 10 Q0 17 24 10" fill="none" stroke="#f3ca61" stroke-width="2.2" />
+                  <path d="M-22 23 Q0 28 22 23" fill="none" stroke="#f3ca61" stroke-width="1.8" />
+                  <line x1="0" y1="11" x2="0" y2="26" stroke="#8a1f1f" stroke-width="1.5" />
+                  <!-- Gold Frog Knots (盤扣) -->
+                  <path d="M-6 15 L6 15 M-5 21 L5 21" stroke="#f6d574" stroke-width="2.1" />
+                  <circle cx="0" cy="15" r="2.2" fill="#f6d574" stroke="#4a3525" stroke-width="1.1" />
+                  <circle cx="0" cy="21" r="2.2" fill="#f6d574" stroke="#4a3525" stroke-width="1.1" />
+                </g>
+
+                <!-- 4. Halloween: Plum Scalloped Mini Cape & Pumpkin Orange Bow -->
+                <g id="outfit-body-halloween" style="display: none;">
+                  <path d="M-27 7 Q0 15 27 7 Q33 17 28 25 Q18 21 10 26 Q0 21 -10 26 Q-18 21 -28 25 Q-33 17 -27 7 Z" fill="#5e4677" />
+                  <path d="M-24 10 Q0 17 24 10" fill="none" stroke="#eb923f" stroke-width="1.8" />
+                  <!-- Orange Ribbon Bow -->
+                  <path d="M0 12 L-11 7 L-10 17 Z M0 12 L11 7 L10 17 Z" fill="#eb923f" stroke-width="1.8" />
+                  <circle cx="0" cy="12" r="3.2" fill="#f7bc62" stroke-width="1.6" />
+                </g>
+
+                <!-- 5. Birthday Party: Cream-Yellow Ribbon Bowtie -->
+                <g id="outfit-body-birthday" style="display: none;">
+                  <path d="M-3 14 L-11 26 L-4 24 Z M3 14 L11 26 L4 24 Z" fill="#f6c7cc" stroke-width="1.7" />
+                  <path d="M0 11 L-15 5 Q-18 12 -14 18 L0 13 Z" fill="#f7da74" />
+                  <path d="M0 11 L15 5 Q18 12 14 18 L0 13 Z" fill="#f7da74" />
+                  <circle cx="-8" cy="11" r="1.5" fill="#e98495" stroke="none" />
+                  <circle cx="8" cy="11" r="1.5" fill="#7ec2b0" stroke="none" />
+                  <circle cx="0" cy="12" r="4" fill="#f29aa8" stroke-width="1.8" />
+                </g>
+
+                <!-- 6. Spring Blossom: Soft Sakura Pink Neckerchief -->
+                <g id="outfit-body-spring" style="display: none;">
+                  <path d="M-24 5 Q0 15 24 5 Q16 20 0 26 Q-16 20 -24 5 Z" fill="#f6c6cf" />
+                  <path d="M-19 7 Q0 14 19 7" fill="none" stroke="#fff7f9" stroke-width="1.6" stroke-dasharray="3 3" />
+                  <!-- Tiny 5-Petal Sakura Clasp -->
+                  <g transform="translate(0, 14)" stroke-width="1.2">
+                    <circle cx="0" cy="-3.2" r="2.6" fill="#fff6f8" />
+                    <circle cx="3" cy="-1" r="2.6" fill="#fff6f8" />
+                    <circle cx="1.9" cy="2.6" r="2.6" fill="#fff6f8" />
+                    <circle cx="-1.9" cy="2.6" r="2.6" fill="#fff6f8" />
+                    <circle cx="-3" cy="-1" r="2.6" fill="#fff6f8" />
+                    <circle cx="0" cy="0" r="1.8" fill="#f2c45a" stroke="none" />
+                  </g>
+                </g>
+
+                <!-- 7. Pajama Night: Sky-Blue Peter-Pan Collar & Cloud Bow -->
+                <g id="outfit-body-pajama" style="display: none;">
+                  <path d="M-25 5 Q-14 21 -2 13 Q-10 8 -25 5 Z" fill="#9bc2df" />
+                  <path d="M25 5 Q14 21 2 13 Q10 8 25 5 Z" fill="#9bc2df" />
+                  <!-- Fluffy Cream Cloud Bow -->
+                  <path d="M-8 14 Q-11 10 -6 9 Q-3 6 1 9 Q6 8 8 12 Q10 16 5 17 L-6 17 Q-10 17 -8 14 Z" fill="#fffdf7" stroke-width="1.6" />
+                  <circle cx="0" cy="13" r="2.2" fill="#f7da74" stroke="#4a3525" stroke-width="1.1" />
+                </g>
+              </g>
+
               <!-- Head Animation Rig -->
               <g id="teddy-head-rig">
                 <!-- Outer Ears -->
@@ -2297,6 +2492,80 @@
                   <!-- Tiny Lens Glint -->
                   <line x1="-16" y1="-26.5" x2="-13" y2="-28" stroke="#ffffff" stroke-width="1.5" stroke-linecap="round" opacity="0.8" />
                   <line x1="9" y1="-26.5" x2="12" y2="-28" stroke="#ffffff" stroke-width="1.5" stroke-linecap="round" opacity="0.8" />
+                </g>
+
+                <!-- Teddy Bear Holiday & Seasonal Hats (Mounted on head rig, never obscuring eyes/glasses) -->
+                <g id="teddy-hats" stroke="#4a3525" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">
+                  <!-- 1. Autumn Academic: Warm Brown Wool Beret -->
+                  <g id="outfit-hat-autumn" style="display: none;">
+                    <path d="M-21 -47 Q-26 -62 -2 -64 Q24 -64 25 -47 Q4 -42 -21 -47 Z" fill="#8b5a3c" />
+                    <path d="M-19 -47 Q2 -42 23 -47" fill="none" stroke="#5e3a24" stroke-width="2" />
+                    <path d="M1 -64 Q3 -70 7 -69" fill="none" stroke="#4a3525" stroke-width="2.4" />
+                    <path d="M-10 -56 Q2 -59 13 -55" fill="none" stroke="#b07c59" stroke-width="1.4" opacity="0.65" />
+                  </g>
+
+                  <!-- 2. Christmas: Red Santa Hat with Cream Fur Trim & Pom-Pom -->
+                  <g id="outfit-hat-christmas" style="display: none;">
+                    <path d="M-21 -47 Q-8 -76 17 -68 Q27 -63 30 -54 Q18 -56 12 -52 Q2 -51 -21 -47 Z" fill="#ce3d3d" />
+                    <rect x="-24" y="-51" width="48" height="9" rx="4.5" fill="#fffaf0" />
+                    <circle cx="31" cy="-53" r="6" fill="#fffaf0" />
+                  </g>
+
+                  <!-- 3. Lunar New Year: Red & Gold Festive Melon Cap (瓜皮招福小帽) -->
+                  <g id="outfit-hat-newyear" style="display: none;">
+                    <path d="M-19 -46 Q-18 -68 0 -68 Q18 -68 19 -46 Z" fill="#c93232" />
+                    <path d="M-20 -48 Q0 -43 20 -48 L20 -43 Q0 -38 -20 -43 Z" fill="#f3ca61" />
+                    <path d="M-9 -47 Q-7 -65 0 -67 M9 -47 Q7 -65 0 -67" fill="none" stroke="#8f2121" stroke-width="1.3" opacity="0.6" />
+                    <circle cx="0" cy="-70" r="4" fill="#d93b3b" />
+                    <circle cx="0" cy="-56" r="4.2" fill="#f6d574" stroke-width="1.5" />
+                  </g>
+
+                  <!-- 4. Halloween: Starry Purple Wizard Pointed Hat -->
+                  <g id="outfit-hat-halloween" style="display: none;">
+                    <ellipse cx="0" cy="-46" rx="31" ry="6.5" fill="#5b4375" />
+                    <path d="M-18 -47 L-4 -83 Q0 -86 5 -80 L18 -47 Q0 -43 -18 -47 Z" fill="#6a4f86" />
+                    <path d="M-17 -50 Q0 -46 17 -50 L16 -45 Q0 -41 -16 -45 Z" fill="#eb923f" />
+                    <rect x="-4" y="-50.5" width="8" height="6" rx="1.2" fill="#f7da74" stroke-width="1.4" />
+                    <circle cx="-5" cy="-64" r="1.8" fill="#f9e286" stroke="none" />
+                    <circle cx="5" cy="-58" r="1.5" fill="#f9e286" stroke="none" />
+                  </g>
+
+                  <!-- 5. Birthday Party: Pastel Striped Party Cone Hat -->
+                  <g id="outfit-hat-birthday" style="display: none;">
+                    <path d="M-16 -46 L0 -80 L16 -46 Q0 -42 -16 -46 Z" fill="#f9df86" />
+                    <path d="M-11 -56 L8 -62 M-7 -66 L6 -69" stroke="#f29aa8" stroke-width="3.6" />
+                    <path d="M-14 -48 Q-8 -44 -2 -47 Q4 -44 10 -47 Q13 -45 15 -47" fill="none" stroke="#85c4b1" stroke-width="2.6" />
+                    <circle cx="0" cy="-82" r="5.5" fill="#fffaf0" />
+                    <circle cx="-1" cy="-83" r="1.4" fill="#f29aa8" stroke="none" />
+                    <circle cx="2" cy="-81" r="1.2" fill="#85c4b1" stroke="none" />
+                  </g>
+
+                  <!-- 6. Spring Blossom: Woven Straw Hat + Sakura Flower -->
+                  <g id="outfit-hat-spring" style="display: none;">
+                    <ellipse cx="0" cy="-46" rx="32" ry="6.5" fill="#e6c385" />
+                    <path d="M-19 -47 Q-18 -64 0 -64 Q18 -64 19 -47 Q0 -44 -19 -47 Z" fill="#edd09a" />
+                    <path d="M-18 -50 Q0 -46 18 -50 L18 -46 Q0 -42 -18 -46 Z" fill="#f3b6c2" />
+                    <!-- Sakura Blossom on Left Brim -->
+                    <g transform="translate(-14, -50)" stroke-width="1.2">
+                      <path d="M4 2 Q10 -2 12 3 Q7 6 4 2 Z" fill="#88a87c" />
+                      <circle cx="0" cy="-3.5" r="2.8" fill="#fff5f7" />
+                      <circle cx="3.2" cy="-1" r="2.8" fill="#fff5f7" />
+                      <circle cx="2" cy="2.8" r="2.8" fill="#fff5f7" />
+                      <circle cx="-2" cy="2.8" r="2.8" fill="#fff5f7" />
+                      <circle cx="-3.2" cy="-1" r="2.8" fill="#fff5f7" />
+                      <circle cx="0" cy="0" r="1.8" fill="#f3c85c" stroke="none" />
+                    </g>
+                  </g>
+
+                  <!-- 7. Pajama Night: Sky-Blue Striped Sleeping Cap -->
+                  <g id="outfit-hat-pajama" style="display: none;">
+                    <path d="M-20 -46 Q-12 -72 13 -68 Q27 -65 31 -52 Q21 -54 14 -49 Q0 -44 -20 -46 Z" fill="#9cc2e0" />
+                    <path d="M-11 -52 Q-2 -63 9 -62 M-1 -49 Q11 -59 22 -57" fill="none" stroke="#fffdf7" stroke-width="2.4" />
+                    <rect x="-22" y="-50" width="42" height="7.5" rx="3.8" fill="#fffdf7" />
+                    <circle cx="31" cy="-50" r="5.5" fill="#fffdf7" />
+                    <!-- Tiny Yellow Star on Cap -->
+                    <circle cx="2" cy="-59" r="2.3" fill="#f7da74" stroke="none" />
+                  </g>
                 </g>
               </g>
             </g>
@@ -2727,7 +2996,7 @@
             </div>
 
             <div class="cd-note-hint">
-              關閉視窗後音樂仍會在背景繼續播放；若本機離線開啟遇串流限制或 Apple Music 30 秒試聽，可點「在原站／App 開啟」完整收聽。
+              拉動牆上播放器下方的白色拉繩即可一鍵開關音樂；關閉視窗後音樂仍會在背景繼續播放。若遇 Apple Music 30 秒試聽限制，可點「在原站／App 開啟」完整收聽。
             </div>
           </div>
 
@@ -2766,6 +3035,21 @@
         </div>
       </div>
     </div>
+
+    <!-- Modal 5: Teddy Bear Holiday & Seasonal Wardrobe Closet -->
+    <div class="modal-backdrop" id="wardrobe-modal" role="dialog" aria-modal="true" aria-labelledby="wardrobe-modal-title">
+      <div class="modal-card wardrobe-card">
+        <div class="cal-header">
+          <div class="cal-title" id="wardrobe-modal-title">🧺 泰迪熊的節日衣帽籃</div>
+          <button type="button" class="cal-close-btn" id="btn-wardrobe-close" aria-label="關閉衣帽籃">✕</button>
+        </div>
+        <div class="wardrobe-subtitle">
+          <span>點選一套衣服，幫泰迪熊換上今日陪讀造型</span>
+          <span class="wardrobe-current" id="wardrobe-current-label">目前穿著：原味泰迪熊</span>
+        </div>
+        <div class="wardrobe-grid" id="wardrobe-grid"></div>
+      </div>
+    </div>
   </main>
 
   <script>
@@ -2780,7 +3064,9 @@
         WATER: "teddy_study_water_v1",
         EXAMS: "teddy_study_exams_v1",
         FORTUNES: "teddy_study_fortunes_v1",
-        PLAYLISTS: "teddy_study_playlists_v1"
+        PLAYLISTS: "teddy_study_playlists_v1",
+        LAST_PLAYLIST: "teddy_study_last_playlist_v1",
+        OUTFIT: "teddy_study_outfit_v1"
       };
 
       function safeGet(key, fallback) {
@@ -2868,7 +3154,11 @@
         // MUJI Wall CD Player State (YouTube & Apple Music links)
         playlists: [],
         activePlaylistId: null,
-        cdSpinning: false
+        lastPlaylistId: null,
+        cdSpinning: false,
+
+        // Teddy Bear Wardrobe Outfit State
+        outfit: "none"
       };
 
       /* ============================================================
@@ -2937,6 +3227,8 @@
         easterCalendar: document.getElementById("easter-calendar"),
         easterBlackboard: document.getElementById("easter-blackboard"),
         easterOmikuji: document.getElementById("easter-omikuji"),
+        easterBasket: document.getElementById("easter-basket"),
+        basketInner: document.getElementById("basket-inner"),
 
         // Desk Calendar & Blackboard Dynamic Texts
         deskCalMonth: document.getElementById("desk-cal-month"),
@@ -2979,7 +3271,8 @@
         omikujiHistoryList: document.getElementById("omikuji-history-list"),
 
         // MUJI Wall-Mounted CD Player & Modal
-        easterCdPlayer: document.getElementById("easter-cd-player"),
+        cdBodyHit: document.getElementById("cd-body-hit"),
+        cdCordHit: document.getElementById("cd-cord-hit"),
         cdCord: document.getElementById("cd-cord"),
         cdLed: document.getElementById("cd-led"),
         cdModal: document.getElementById("cd-modal"),
@@ -2994,7 +3287,13 @@
         cdTitleInput: document.getElementById("cd-title-input"),
         cdError: document.getElementById("cd-error"),
         cdListCount: document.getElementById("cd-list-count"),
-        cdList: document.getElementById("cd-list")
+        cdList: document.getElementById("cd-list"),
+
+        // Teddy Bear Holiday Wardrobe Modal
+        wardrobeModal: document.getElementById("wardrobe-modal"),
+        btnWardrobeClose: document.getElementById("btn-wardrobe-close"),
+        wardrobeCurrentLabel: document.getElementById("wardrobe-current-label"),
+        wardrobeGrid: document.getElementById("wardrobe-grid")
       };
 
       /* ============================================================
@@ -3035,9 +3334,10 @@
           state.exams = [];
         }
 
-        // Load today's drawn omikuji fortunes & saved CD playlists
+        // Load today's drawn omikuji fortunes, saved CD playlists & Teddy's outfit
         loadTodayFortunes();
         loadPlaylists();
+        loadSavedOutfit();
 
         syncUsernameUI();
         syncWaterUI();
@@ -4225,11 +4525,14 @@
           drawAndShowFortune(true);
         });
 
-        // Interactive MUJI Wall-Mounted CD Player
-        els.easterCdPlayer.addEventListener("click", (e) => {
+        // Interactive MUJI Wall-Mounted CD Player (Split Chassis vs. Pull-Cord Power Switch)
+        els.cdBodyHit.addEventListener("click", (e) => {
           e.stopPropagation();
-          triggerSvgAnim(els.cdCord, "cd-cord-pull");
           openCdModal();
+        });
+        els.cdCordHit.addEventListener("click", (e) => {
+          e.stopPropagation();
+          handleCdCordPull();
         });
         els.btnCdClose.addEventListener("click", closeCdModal);
         els.cdModal.addEventListener("click", (e) => {
@@ -4238,8 +4541,18 @@
         els.btnCdSpinToggle.addEventListener("click", () => {
           setCdSpinning(!state.cdSpinning);
         });
-        els.btnCdStop.addEventListener("click", stopCdPlayback);
+        els.btnCdStop.addEventListener("click", () => stopCdPlayback(false));
         els.cdForm.addEventListener("submit", handleAddPlaylistSubmit);
+
+        // Interactive Bookshelf Shelf 4 Wicker Basket -> Teddy Wardrobe Closet
+        els.easterBasket.addEventListener("click", (e) => {
+          e.stopPropagation();
+          handleBasketClick();
+        });
+        els.btnWardrobeClose.addEventListener("click", closeWardrobeModal);
+        els.wardrobeModal.addEventListener("click", (e) => {
+          if (e.target === els.wardrobeModal) closeWardrobeModal();
+        });
 
         // Keyboard Accessibility for Interactive SVG Items
         [
@@ -4251,7 +4564,9 @@
           els.easterCalendar,
           els.easterBlackboard,
           els.easterOmikuji,
-          els.easterCdPlayer
+          els.easterBasket,
+          els.cdBodyHit,
+          els.cdCordHit
         ].forEach((node) => {
           node.addEventListener("keydown", (e) => {
             if (e.key === "Enter" || e.key === " ") {
@@ -4267,6 +4582,7 @@
             if (els.calModal.classList.contains("open")) closeCalendarModal();
             if (els.omikujiModal.classList.contains("open")) closeOmikujiModal();
             if (els.cdModal.classList.contains("open")) closeCdModal();
+            if (els.wardrobeModal.classList.contains("open")) closeWardrobeModal();
             if (
               els.nameModal.classList.contains("open") &&
               els.btnNameCancel.style.display !== "none"
@@ -4387,6 +4703,12 @@
         } catch (_) {
           state.playlists = [];
         }
+        const savedLastId = safeGet(STORAGE_KEYS.LAST_PLAYLIST, "");
+        if (savedLastId && state.playlists.some((p) => p.id === savedLastId)) {
+          state.lastPlaylistId = savedLastId;
+        } else {
+          state.lastPlaylistId = state.playlists.length > 0 ? state.playlists[0].id : null;
+        }
         renderPlaylists();
       }
 
@@ -4402,27 +4724,42 @@
         els.btnCdSpinToggle.textContent = state.cdSpinning ? "⏸ 暫停旋轉" : "▶ 旋轉光碟";
       }
 
-      function loadPlaylistIntoPlayer(item) {
+      function loadPlaylistIntoPlayer(item, fromCord) {
         if (!item) return;
         state.activePlaylistId = item.id;
+        state.lastPlaylistId = item.id;
+        safeSet(STORAGE_KEYS.LAST_PLAYLIST, item.id);
+
         els.cdEmbedEmpty.style.display = "none";
         els.cdIframe.style.display = "block";
         els.cdIframe.style.height = item.platform === "Apple Music" ? "230px" : "205px";
-        els.cdIframe.src = item.embedUrl;
+
+        let targetSrc = item.embedUrl;
+        if (fromCord && item.platform === "YouTube" && !targetSrc.includes("autoplay=1")) {
+          targetSrc += (targetSrc.includes("?") ? "&" : "?") + "autoplay=1";
+        }
+        els.cdIframe.src = targetSrc;
 
         els.btnCdOpenExternal.href = item.openUrl;
         els.btnCdOpenExternal.classList.remove("disabled");
 
         setCdSpinning(true);
         renderPlaylists();
-        spawnParticles(1208, 132, ["♪", "✨"]);
-        showSpeech(
-          "幫 " + state.username + " 放進「" + item.title + "」光碟囉，按下播放一起沉浸讀書吧 💿",
-          4200
-        );
+        spawnParticles(1208, 132, ["♪", "♫", "✨"]);
+        if (fromCord) {
+          showSpeech(
+            "喀噠！拉下開關，為 " + state.username + " 播放「" + item.title + "」囉 💿",
+            4200
+          );
+        } else {
+          showSpeech(
+            "幫 " + state.username + " 放進「" + item.title + "」光碟囉，按下播放一起沉浸讀書吧 💿",
+            4200
+          );
+        }
       }
 
-      function stopCdPlayback() {
+      function stopCdPlayback(fromCord) {
         state.activePlaylistId = null;
         els.cdIframe.src = "about:blank";
         els.cdIframe.style.display = "none";
@@ -4431,7 +4768,33 @@
         els.btnCdOpenExternal.classList.add("disabled");
         setCdSpinning(false);
         renderPlaylists();
-        showSpeech("已經取出光碟，恢復安靜純粹的小書房囉 🌿", 3200);
+        if (fromCord) {
+          showSpeech("喀噠！拉一下拉繩關閉播放器，恢復安靜純粹的小書房囉 🌿", 3400);
+        } else {
+          showSpeech("已經取出光碟，恢復安靜純粹的小書房囉 🌿", 3200);
+        }
+      }
+
+      function handleCdCordPull() {
+        triggerSvgAnim(els.cdCord, "cd-cord-pull");
+        if (state.cdSpinning || state.activePlaylistId) {
+          stopCdPlayback(true);
+          return;
+        }
+        if (state.playlists.length > 0) {
+          const target =
+            state.playlists.find((p) => p.id === state.lastPlaylistId) || state.playlists[0];
+          loadPlaylistIntoPlayer(target, true);
+        } else {
+          openCdModal();
+          showSpeech(
+            "喀噠！拉繩開啟囉～先貼上 YouTube 或 Apple Music 歌單放入第一張光碟吧 💿",
+            4200
+          );
+          setTimeout(() => {
+            els.cdUrlInput.focus();
+          }, 120);
+        }
       }
 
       function renderPlaylists() {
@@ -4519,6 +4882,151 @@
 
       function closeCdModal() {
         els.cdModal.classList.remove("open");
+      }
+
+      /* ============================================================
+         12C. TEDDY BEAR HOLIDAY & SEASONAL WARDROBE (BOOKSHELF BASKET)
+         ============================================================ */
+      const TEDDY_OUTFITS = [
+        {
+          id: "none",
+          icon: "🧸",
+          name: "原味泰迪熊",
+          desc: "經典縫線原樣",
+          speech: (u) => "換回最輕鬆自在的原味毛毛，繼續安靜陪 " + u + " 讀書囉 🧸"
+        },
+        {
+          id: "autumn",
+          icon: "🍂",
+          name: "秋冬學院風",
+          desc: "毛呢貝雷帽＋格紋圍巾",
+          speech: (u) => "戴上毛呢貝雷帽和格紋圍巾，今天跟 " + u + " 走文青學院風喔 🍂"
+        },
+        {
+          id: "christmas",
+          icon: "🎄",
+          name: "聖誕節造型",
+          desc: "毛球聖誕帽＋紅綠小圍巾",
+          speech: (u) => "叮叮噹～換上聖誕帽和小圍巾，願 " + u + " 的願望跟考運都成真 🎄"
+        },
+        {
+          id: "newyear",
+          icon: "🧧",
+          name: "農曆新年造型",
+          desc: "紅金瓜皮帽＋盤扣小紅袍",
+          speech: (u) => "換上喜氣招福小紅袍！祝 " + u + " 新的一年平安順心、金榜題名 🧧"
+        },
+        {
+          id: "halloween",
+          icon: "🎃",
+          name: "萬聖節造型",
+          desc: "星辰巫師帽＋南瓜小斗篷",
+          speech: (u) => "施一個專注小魔法！把 " + u + " 討厭的難題通通變簡單喔 🎃"
+        },
+        {
+          id: "birthday",
+          icon: "🎂",
+          name: "生日派對造型",
+          desc: "粉彩派對帽＋奶油蝴蝶結",
+          speech: (u) => "換上派對尖帽和蝴蝶結！每天認真生活的 " + u + " 都值得慶祝 🎂"
+        },
+        {
+          id: "spring",
+          icon: "🌸",
+          name: "春日賞花造型",
+          desc: "田園小草帽＋櫻花領巾",
+          speech: (u) => "戴上櫻花草帽，感覺書房裡都吹進溫柔的春風了呢 " + u + " 🌸"
+        },
+        {
+          id: "pajama",
+          icon: "🌙",
+          name: "晚安睡衣造型",
+          desc: "星月小睡帽＋雲朵小領結",
+          speech: (u) => "換上軟綿綿的小睡帽，夜間讀書累了記得早點休息喔 " + u + " 🌙"
+        }
+      ];
+
+      const OUTFIT_IDS = TEDDY_OUTFITS.map((o) => o.id).filter((id) => id !== "none");
+
+      function loadSavedOutfit() {
+        const saved = safeGet(STORAGE_KEYS.OUTFIT, "none");
+        const valid = TEDDY_OUTFITS.some((o) => o.id === saved) ? saved : "none";
+        applyTeddyOutfit(valid, false);
+      }
+
+      function applyTeddyOutfit(outfitId, announce) {
+        const meta = TEDDY_OUTFITS.find((o) => o.id === outfitId) || TEDDY_OUTFITS[0];
+        state.outfit = meta.id;
+        safeSet(STORAGE_KEYS.OUTFIT, meta.id);
+
+        OUTFIT_IDS.forEach((id) => {
+          const bodyEl = document.getElementById("outfit-body-" + id);
+          const hatEl = document.getElementById("outfit-hat-" + id);
+          const show = id === meta.id;
+          if (bodyEl) bodyEl.style.display = show ? "" : "none";
+          if (hatEl) hatEl.style.display = show ? "" : "none";
+        });
+
+        els.wardrobeCurrentLabel.textContent = "目前穿著：" + meta.icon + " " + meta.name;
+        renderWardrobeGrid();
+
+        if (announce) {
+          spawnParticles(state.teddyX, state.teddyY - 42, [meta.icon, "✨", "💛"]);
+          showSpeech(meta.speech(state.username), 4200);
+        }
+      }
+
+      function renderWardrobeGrid() {
+        els.wardrobeGrid.innerHTML = "";
+        TEDDY_OUTFITS.forEach((item) => {
+          const isActive = state.outfit === item.id;
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "outfit-tile" + (isActive ? " active" : "");
+          btn.setAttribute("aria-pressed", isActive ? "true" : "false");
+
+          const iconEl = document.createElement("div");
+          iconEl.className = "outfit-icon";
+          iconEl.textContent = item.icon;
+
+          const nameEl = document.createElement("div");
+          nameEl.className = "outfit-name";
+          nameEl.textContent = item.name;
+
+          const descEl = document.createElement("div");
+          descEl.className = "outfit-desc";
+          descEl.textContent = item.desc;
+
+          const stateEl = document.createElement("div");
+          stateEl.className = "outfit-state";
+          stateEl.textContent = isActive ? "✓ 穿著中" : "";
+
+          btn.appendChild(iconEl);
+          btn.appendChild(nameEl);
+          btn.appendChild(descEl);
+          btn.appendChild(stateEl);
+
+          btn.addEventListener("click", () => {
+            applyTeddyOutfit(item.id, true);
+          });
+
+          els.wardrobeGrid.appendChild(btn);
+        });
+      }
+
+      function handleBasketClick() {
+        triggerSvgAnim(els.basketInner, "basket-wiggle");
+        spawnParticles(120, 558, ["🧣", "🎩", "✨"]);
+        openWardrobeModal();
+      }
+
+      function openWardrobeModal() {
+        renderWardrobeGrid();
+        els.wardrobeModal.classList.add("open");
+      }
+
+      function closeWardrobeModal() {
+        els.wardrobeModal.classList.remove("open");
       }
 
       /* ============================================================
