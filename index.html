@@ -1270,6 +1270,225 @@
       color: #4f734c;
     }
 
+    /* MUJI Wall-Mounted CD Player Animations (Visual-only unless user plays embed) */
+    #cd-disc {
+      transform-origin: 0px 0px;
+    }
+    .cd-spinning #cd-disc {
+      animation: cdDiscSpin 5.5s linear infinite;
+    }
+    @keyframes cdDiscSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .cd-cord-pull {
+      animation: cordPullAnim 0.42s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    @keyframes cordPullAnim {
+      0%, 100% { transform: translateY(0); }
+      40% { transform: translateY(9px); }
+    }
+    #cd-notes {
+      opacity: 0;
+      transition: opacity 380ms ease;
+    }
+    .cd-spinning #cd-notes {
+      opacity: 1;
+    }
+    .cd-note-1 {
+      animation: noteDrift 3.2s ease-in-out infinite;
+    }
+    .cd-note-2 {
+      animation: noteDrift 3.2s ease-in-out 1.5s infinite;
+    }
+    @keyframes noteDrift {
+      0% { opacity: 0; transform: translate(0, 6px) scale(0.8); }
+      30% { opacity: 0.9; }
+      100% { opacity: 0; transform: translate(-8px, -22px) scale(1.08); }
+    }
+
+    /* MUJI CD Player Modal */
+    .cd-card {
+      width: min(760px, 95%);
+      padding: clamp(14px, 2vw, 22px);
+    }
+    .cd-body {
+      display: grid;
+      grid-template-columns: 1.2fr 0.95fr;
+      gap: 16px;
+      align-items: start;
+    }
+    @media (max-width: 680px) {
+      .cd-body {
+        grid-template-columns: 1fr;
+      }
+    }
+    .cd-player-pane {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .cd-embed-box {
+      width: 100%;
+      min-height: 205px;
+      background: #f8f5ee;
+      border: 2.2px solid var(--ink);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+    .cd-embed-box iframe {
+      width: 100%;
+      height: 210px;
+      border: 0;
+      display: block;
+      background: #f8f5ee;
+    }
+    .cd-embed-empty {
+      padding: 20px 16px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      color: var(--ink-soft);
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.55;
+    }
+    .cd-controls-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .cd-ctrl-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .cd-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: #f4e6cf;
+      color: var(--ink);
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      padding: 6px 13px;
+      font-size: 12.5px;
+      font-weight: 800;
+      font-family: inherit;
+      cursor: pointer;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background-color 140ms ease, transform 120ms ease;
+    }
+    .cd-btn:hover {
+      background: #fae9ce;
+      transform: translateY(-1px);
+    }
+    .cd-btn.primary {
+      background: var(--sage);
+      color: #fffdf8;
+    }
+    .cd-btn.primary:hover {
+      background: #779473;
+    }
+    .cd-btn.disabled {
+      opacity: 0.45;
+      pointer-events: none;
+    }
+    .cd-note-hint {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--ink-soft);
+      line-height: 1.48;
+    }
+
+    .cd-playlist-pane {
+      background: rgba(246, 234, 212, 0.72);
+      border: 2px solid rgba(74, 53, 37, 0.22);
+      border-radius: 14px;
+      padding: 12px 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .cd-form {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .cd-form .storybook-input {
+      text-align: left;
+      font-size: 13px;
+      padding: 7px 10px;
+      border-radius: 10px;
+    }
+    .cd-form-row {
+      display: flex;
+      gap: 6px;
+    }
+    .cd-error {
+      font-size: 12px;
+      font-weight: 700;
+      color: #b8422b;
+      min-height: 16px;
+    }
+    .cd-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-height: 175px;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+    .cd-list-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: #fffdf8;
+      border: 1.6px solid rgba(74, 53, 37, 0.28);
+      border-radius: 11px;
+      padding: 7px 10px;
+      transition: background-color 140ms ease, border-color 140ms ease;
+    }
+    .cd-list-item.active {
+      background: #f0f6ee;
+      border-color: var(--sage-dark);
+    }
+    .cd-item-play {
+      flex: 1;
+      min-width: 0;
+      background: transparent;
+      border: none;
+      padding: 0;
+      text-align: left;
+      font-family: inherit;
+      cursor: pointer;
+    }
+    .cd-item-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .cd-item-platform {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ink-soft);
+      margin-top: 1px;
+    }
+
     /* Reduced Motion Safety */
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
@@ -1831,7 +2050,7 @@
       </g>
 
       <!-- ================= 5. UPPER RIGHT WALL: OTTER BLACKBOARD COUNTDOWN ================= -->
-      <g id="easter-blackboard" class="clickable" transform="translate(848, 86)" role="button" tabindex="0" aria-label="水獺木框黑板考試倒數牌，點擊開啟月曆" filter="url(#soft-shadow)">
+      <g id="easter-blackboard" class="clickable" transform="translate(816, 86)" role="button" tabindex="0" aria-label="水獺木框黑板考試倒數牌，點擊開啟月曆" filter="url(#soft-shadow)">
         <!-- Hanging Cord & Wooden Peg -->
         <path d="M90 12 L162 -16 L234 12" fill="none" stroke="#6e4b30" stroke-width="2.5" stroke-linecap="round" />
         <circle cx="162" cy="-16" r="5" fill="#9d683f" stroke="#4a3525" stroke-width="2.2" />
@@ -1879,6 +2098,60 @@
         <rect x="52" y="182" width="26" height="6" rx="2" fill="#fffdf7" stroke="#4a3525" stroke-width="1.4" />
         <rect x="86" y="183" width="22" height="5" rx="2" fill="#f6d884" stroke="#4a3525" stroke-width="1.4" />
         <rect x="234" y="177" width="34" height="11" rx="3" fill="#c78b56" stroke="#4a3525" stroke-width="1.6" />
+      </g>
+
+      <!-- ================= 5B. MUJI-STYLE WALL-MOUNTED CD PLAYER (NEXT TO BLACKBOARD) ================= -->
+      <g id="easter-cd-player" class="clickable" transform="translate(1208, 180)" role="button" tabindex="0" aria-label="無印良品風格壁掛式 CD 播放器，點擊開啟 YouTube 或 Apple Music 歌單" filter="url(#soft-shadow)">
+        <!-- Generous Hit Box Covering Player & Pull Cord -->
+        <rect x="-48" y="-48" width="96" height="196" fill="transparent" />
+
+        <!-- Iconic MUJI Pull-Down Power Cord -->
+        <g id="cd-cord">
+          <line x1="0" y1="42" x2="0" y2="136" stroke="#4a3525" stroke-width="4.4" stroke-linecap="round" />
+          <line x1="0" y1="42" x2="0" y2="136" stroke="#f5f1e8" stroke-width="2.2" stroke-linecap="round" />
+          <!-- Cord Switch / Pull Grip -->
+          <rect x="-4.5" y="132" width="9" height="14" rx="4" fill="#f5f1e8" stroke="#4a3525" stroke-width="2" />
+        </g>
+
+        <!-- Square Matte Warm-White MUJI Chassis -->
+        <rect x="-42" y="-42" width="84" height="84" rx="7" fill="#f7f3ea" stroke="#4a3525" stroke-width="2.6" />
+        <!-- Subtle Top Edge Bevel & Bottom Depth -->
+        <path d="M-38 -39 L38 -39" stroke="#ffffff" stroke-width="2" stroke-linecap="round" opacity="0.8" />
+        <rect x="-39" y="36" width="78" height="4" rx="2" fill="#dfd8cb" />
+
+        <!-- Minimal MUJI Speaker Micro-Perforation Corners -->
+        <g fill="#a69c8e" opacity="0.65">
+          <circle cx="-33" cy="-33" r="1.2" /><circle cx="-28" cy="-33" r="1.2" /><circle cx="-33" cy="-28" r="1.2" />
+          <circle cx="33" cy="-33" r="1.2" /><circle cx="28" cy="-33" r="1.2" /><circle cx="33" cy="-28" r="1.2" />
+          <circle cx="-33" cy="33" r="1.2" /><circle cx="-28" cy="33" r="1.2" /><circle cx="-33" cy="28" r="1.2" />
+        </g>
+
+        <!-- Recessed Circular Disc Tray -->
+        <circle cx="0" cy="0" r="31" fill="#e6e0d4" stroke="#4a3525" stroke-width="1.6" />
+
+        <!-- Spinning Pearlescent CD Disc -->
+        <g id="cd-disc">
+          <circle cx="0" cy="0" r="28" fill="#f4f1ea" stroke="#4a3525" stroke-width="1.8" />
+          <!-- Soft Iridescent Pastel Sheen Arcs -->
+          <path d="M-19 -14 A24 24 0 0 1 11 -21 L4 -8 A10 10 0 0 0 -8 -5 Z" fill="#d9e7ec" opacity="0.85" />
+          <path d="M19 14 A24 24 0 0 1 -11 21 L-4 8 A10 10 0 0 0 8 5 Z" fill="#efdce0" opacity="0.82" />
+          <path d="M18 -14 A23 23 0 0 1 22 7 L9 3 A10 10 0 0 0 7 -6 Z" fill="#f5ecc8" opacity="0.78" />
+          <!-- Minimalist Printed Track Arc (makes spin clearly visible) -->
+          <path d="M-16 8 A18 18 0 0 1 -10 -15" fill="none" stroke="#8a7c6d" stroke-width="1.5" stroke-linecap="round" opacity="0.7" />
+          <circle cx="14" cy="-9" r="1.8" fill="#b86b52" opacity="0.75" />
+          <!-- Center Transparent Ring & Spindle Hub -->
+          <circle cx="0" cy="0" r="9" fill="#e9e3d7" stroke="#4a3525" stroke-width="1.4" />
+          <circle cx="0" cy="0" r="4.5" fill="#7d6e5f" stroke="#4a3525" stroke-width="1.5" />
+        </g>
+
+        <!-- Tiny Status LED Dot -->
+        <circle id="cd-led" cx="31" cy="31" r="2.6" fill="#b9b0a2" stroke="#4a3525" stroke-width="1.1" />
+
+        <!-- Subtle Floating Musical Notes (Visible Only When CD Spins) -->
+        <g id="cd-notes" fill="#6d5642" font-weight="800">
+          <text class="cd-note-1" x="-28" y="-48" font-size="14">♪</text>
+          <text class="cd-note-2" x="14" y="-52" font-size="16">♫</text>
+        </g>
       </g>
 
       <!-- ================= 6. CENTER FLOOR: SAGE-GREEN BRAIDED ROUND RUG ================= -->
@@ -2403,6 +2676,96 @@
         </div>
       </div>
     </div>
+
+    <!-- ============================================================
+         MODAL 4: MUJI WALL-MOUNTED CD PLAYER (YOUTUBE & APPLE MUSIC)
+         ============================================================ -->
+    <div class="modal-backdrop" id="cd-modal" role="dialog" aria-modal="true" aria-labelledby="cd-modal-title">
+      <div class="modal-card cd-card">
+        <div class="cal-header">
+          <div class="cal-title-wrap">
+            <svg width="34" height="34" viewBox="-26 -26 52 52" aria-hidden="true">
+              <rect x="-22" y="-22" width="44" height="44" rx="5" fill="#f7f3ea" stroke="#4a3525" stroke-width="2.4" />
+              <circle cx="0" cy="0" r="15" fill="#f1ece3" stroke="#4a3525" stroke-width="1.8" />
+              <circle cx="0" cy="0" r="4.5" fill="#7d6e5f" stroke="#4a3525" stroke-width="1.5" />
+            </svg>
+            <h2 id="cd-modal-title">壁掛式 CD 播放器・YouTube / Apple Music</h2>
+          </div>
+          <button type="button" class="cal-close" id="btn-cd-close" aria-label="關閉 CD 播放器（背景音樂會繼續播放）">✕</button>
+        </div>
+
+        <div class="cd-body">
+          <!-- Left: Embedded YouTube / Apple Music Player -->
+          <div class="cd-player-pane">
+            <div class="cd-embed-box" id="cd-embed-box">
+              <div class="cd-embed-empty" id="cd-embed-empty">
+                <span style="font-size: 28px;">💿</span>
+                <span>尚未放入光碟～<br />在右側貼上 YouTube 或 Apple Music 連結即可開始播放</span>
+              </div>
+              <iframe
+                id="cd-iframe"
+                title="CD 播放器內嵌音樂"
+                style="display: none;"
+                allow="autoplay *; encrypted-media *; fullscreen *; clipboard-write"
+                sandbox="allow-forms allow-popups allow-same-origin allow-scripts allow-storage-access-by-user-activation allow-top-navigation-by-user-activation"
+                referrerpolicy="strict-origin-when-cross-origin"
+              ></iframe>
+            </div>
+
+            <div class="cd-controls-row">
+              <div class="cd-ctrl-group">
+                <button type="button" class="cd-btn primary" id="btn-cd-spin-toggle">▶ 旋轉光碟</button>
+                <button type="button" class="cd-btn" id="btn-cd-stop">⏹ 停止並取出</button>
+              </div>
+              <a
+                id="btn-cd-open-external"
+                class="cd-btn disabled"
+                href="#"
+                target="_blank"
+                rel="noopener noreferrer"
+              >在原站／App 開啟 ↗</a>
+            </div>
+
+            <div class="cd-note-hint">
+              關閉視窗後音樂仍會在背景繼續播放；若本機離線開啟遇串流限制或 Apple Music 30 秒試聽，可點「在原站／App 開啟」完整收聽。
+            </div>
+          </div>
+
+          <!-- Right: Saved Playlists -->
+          <div class="cd-playlist-pane">
+            <div class="omikuji-history-head">
+              <span class="omikuji-history-title">我的書房歌單</span>
+              <span class="omikuji-history-count" id="cd-list-count">0 張光碟</span>
+            </div>
+
+            <form class="cd-form" id="cd-form">
+              <input
+                type="url"
+                id="cd-url-input"
+                class="storybook-input"
+                placeholder="貼上 YouTube 或 Apple Music 連結..."
+                autocomplete="off"
+                required
+              />
+              <div class="cd-form-row">
+                <input
+                  type="text"
+                  id="cd-title-input"
+                  class="storybook-input"
+                  maxlength="24"
+                  placeholder="光碟名稱（選填，如：讀書鋼琴）"
+                  autocomplete="off"
+                />
+                <button type="submit" class="cal-add-btn">放入播放</button>
+              </div>
+              <div class="cd-error" id="cd-error" aria-live="polite"></div>
+            </form>
+
+            <div class="cd-list" id="cd-list"></div>
+          </div>
+        </div>
+      </div>
+    </div>
   </main>
 
   <script>
@@ -2416,7 +2779,8 @@
         USERNAME: "teddy_study_username_v1",
         WATER: "teddy_study_water_v1",
         EXAMS: "teddy_study_exams_v1",
-        FORTUNES: "teddy_study_fortunes_v1"
+        FORTUNES: "teddy_study_fortunes_v1",
+        PLAYLISTS: "teddy_study_playlists_v1"
       };
 
       function safeGet(key, fallback) {
@@ -2499,7 +2863,12 @@
         fortunesToday: [],
         activeFortuneId: null,
         lastFortuneMsgIdx: -1,
-        isDrawingFortune: false
+        isDrawingFortune: false,
+
+        // MUJI Wall CD Player State (YouTube & Apple Music links)
+        playlists: [],
+        activePlaylistId: null,
+        cdSpinning: false
       };
 
       /* ============================================================
@@ -2607,7 +2976,25 @@
         omikujiStamp: document.getElementById("omikuji-stamp"),
         omikujiGradeNote: document.getElementById("omikuji-grade-note"),
         omikujiHistoryCount: document.getElementById("omikuji-history-count"),
-        omikujiHistoryList: document.getElementById("omikuji-history-list")
+        omikujiHistoryList: document.getElementById("omikuji-history-list"),
+
+        // MUJI Wall-Mounted CD Player & Modal
+        easterCdPlayer: document.getElementById("easter-cd-player"),
+        cdCord: document.getElementById("cd-cord"),
+        cdLed: document.getElementById("cd-led"),
+        cdModal: document.getElementById("cd-modal"),
+        btnCdClose: document.getElementById("btn-cd-close"),
+        cdEmbedEmpty: document.getElementById("cd-embed-empty"),
+        cdIframe: document.getElementById("cd-iframe"),
+        btnCdSpinToggle: document.getElementById("btn-cd-spin-toggle"),
+        btnCdStop: document.getElementById("btn-cd-stop"),
+        btnCdOpenExternal: document.getElementById("btn-cd-open-external"),
+        cdForm: document.getElementById("cd-form"),
+        cdUrlInput: document.getElementById("cd-url-input"),
+        cdTitleInput: document.getElementById("cd-title-input"),
+        cdError: document.getElementById("cd-error"),
+        cdListCount: document.getElementById("cd-list-count"),
+        cdList: document.getElementById("cd-list")
       };
 
       /* ============================================================
@@ -2648,8 +3035,9 @@
           state.exams = [];
         }
 
-        // Load today's drawn omikuji fortunes
+        // Load today's drawn omikuji fortunes & saved CD playlists
         loadTodayFortunes();
+        loadPlaylists();
 
         syncUsernameUI();
         syncWaterUI();
@@ -3817,7 +4205,7 @@
           });
           els.examNameInput.value = "";
           saveExams();
-          spawnParticles(1010, 175, ["🦦", "✨", "🐚"]);
+          spawnParticles(978, 175, ["🦦", "✨", "🐚"]);
           showSpeech(
             "已經把「" + title + "」記在黑板上了，我跟水獺會一起陪 " + state.username + " 倒數加油！",
             4400
@@ -3837,6 +4225,22 @@
           drawAndShowFortune(true);
         });
 
+        // Interactive MUJI Wall-Mounted CD Player
+        els.easterCdPlayer.addEventListener("click", (e) => {
+          e.stopPropagation();
+          triggerSvgAnim(els.cdCord, "cd-cord-pull");
+          openCdModal();
+        });
+        els.btnCdClose.addEventListener("click", closeCdModal);
+        els.cdModal.addEventListener("click", (e) => {
+          if (e.target === els.cdModal) closeCdModal();
+        });
+        els.btnCdSpinToggle.addEventListener("click", () => {
+          setCdSpinning(!state.cdSpinning);
+        });
+        els.btnCdStop.addEventListener("click", stopCdPlayback);
+        els.cdForm.addEventListener("submit", handleAddPlaylistSubmit);
+
         // Keyboard Accessibility for Interactive SVG Items
         [
           els.teddyBear,
@@ -3846,7 +4250,8 @@
           els.easterOtterCup,
           els.easterCalendar,
           els.easterBlackboard,
-          els.easterOmikuji
+          els.easterOmikuji,
+          els.easterCdPlayer
         ].forEach((node) => {
           node.addEventListener("keydown", (e) => {
             if (e.key === "Enter" || e.key === " ") {
@@ -3861,6 +4266,7 @@
           if (e.key === "Escape") {
             if (els.calModal.classList.contains("open")) closeCalendarModal();
             if (els.omikujiModal.classList.contains("open")) closeOmikujiModal();
+            if (els.cdModal.classList.contains("open")) closeCdModal();
             if (
               els.nameModal.classList.contains("open") &&
               els.btnNameCancel.style.display !== "none"
@@ -3869,6 +4275,250 @@
             }
           }
         });
+      }
+
+      /* ============================================================
+         12A. MUJI WALL-MOUNTED CD PLAYER (YOUTUBE & APPLE MUSIC)
+         ============================================================ */
+      function parseMusicUrl(rawInput) {
+        const trimmed = (rawInput || "").trim();
+        if (!trimmed) return null;
+
+        let parsed;
+        try {
+          parsed = new URL(trimmed);
+        } catch (_) {
+          return null;
+        }
+        if (parsed.protocol !== "https:" && parsed.protocol !== "http:") return null;
+
+        const host = parsed.hostname.toLowerCase();
+        const idPattern = /^[A-Za-z0-9_-]{6,64}$/;
+
+        // YouTube / YouTube Music
+        if (
+          host === "youtube.com" ||
+          host === "www.youtube.com" ||
+          host === "m.youtube.com" ||
+          host === "music.youtube.com" ||
+          host === "youtu.be"
+        ) {
+          let videoId = "";
+          let listId = parsed.searchParams.get("list") || "";
+
+          if (host === "youtu.be") {
+            videoId = parsed.pathname.replace(/^\/+/, "").split("/")[0] || "";
+          } else if (parsed.pathname.startsWith("/watch")) {
+            videoId = parsed.searchParams.get("v") || "";
+          } else if (
+            parsed.pathname.startsWith("/embed/") ||
+            parsed.pathname.startsWith("/live/") ||
+            parsed.pathname.startsWith("/shorts/")
+          ) {
+            videoId = parsed.pathname.split("/")[2] || "";
+          }
+
+          if (videoId && !idPattern.test(videoId)) videoId = "";
+          if (listId && !idPattern.test(listId)) listId = "";
+
+          if (!videoId && !listId) return null;
+
+          let embedUrl = "";
+          let openUrl = "";
+          if (videoId && listId) {
+            embedUrl =
+              "https://www.youtube.com/embed/" +
+              encodeURIComponent(videoId) +
+              "?list=" +
+              encodeURIComponent(listId) +
+              "&rel=0";
+            openUrl =
+              "https://www.youtube.com/watch?v=" +
+              encodeURIComponent(videoId) +
+              "&list=" +
+              encodeURIComponent(listId);
+          } else if (listId) {
+            embedUrl =
+              "https://www.youtube.com/embed/videoseries?list=" +
+              encodeURIComponent(listId) +
+              "&rel=0";
+            openUrl =
+              "https://www.youtube.com/playlist?list=" + encodeURIComponent(listId);
+          } else {
+            embedUrl =
+              "https://www.youtube.com/embed/" + encodeURIComponent(videoId) + "?rel=0";
+            openUrl = "https://www.youtube.com/watch?v=" + encodeURIComponent(videoId);
+          }
+
+          return {
+            platform: "YouTube",
+            defaultTitle: listId ? "YouTube 播放清單" : "YouTube 讀書音訊",
+            embedUrl: embedUrl,
+            openUrl: openUrl
+          };
+        }
+
+        // Apple Music
+        if (host === "music.apple.com" || host === "embed.music.apple.com") {
+          if (!parsed.pathname || parsed.pathname === "/") return null;
+          const cleanPath = parsed.pathname + (parsed.search || "");
+          return {
+            platform: "Apple Music",
+            defaultTitle: "Apple Music 播放清單",
+            embedUrl: "https://embed.music.apple.com" + cleanPath,
+            openUrl: "https://music.apple.com" + cleanPath
+          };
+        }
+
+        return null;
+      }
+
+      function loadPlaylists() {
+        try {
+          const raw = safeGet(STORAGE_KEYS.PLAYLISTS, "");
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed)) {
+              state.playlists = parsed.filter(
+                (p) => p && p.id && p.embedUrl && p.openUrl && p.title && p.platform
+              );
+            }
+          }
+        } catch (_) {
+          state.playlists = [];
+        }
+        renderPlaylists();
+      }
+
+      function savePlaylists() {
+        safeSet(STORAGE_KEYS.PLAYLISTS, JSON.stringify(state.playlists));
+        renderPlaylists();
+      }
+
+      function setCdSpinning(spinning) {
+        state.cdSpinning = Boolean(spinning);
+        els.stage.classList.toggle("cd-spinning", state.cdSpinning);
+        els.cdLed.setAttribute("fill", state.cdSpinning ? "#72c484" : "#b9b0a2");
+        els.btnCdSpinToggle.textContent = state.cdSpinning ? "⏸ 暫停旋轉" : "▶ 旋轉光碟";
+      }
+
+      function loadPlaylistIntoPlayer(item) {
+        if (!item) return;
+        state.activePlaylistId = item.id;
+        els.cdEmbedEmpty.style.display = "none";
+        els.cdIframe.style.display = "block";
+        els.cdIframe.style.height = item.platform === "Apple Music" ? "230px" : "205px";
+        els.cdIframe.src = item.embedUrl;
+
+        els.btnCdOpenExternal.href = item.openUrl;
+        els.btnCdOpenExternal.classList.remove("disabled");
+
+        setCdSpinning(true);
+        renderPlaylists();
+        spawnParticles(1208, 132, ["♪", "✨"]);
+        showSpeech(
+          "幫 " + state.username + " 放進「" + item.title + "」光碟囉，按下播放一起沉浸讀書吧 💿",
+          4200
+        );
+      }
+
+      function stopCdPlayback() {
+        state.activePlaylistId = null;
+        els.cdIframe.src = "about:blank";
+        els.cdIframe.style.display = "none";
+        els.cdEmbedEmpty.style.display = "flex";
+        els.btnCdOpenExternal.href = "#";
+        els.btnCdOpenExternal.classList.add("disabled");
+        setCdSpinning(false);
+        renderPlaylists();
+        showSpeech("已經取出光碟，恢復安靜純粹的小書房囉 🌿", 3200);
+      }
+
+      function renderPlaylists() {
+        els.cdListCount.textContent = state.playlists.length + " 張光碟";
+        els.cdList.innerHTML = "";
+
+        if (state.playlists.length === 0) {
+          const empty = document.createElement("div");
+          empty.className = "exam-empty";
+          empty.textContent = "貼上 YouTube 或 Apple Music 連結，就能收藏成專屬讀書光碟 💿";
+          els.cdList.appendChild(empty);
+          return;
+        }
+
+        state.playlists.forEach((item) => {
+          const row = document.createElement("div");
+          row.className =
+            "cd-list-item" + (item.id === state.activePlaylistId ? " active" : "");
+
+          const playBtn = document.createElement("button");
+          playBtn.type = "button";
+          playBtn.className = "cd-item-play";
+          playBtn.addEventListener("click", () => loadPlaylistIntoPlayer(item));
+
+          const titleEl = document.createElement("div");
+          titleEl.className = "cd-item-title";
+          titleEl.textContent = (item.id === state.activePlaylistId ? "💿 " : "♪ ") + item.title;
+
+          const platEl = document.createElement("div");
+          platEl.className = "cd-item-platform";
+          platEl.textContent = item.platform;
+
+          playBtn.appendChild(titleEl);
+          playBtn.appendChild(platEl);
+
+          const delBtn = document.createElement("button");
+          delBtn.type = "button";
+          delBtn.className = "exam-del-btn";
+          delBtn.title = "移除這張光碟";
+          delBtn.textContent = "✕";
+          delBtn.addEventListener("click", () => {
+            if (state.activePlaylistId === item.id) {
+              stopCdPlayback();
+            }
+            state.playlists = state.playlists.filter((p) => p.id !== item.id);
+            savePlaylists();
+          });
+
+          row.appendChild(playBtn);
+          row.appendChild(delBtn);
+          els.cdList.appendChild(row);
+        });
+      }
+
+      function handleAddPlaylistSubmit(e) {
+        e.preventDefault();
+        els.cdError.textContent = "";
+        const parsed = parseMusicUrl(els.cdUrlInput.value);
+        if (!parsed) {
+          els.cdError.textContent = "請貼上有效的 YouTube 或 Apple Music 連結喔～";
+          return;
+        }
+
+        const customTitle = els.cdTitleInput.value.trim();
+        const item = {
+          id: "cd_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+          title: customTitle || parsed.defaultTitle,
+          platform: parsed.platform,
+          embedUrl: parsed.embedUrl,
+          openUrl: parsed.openUrl
+        };
+
+        state.playlists.unshift(item);
+        els.cdUrlInput.value = "";
+        els.cdTitleInput.value = "";
+        savePlaylists();
+        loadPlaylistIntoPlayer(item);
+      }
+
+      function openCdModal() {
+        els.cdError.textContent = "";
+        renderPlaylists();
+        els.cdModal.classList.add("open");
+      }
+
+      function closeCdModal() {
+        els.cdModal.classList.remove("open");
       }
 
       /* ============================================================
